@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <springProperty scope="context" name="gcpProjectId" source="gsswain.core.logging.gcp-project-id" defaultValue=""/>
+
+    <appender name="GCP_JSON_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+            <providers>
+                <timestamp>
+                    <fieldName>timestamp</fieldName>
+                </timestamp>
+                <provider class="io.github.gsswain.starters.core.logging.GcpCloudLoggingJsonProvider">
+                    <gcpProjectId>${gcpProjectId}</gcpProjectId>
+                </provider>
+                <message>
+                    <fieldName>message</fieldName>
+                </message>
+                <loggerName>
+                    <fieldName>logger</fieldName>
+                </loggerName>
+                <threadName>
+                    <fieldName>thread</fieldName>
+                </threadName>
+                <mdc>
+                    <excludeMdcKeyName>traceId</excludeMdcKeyName>
+                    <excludeMdcKeyName>spanId</excludeMdcKeyName>
+                </mdc>
+                <arguments/>
+                <stackTrace>
+                    <fieldName>stack_trace</fieldName>
+                </stackTrace>
+            </providers>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="GCP_JSON_CONSOLE"/>
+    </root>
+</configuration>

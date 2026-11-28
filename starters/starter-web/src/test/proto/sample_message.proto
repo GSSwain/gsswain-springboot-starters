@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package io.github.gsswain.starters.web.proto;
+
+option java_multiple_files = true;
+option java_package = "io.github.gsswain.starters.web.proto";
+
+message SampleWebMessage {
+  string id = 1;
+  string payload = 2;
+  int32 count = 3;
+}

@@ -1,0 +1,67 @@
+version: 2
+updates:
+  - package-ecosystem: "gradle"
+    directories:
+      - "/"
+      - "/convention-plugins"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "gradle"
+    groups:
+      spring-ecosystem:
+        patterns:
+          - "org.springframework.*"
+      gcp-ecosystem:
+        patterns:
+          - "com.google.cloud:*"
+          - "com.google.protobuf:*"
+          - "io.grpc:*"
+      observability-and-logging:
+        patterns:
+          - "io.micrometer:*"
+          - "io.opentelemetry:*"
+          - "net.logstash.logback:*"
+      testing-and-quality:
+        patterns:
+          - "org.testcontainers:*"
+          - "au.com.dius.pact*"
+          - "com.tngtech.archunit:*"
+          - "org.pitest:*"
+          - "info.solidsoft.*"
+          - "com.diffplug.spotless:*"
+          - "org.jacoco:*"
+          - "org.wiremock:*"
+      other-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "github-actions"
+    groups:
+      github-actions:
+        patterns:
+          - "*"

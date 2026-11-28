@@ -1,0 +1,9 @@
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+
+gsswain:
+  pubsub:
+    health:
+      probe-topic: orders-events

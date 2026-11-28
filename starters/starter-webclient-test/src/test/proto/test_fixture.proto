@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package io.github.gsswain.starters.webclient.test.proto;
+
+option java_multiple_files = true;
+option java_package = "io.github.gsswain.starters.webclient.test.proto";
+
+message WebClientTestFixture {
+  string id = 1;
+  string payload = 2;
+}

@@ -1,0 +1,4 @@
+io.github.gsswain.starters.webflux.WebFluxNettyHttp2AutoConfiguration
+io.github.gsswain.starters.webflux.WebFluxProtobufAutoConfiguration
+io.github.gsswain.starters.webflux.WebFluxContextPropagationAutoConfiguration
+io.github.gsswain.starters.webflux.WebFluxProblemDetailAutoConfiguration

@@ -1,0 +1,2 @@
+io.github.gsswain.starters.pubsub.test.PubSubTestcontainersAutoConfiguration
+io.github.gsswain.starters.pubsub.test.PubSubEmulatorBootstrapperAutoConfiguration

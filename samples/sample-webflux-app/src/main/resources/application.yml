@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: sample-webflux-app
+
+app:
+  pubsub:
+    topic: ledger-events
+    subscription: ledger-events-sub
+
+gsswain:
+  webclient:
+    clients:
+      enrichment:
+        base-url: http://localhost:8089

@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: sample-mvc-app
+
+gsswain:
+  core:
+    environment: local
+  pubsub:
+    health:
+      probe-topic: ${app.pubsub.orders-topic:orders-events}
+
+app:
+  pubsub:
+    orders-topic: orders-events
+  cache:
+    order-ttl: 5m

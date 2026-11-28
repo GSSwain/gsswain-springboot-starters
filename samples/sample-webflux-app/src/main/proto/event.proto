@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package io.github.gsswain.samples.webflux.proto;
+
+option java_package = "io.github.gsswain.samples.webflux.proto";
+option java_outer_classname = "EventProto";
+
+message LedgerEventRequest {
+  string event_type = 1;
+  string payload = 2;
+}
+
+message LedgerEventResponse {
+  string id = 1;
+  string event_type = 2;
+  string enrichment_tag = 3;
+  string payload = 4;
+  string created_at = 5;
+}
