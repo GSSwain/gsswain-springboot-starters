@@ -74,6 +74,12 @@ class SpringBootAppConventionPlugin : Plugin<Project> {
     }
 
     private fun configureProtobufHook(project: Project) {
+        val hasProtoSources =
+            listOf("src/main/proto", "src/test/proto", "src/integrationTest/proto")
+                .any { project.file(it).isDirectory }
+        if (hasProtoSources) {
+            project.pluginManager.apply("com.google.protobuf")
+        }
         project.pluginManager.withPlugin("com.google.protobuf") {
             project.extensions.configure(ProtobufExtension::class.java) {
                 protoc {
