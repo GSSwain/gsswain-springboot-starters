@@ -143,8 +143,8 @@ class QualityPluginFunctionalTest {
                 .withPluginClasspath()
                 .withArguments(
                     "trivyScan",
-                    "-Pgsswain.trivy.required=true",
-                    "-Pgsswain.trivy.executable=nonexistent-trivy-bin",
+                    "-Pspringboot.trivy.required=true",
+                    "-Pspringboot.trivy.executable=nonexistent-trivy-bin",
                 )
                 .buildAndFail()
         assertEquals(TaskOutcome.FAILED, trivyFail.task(":trivyScan")?.outcome)
@@ -181,7 +181,7 @@ class QualityPluginFunctionalTest {
                 .withArguments(
                     "spotlessApply",
                     "qualityCheck",
-                    "-Pgsswain.trivy.executable=nonexistent-trivy-bin",
+                    "-Pspringboot.trivy.executable=nonexistent-trivy-bin",
                 )
                 .build()
 

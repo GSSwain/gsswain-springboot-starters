@@ -33,8 +33,8 @@ class QualityConventionPlugin : Plugin<Project> {
         configureLifecycleTasks(project)
     }
 
-    private fun createExtension(project: Project): GsswainQualityExtension {
-        val ext = project.extensions.create("gsswainQuality", GsswainQualityExtension::class.java)
+    private fun createExtension(project: Project): SpringBootQualityExtension {
+        val ext = project.extensions.create("springbootQuality", SpringBootQualityExtension::class.java)
         ext.lineCoverageMinimum.convention(BigDecimal("0.80"))
         ext.branchCoverageMinimum.convention(BigDecimal("0.70"))
         ext.mutationThreshold.convention(60)
@@ -58,7 +58,7 @@ class QualityConventionPlugin : Plugin<Project> {
         )
         ext.trivyFailOnSeverity.convention("HIGH,CRITICAL")
         val trivyReq =
-            (project.findProperty("gsswain.trivy.required") as String?)?.toBooleanStrictOrNull()
+            (project.findProperty("springboot.trivy.required") as String?)?.toBooleanStrictOrNull()
                 ?: false
         ext.trivyRequired.convention(trivyReq)
         return ext
@@ -126,7 +126,7 @@ class QualityConventionPlugin : Plugin<Project> {
         }
     }
 
-    private fun configureJacoco(project: Project, extension: GsswainQualityExtension) {
+    private fun configureJacoco(project: Project, extension: SpringBootQualityExtension) {
         project.extensions.configure(JacocoPluginExtension::class.java) {
             toolVersion = PluginVersion.jacocoVersion()
         }
@@ -181,7 +181,7 @@ class QualityConventionPlugin : Plugin<Project> {
         }
     }
 
-    private fun configurePitest(project: Project, extension: GsswainQualityExtension) {
+    private fun configurePitest(project: Project, extension: SpringBootQualityExtension) {
         project.extensions.configure(PitestPluginExtension::class.java) {
             pitestVersion.set(PluginVersion.pitestVersion())
             junit5PluginVersion.set(PluginVersion.pitestJunit5PluginVersion())
@@ -199,7 +199,7 @@ class QualityConventionPlugin : Plugin<Project> {
         }
     }
 
-    private fun configureCycloneDxAndTrivy(project: Project, extension: GsswainQualityExtension) {
+    private fun configureCycloneDxAndTrivy(project: Project, extension: SpringBootQualityExtension) {
         val sbomJson = project.layout.buildDirectory.file("reports/sbom/bom.json")
 
         project.tasks.withType(CyclonedxDirectTask::class.java).configureEach {
@@ -212,7 +212,7 @@ class QualityConventionPlugin : Plugin<Project> {
         }
 
         val trivyExe =
-            (project.findProperty("gsswain.trivy.executable") as String?)?.takeIf {
+            (project.findProperty("springboot.trivy.executable") as String?)?.takeIf {
                 it.isNotBlank()
             } ?: "trivy"
 

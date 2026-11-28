@@ -4,7 +4,7 @@ import java.math.BigDecimal
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
 
-abstract class GsswainQualityExtension {
+abstract class SpringBootQualityExtension {
     abstract val lineCoverageMinimum: Property<BigDecimal>
     abstract val branchCoverageMinimum: Property<BigDecimal>
     abstract val mutationThreshold: Property<Int>

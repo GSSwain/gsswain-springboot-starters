@@ -228,7 +228,7 @@ publishing {
 - Keep `gradle/libs.versions.toml` as the single source of truth for every third-party library and plugin version.
 - Include every new runtime starter and its companion `*-test` starter in both `platform/bom` constraints and `platform/catalog` aliases in the same commit.
 - Verify `protobuf-java` version compatibility against `com.google.cloud:libraries-bom` transitively pulled by `spring-cloud-gcp-dependencies:8.3.1`.
-- Ensure BOM and Catalog resolve `version` from `-PreleaseVersion=<X.Y.Z>` (falling back to root `gradle.properties`) so BOM, Catalog, `convention-plugins`, `META-INF/gsswain-starters-version.properties`, and all 16 starter JARs stamp and publish the exact same `<X.Y.Z>` atomically.
+- Ensure BOM and Catalog resolve `version` from `-PreleaseVersion=<X.Y.Z>` (falling back to root `gradle.properties`) so BOM, Catalog, `convention-plugins`, `META-INF/springboot-starters-version.properties`, and all 16 starter JARs stamp and publish the exact same `<X.Y.Z>` atomically.
 
 ### Ask First
 - Upgrading major/minor versions of Spring Boot (e.g., `4.1.x` -> `4.2.x` before Spring Cloud GCP certifies Paddington), Spring Cloud, Spring Cloud GCP, or Java LTS.

@@ -30,7 +30,7 @@ class SpringBootAppPluginFunctionalTest {
                     mavenCentral()
                 }
 
-                gsswainApp {
+                springbootApp {
                     autoAddCore.set(false)
                 }
 
@@ -120,7 +120,7 @@ class SpringBootAppPluginFunctionalTest {
                     mavenCentral()
                 }
 
-                gsswainApp {
+                springbootApp {
                     autoAddCore.set(false)
                 }
 

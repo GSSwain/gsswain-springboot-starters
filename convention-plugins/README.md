@@ -12,7 +12,7 @@ Included Gradle `9.9.2` Kotlin DSL build publishing three convention plugins tha
 
 ## How Single-Version BOM Auto-Import Works
 
-During build, `generateVersionProperties` writes `META-INF/gsswain-starters-version.properties` containing the exact plugin release version (`-PreleaseVersion` or root `gradle.properties`). At apply time, `SpringBootAppConventionPlugin` and `JavaLibraryConventionPlugin` read that embedded version and apply `platform("io.github.gsswain.starters:springboot-starters-bom:<version>")` to `implementation`, `compileOnly`, `annotationProcessor`, `testImplementation`, `testAnnotationProcessor`, `integrationTestImplementation`, `contractTestImplementation`, and `archTestImplementation`.
+During build, `generateVersionProperties` writes `META-INF/springboot-starters-version.properties` containing the exact plugin release version (`-PreleaseVersion` or root `gradle.properties`). At apply time, `SpringBootAppConventionPlugin` and `JavaLibraryConventionPlugin` read that embedded version and apply `platform("io.github.gsswain.starters:springboot-starters-bom:<version>")` to `implementation`, `compileOnly`, `annotationProcessor`, `testImplementation`, `testAnnotationProcessor`, `integrationTestImplementation`, `contractTestImplementation`, and `archTestImplementation`.
 
 ## Extension DSL
 
@@ -21,16 +21,16 @@ plugins {
     id("io.github.gsswain.starters.spring-boot-app") version "spring-bootV4.1.3_26112026_1"
 }
 
-gsswainApp {
+springbootApp {
     autoAddCore.set(true) // default: true
 }
 
-gsswainQuality {
+springbootQuality {
     lineCoverageMinimum.set(java.math.BigDecimal("0.80"))
     branchCoverageMinimum.set(java.math.BigDecimal("0.70"))
     mutationThreshold.set(60)
     trivyFailOnSeverity.set("HIGH,CRITICAL")
-    trivyRequired.set(false) // set true in CI via -Pgsswain.trivy.required=true
+    trivyRequired.set(false) // set true in CI via -Pspringboot.trivy.required=true
 }
 ```
 

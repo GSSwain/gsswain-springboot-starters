@@ -15,7 +15,7 @@ class SpringBootAppConventionPlugin : Plugin<Project> {
         project.pluginManager.apply("org.springframework.boot")
         project.pluginManager.apply(QualityConventionPlugin::class.java)
 
-        val extension = project.extensions.create("gsswainApp", GsswainAppExtension::class.java)
+        val extension = project.extensions.create("springbootApp", SpringBootAppExtension::class.java)
         extension.autoAddCore.convention(true)
 
         configureToolchainAndCompiler(project)
@@ -35,7 +35,7 @@ class SpringBootAppConventionPlugin : Plugin<Project> {
 
     private fun configureToolchainAndCompiler(project: Project) {
         val requestedJava =
-            (project.findProperty("gsswain.javaVersion") as String?)?.toIntOrNull()
+            (project.findProperty("springboot.javaVersion") as String?)?.toIntOrNull()
                 ?: PluginVersion.javaVersion()
         project.extensions.configure(JavaPluginExtension::class.java) {
             toolchain.languageVersion.set(JavaLanguageVersion.of(requestedJava))

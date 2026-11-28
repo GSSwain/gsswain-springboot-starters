@@ -80,7 +80,7 @@ Consumers apply the single-version convention plugin (`io.github.gsswain.starter
 
 # Generate CycloneDX SBOM and run Trivy vulnerability scan
 ./gradlew :starters:starter-web:cyclonedxBom :starters:starter-web-test:cyclonedxBom
-./gradlew :starters:starter-web:trivyScan :starters:starter-web-test:trivyScan -Pgsswain.trivy.required=true
+./gradlew :starters:starter-web:trivyScan :starters:starter-web-test:trivyScan -Pspringboot.trivy.required=true
 
 # Check and apply Spotless formatting (Google Java Format)
 ./gradlew :starters:starter-web:spotlessCheck :starters:starter-web-test:spotlessCheck

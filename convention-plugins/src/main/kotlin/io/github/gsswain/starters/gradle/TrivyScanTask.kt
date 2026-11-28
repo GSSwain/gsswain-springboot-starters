@@ -39,7 +39,7 @@ abstract class TrivyScanTask @Inject constructor(private val execOperations: Exe
         val resolved = findOnPath(executableName)
         if (resolved == null) {
             val message =
-                "Trivy binary '$executableName' not found on PATH. Install Trivy or disable -Pgsswain.trivy.required=true for local runs."
+                "Trivy binary '$executableName' not found on PATH. Install Trivy or disable -Pspringboot.trivy.required=true for local runs."
             if (required.get()) {
                 throw GradleException(message)
             }

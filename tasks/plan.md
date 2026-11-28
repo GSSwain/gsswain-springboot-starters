@@ -8,7 +8,7 @@
 - **Gradle:** `9.9.2` (Kotlin `2.4.21`, Launcher JVM `25.0.5`) — exact baseline match
 - **Docker:** `29.9.3` (build `5457199`) — compatible with Testcontainers `2.0.5` (Docker API `1.44+`)
 - **GitHub CLI (`gh`):** Authenticated as `GSSwain` (`https`, scopes: `gist`, `project`, `read:org`, `repo`, `workflow`)
-- **Note:** Verify `trivy` binary availability when running local `trivyScan` (locally optional by default; enforced via `-Pgsswain.trivy.required=true` in CI).
+- **Note:** Verify `trivy` binary availability when running local `trivyScan` (locally optional by default; enforced via `-Pspringboot.trivy.required=true` in CI).
 
 ### Approved Product & Release Decisions
 - **Release Version Format:** `spring-bootV<spring-boot-version>_<ddMMYYYY>_<buildNumber>` (example: `spring-bootV4.1.3_26112026_1`, where `<spring-boot-version>` is read from `gradle/libs.versions.toml`, `<ddMMYYYY>` is UTC date, and `<buildNumber>` is `GITHUB_RUN_NUMBER` / incremented build number).
@@ -55,10 +55,10 @@ To maximize parallel throughput across swarm workers while guaranteeing **zero f
 - **Wave 1 Gate:** `./gradlew :platform:bom:build :platform:bom:check :platform:catalog:build :platform:catalog:check` passes; POM imports all 4 upstream BOMs with zero resolution conflicts (especially `protobuf-java` vs GCP BOM).
 
 ### Wave 2: Convention Plugins (`convention-plugins`)
-- Implement `convention-plugins` (`rootProject.name = "convention-plugins"`) sharing root `gradle/libs.versions.toml` and generating `META-INF/gsswain-starters-version.properties` using `-PreleaseVersion` (fallback root `../gradle.properties`).
+- Implement `convention-plugins` (`rootProject.name = "convention-plugins"`) sharing root `gradle/libs.versions.toml` and generating `META-INF/springboot-starters-version.properties` using `-PreleaseVersion` (fallback root `../gradle.properties`).
 - Implement the 3 published plugin IDs:
   - `io.github.gsswain.starters.quality`: JVM Test Suites (`test`, `integrationTest` & `contractTest` extending `testImplementation`/`testRuntimeOnly`, `archTest`), JUnit 6 + aligned `junit-platform-launcher`, Spotless `8.12.0` (Google Java Format), JaCoCo `0.8.16` (`>=80%` line / `>=70%` branch), PITest `1.19.0` + `1.30.2` + `pitest-junit5-plugin:1.2.3` (`>=60%` mutation), CycloneDX `3.6.1` (`build/reports/sbom/bom.json`), Configuration-Cache-safe `TrivyScanTask` (`v0.76.2`), Protobuf generated code exclusions, and `check` vs `qualityCheck` lifecycle.
-  - `io.github.gsswain.starters.java-library`: Java 25 toolchain (overridable `-Pgsswain.javaVersion`), `java-library`, `maven-publish` (GitHub Packages), BOM auto-import via `PluginVersion.current()`, bundled `com.google.protobuf:0.10.1` + auto `protoc:4.36.2` hook.
+  - `io.github.gsswain.starters.java-library`: Java 25 toolchain (overridable `-Pspringboot.javaVersion`), `java-library`, `maven-publish` (GitHub Packages), BOM auto-import via `PluginVersion.current()`, bundled `com.google.protobuf:0.10.1` + auto `protoc:4.36.2` hook.
   - `io.github.gsswain.starters.spring-boot-app`: Java 25 toolchain, Spring Boot `4.1.3` (`boot.buildInfo()`), single-version BOM auto-import across all configurations, optional `autoAddCore = true`, bundled Protobuf plugin hook.
 - Write full Gradle TestKit functional tests (`SpringBootAppPluginFunctionalTest`, `JavaLibraryPluginFunctionalTest`, `QualityPluginFunctionalTest`) verifying zero-version consumer onboarding, `--configuration-cache`, and threshold failure modes.
 - **Wave 2 Gate:** `./gradlew -p convention-plugins build check` passes 100% of TestKit tests (including single-version consumer proof, JaCoCo fail/pass, PITest fail/pass on JUnit 6, Spotless fail/pass, CycloneDX SBOM generation).

@@ -30,7 +30,7 @@ description = "Gradle convention plugins for gsswain-springboot-starters"
 
 java {
     toolchain {
-        val requestedJava = (findProperty("gsswain.javaVersion") as String?)?.toIntOrNull() ?: 25
+        val requestedJava = (findProperty("springboot.javaVersion") as String?)?.toIntOrNull() ?: 25
         languageVersion.set(JavaLanguageVersion.of(requestedJava))
     }
 }
@@ -54,7 +54,7 @@ abstract class GenerateVersionPropertiesTask : DefaultTask() {
 
     @TaskAction
     fun generate() {
-        val target = outputDir.file("META-INF/gsswain-starters-version.properties").get().asFile
+        val target = outputDir.file("META-INF/springboot-starters-version.properties").get().asFile
         target.parentFile.mkdirs()
         val content =
             entries.get().toSortedMap().entries.joinToString("\n", postfix = "\n") { (k, v) ->
@@ -89,19 +89,19 @@ gradlePlugin {
         create("quality") {
             id = "io.github.gsswain.starters.quality"
             implementationClass = "io.github.gsswain.starters.gradle.QualityConventionPlugin"
-            displayName = "gsswain Quality Convention Plugin"
+            displayName = "Spring Boot Quality Convention Plugin"
             description = "Configures test suites, Spotless, JaCoCo, PITest, CycloneDX, and Trivy."
         }
         create("javaLibrary") {
             id = "io.github.gsswain.starters.java-library"
             implementationClass = "io.github.gsswain.starters.gradle.JavaLibraryConventionPlugin"
-            displayName = "gsswain Java Library Convention Plugin"
+            displayName = "Spring Boot Java Library Convention Plugin"
             description = "Configures Java 25 libraries & Spring Boot 4 starters with BOM import."
         }
         create("springBootApp") {
             id = "io.github.gsswain.starters.spring-boot-app"
             implementationClass = "io.github.gsswain.starters.gradle.SpringBootAppConventionPlugin"
-            displayName = "gsswain Spring Boot App Convention Plugin"
+            displayName = "Spring Boot App Convention Plugin"
             description = "Single-version consumer plugin auto-importing springboot-starters-bom."
         }
     }
@@ -132,6 +132,6 @@ publishing {
 
 tasks.test {
     useJUnitPlatform()
-    systemProperty("gsswain.plugin.version", project.version.toString())
-    systemProperty("gsswain.root.dir", rootDir.parentFile.absolutePath)
+    systemProperty("springboot.plugin.version", project.version.toString())
+    systemProperty("springboot.root.dir", rootDir.parentFile.absolutePath)
 }

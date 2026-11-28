@@ -178,7 +178,7 @@ jobs:
           ./gradlew ${RELEASE_VERSION_ARG} \
             cyclonedxBom \
             trivyScan \
-            -Pgsswain.trivy.required=true \
+            -Pspringboot.trivy.required=true \
             --stacktrace
 
       - name: Generate Trivy SBOM SARIF report (sample-mvc-app)

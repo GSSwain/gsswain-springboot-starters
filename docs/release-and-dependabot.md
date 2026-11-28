@@ -9,7 +9,7 @@ Every pull request to `main`, push to `main`, and release verification invokes `
 1. **`build-and-verify`**: Runs `./gradlew -p convention-plugins build check` (Gradle TestKit) followed by `./gradlew spotlessCheck test archTest contractTest jacocoTestReport jacocoTestCoverageVerification`.
 2. **`integration-tests`**: Runs `./gradlew integrationTest` against real Testcontainers `2.0.5` containers and GCP emulators.
 3. **`mutation-tests`**: Runs `./gradlew pitest` enforcing >= 60% mutation score.
-4. **`security-and-sbom`**: Installs Trivy `v0.76.2`, runs `./gradlew cyclonedxBom trivyScan -Pgsswain.trivy.required=true`, scans the workspace filesystem for `HIGH`/`CRITICAL` CVEs (`--exit-code 1`), uploads `trivy-fs.sarif` to GitHub Code Scanning, and uploads all `**/build/reports/sbom/bom.json` artifacts.
+4. **`security-and-sbom`**: Installs Trivy `v0.76.2`, runs `./gradlew cyclonedxBom trivyScan -Pspringboot.trivy.required=true`, scans the workspace filesystem for `HIGH`/`CRITICAL` CVEs (`--exit-code 1`), uploads `trivy-fs.sarif` to GitHub Code Scanning, and uploads all `**/build/reports/sbom/bom.json` artifacts.
 5. **`consumer-smoke-test`**: Publishes BOM, Catalog, Convention Plugins, and core/web starters to `mavenLocal()` with a temporary CI version and runs `.github/scripts/verify-consumer-smoke.sh` on a standalone Gradle project outside the monorepo to prove single-version resolution end-to-end.
 6. **`ci-gate`**: Fails unless all five upstream jobs report `success`.
 
@@ -58,7 +58,7 @@ Preview version calculation locally:
 After re-verifying the exact candidate version via `ci.yml` (`workflow_call`), `release.yml` publishes all 18 Maven/Gradle artifacts to `https://maven.pkg.github.com/gsswain/gsswain-springboot-starters` in strict dependency order:
 
 1. **Stage 1:** `:platform:bom:publish` (`springboot-starters-bom`)
-2. **Stage 2:** `./gradlew -p convention-plugins -PreleaseVersion="${NEXT_VERSION}" publish` (embeds `NEXT_VERSION` into `META-INF/gsswain-starters-version.properties`)
+2. **Stage 2:** `./gradlew -p convention-plugins -PreleaseVersion="${NEXT_VERSION}" publish` (embeds `NEXT_VERSION` into `META-INF/springboot-starters-version.properties`)
 3. **Stage 3:** All 16 starter modules (`:starters:starter-*:publish`)
 4. **Tag & Release:** Pushes annotated git tag `<NEXT_VERSION>` and creates a GitHub Release with auto-generated release notes, copy-pasteable upgrade snippet, and attached CycloneDX SBOM files.
 

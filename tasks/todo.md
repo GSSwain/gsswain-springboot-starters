@@ -30,12 +30,12 @@
 
 - [x] **T2.1: Implement `convention-plugins` build & three published Gradle plugins**
   - **Owner:** `foundation-plugins`
-  - **Files:** `convention-plugins/settings.gradle.kts`, `convention-plugins/build.gradle.kts`, `convention-plugins/src/main/kotlin/io/github/gsswain/starters/gradle/PluginVersion.kt`, `GsswainQualityExtension.kt`, `GsswainAppExtension.kt`, `QualityConventionPlugin.kt`, `JavaLibraryConventionPlugin.kt`, `SpringBootAppConventionPlugin.kt`, `TrivyScanTask.kt`
+  - **Files:** `convention-plugins/settings.gradle.kts`, `convention-plugins/build.gradle.kts`, `convention-plugins/src/main/kotlin/io/github/gsswain/starters/gradle/PluginVersion.kt`, `SpringBootQualityExtension.kt`, `SpringBootAppExtension.kt`, `QualityConventionPlugin.kt`, `JavaLibraryConventionPlugin.kt`, `SpringBootAppConventionPlugin.kt`, `TrivyScanTask.kt`
   - **Acceptance:**
     - `convention-plugins/settings.gradle.kts` sets `rootProject.name = "convention-plugins"` and imports `../gradle/libs.versions.toml`.
-    - Resolves `version` from `-PreleaseVersion` (fallback `../gradle.properties`) and embeds `META-INF/gsswain-starters-version.properties`.
+    - Resolves `version` from `-PreleaseVersion` (fallback `../gradle.properties`) and embeds `META-INF/springboot-starters-version.properties`.
     - `io.github.gsswain.starters.quality` wires JVM Test Suites (`test`, `integrationTest` & `contractTest` extending `testImplementation`/`testRuntimeOnly`, `archTest`) on JUnit 6 + `junit-platform-launcher`, Spotless `8.12.0` (Google Java Format), JaCoCo `0.8.16` (`>=80%` line / `>=70%` branch), PITest `1.19.0` + `1.30.2` + `pitest-junit5-plugin:1.2.3` (`>=60%`), CycloneDX `3.6.1` (`build/reports/sbom/bom.json`), Configuration-Cache-safe `trivyScan` (`v0.76.2`), Protobuf exclusions, and `check` vs `qualityCheck`.
-    - `io.github.gsswain.starters.java-library` and `io.github.gsswain.starters.spring-boot-app` configure Java 25 toolchain (`-Pgsswain.javaVersion` fallback), auto-import `springboot-starters-bom:<pluginVersion>` across all configurations, bundle `com.google.protobuf:0.10.1` + auto `protoc:4.36.2`, and configure GitHub Packages publishing / Boot `buildInfo()`.
+    - `io.github.gsswain.starters.java-library` and `io.github.gsswain.starters.spring-boot-app` configure Java 25 toolchain (`-Pspringboot.javaVersion` fallback), auto-import `springboot-starters-bom:<pluginVersion>` across all configurations, bundle `com.google.protobuf:0.10.1` + auto `protoc:4.36.2`, and configure GitHub Packages publishing / Boot `buildInfo()`.
   - **Verify:** `./gradlew -p convention-plugins compileKotlin classes`
 
 - [x] **T2.2: Write & pass Gradle TestKit functional test suite for `convention-plugins`**
@@ -44,7 +44,7 @@
   - **Acceptance:**
     - Proves single-version consumer builds resolve Spring Boot `4.1.3` + `springboot-starter-*` with ZERO version strings and pass `--configuration-cache`.
     - Proves `test`, `integrationTest`, `contractTest`, `archTest` run independently on JUnit 6 and `integrationTest` inherits `testImplementation`.
-    - Proves Spotless, JaCoCo (80%/70%), PITest (60% on JUnit 6), CycloneDX (`build/reports/sbom/bom.json`), and `trivyScan` (`-Pgsswain.trivy.required=true`) pass/fail as specified.
+    - Proves Spotless, JaCoCo (80%/70%), PITest (60% on JUnit 6), CycloneDX (`build/reports/sbom/bom.json`), and `trivyScan` (`-Pspringboot.trivy.required=true`) pass/fail as specified.
   - **Verify:** `./gradlew :platform:bom:publishToMavenLocal && ./gradlew -p convention-plugins build check`
 
 ---

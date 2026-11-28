@@ -24,7 +24,7 @@ class JavaLibraryConventionPlugin : Plugin<Project> {
 
     private fun configureToolchainAndCompiler(project: Project) {
         val requestedJava =
-            (project.findProperty("gsswain.javaVersion") as String?)?.toIntOrNull()
+            (project.findProperty("springboot.javaVersion") as String?)?.toIntOrNull()
                 ?: PluginVersion.javaVersion()
         project.extensions.configure(JavaPluginExtension::class.java) {
             toolchain.languageVersion.set(JavaLanguageVersion.of(requestedJava))

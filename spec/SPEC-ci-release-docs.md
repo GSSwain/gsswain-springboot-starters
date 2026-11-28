@@ -33,10 +33,10 @@ Run from monorepo root `/Users/gsswain/ai-code/code/spring-boot-starters`:
 
 ```bash
 # Run full local CI equivalent (matches ci.yml gates via qualityCheck + mandatory Trivy)
-./gradlew qualityCheck -Pgsswain.trivy.required=true
+./gradlew qualityCheck -Pspringboot.trivy.required=true
 
 # Run individual quality & security tasks locally
-./gradlew spotlessCheck test archTest contractTest integrationTest jacocoTestCoverageVerification pitest cyclonedxBom trivyScan -Pgsswain.trivy.required=true
+./gradlew spotlessCheck test archTest contractTest integrationTest jacocoTestCoverageVerification pitest cyclonedxBom trivyScan -Pspringboot.trivy.required=true
 
 # Run Trivy filesystem & SBOM vulnerability scan locally (requires trivy v0.76.2)
 trivy fs --scanners vuln,misconfig --severity HIGH,CRITICAL --exit-code 1 .
@@ -173,7 +173,7 @@ jobs:
   1. `build-and-verify`: JDK 25 + Gradle cache -> `./gradlew spotlessCheck test archTest contractTest jacocoTestCoverageVerification`. Uploads JUnit XML & JaCoCo HTML reports.
   2. `integration-tests` (`needs: build-and-verify`): Runs `./gradlew integrationTest` with Testcontainers 2.0.5 (Postgres, Redis, Pub/Sub emulator, Spanner emulator, WireMock). Uploads Testcontainers test reports on failure.
   3. `mutation-tests` (`needs: build-and-verify`): Runs `./gradlew pitest` enforcing >= 60% mutation score across starters and sample apps. Uploads PITest HTML/XML reports.
-  4. `security-and-sbom` (`needs: build-and-verify`): Runs `./gradlew cyclonedxBom trivyScan -Pgsswain.trivy.required=true` -> scans repo & generated CycloneDX SBOMs with Trivy `v0.76.2` (`--severity HIGH,CRITICAL --exit-code 1`) -> uploads SARIF to GitHub Code Scanning and SBOM artifacts.
+  4. `security-and-sbom` (`needs: build-and-verify`): Runs `./gradlew cyclonedxBom trivyScan -Pspringboot.trivy.required=true` -> scans repo & generated CycloneDX SBOMs with Trivy `v0.76.2` (`--severity HIGH,CRITICAL --exit-code 1`) -> uploads SARIF to GitHub Code Scanning and SBOM artifacts.
   5. `consumer-smoke-test` (`needs: build-and-verify`): Publishes BOM, catalog, convention-plugins, and starters to `mavenLocal()` with `-PreleaseVersion=spring-bootV4.1.3_26112026_0-ci` and runs `.github/scripts/verify-consumer-smoke.sh` (an external standalone Gradle project applying `id("io.github.gsswain.starters.spring-boot-app") version "spring-bootV4.1.3_26112026_0-ci"` with zero versions on starters) to prove single-version resolution end-to-end.
   6. `ci-gate` (`needs: [build-and-verify, integration-tests, mutation-tests, security-and-sbom, consumer-smoke-test]`, `if: always()`): Fails if any upstream job result is not `success`. Configured as the **sole required status check** in GitHub branch protection so adding/renaming internal CI jobs never breaks branch protection or Dependabot auto-merge.
 
@@ -207,7 +207,7 @@ jobs:
   1. Re-verify via `uses: ./.github/workflows/ci.yml` (`workflow_call`) with `release_version: <NEXT_VERSION>` (ensures the exact tagged artifact coordinates pass all checks).
   2. Publish in strict order using `GITHUB_TOKEN` (`packages: write`):
      - Stage 1: `:platform:bom:publish`, `:platform:catalog:publish`
-     - Stage 2: `:convention-plugins:publish` (embeds `<NEXT_VERSION>` into `META-INF/gsswain-starters-version.properties` so `io.github.gsswain.starters.spring-boot-app` and `java-library` auto-import `springboot-starters-bom:<NEXT_VERSION>`)
+     - Stage 2: `:convention-plugins:publish` (embeds `<NEXT_VERSION>` into `META-INF/springboot-starters-version.properties` so `io.github.gsswain.starters.spring-boot-app` and `java-library` auto-import `springboot-starters-bom:<NEXT_VERSION>`)
      - Stage 3: All 16 starters (`starters/starter-*` and `starters/starter-*-test`)
   3. Create & push annotated git tag `<NEXT_VERSION>` (e.g., `spring-bootV4.1.3_26112026_1`).
   4. Create GitHub Release `<NEXT_VERSION>` with auto-generated release notes, consumer upgrade snippet (`id("io.github.gsswain.starters.spring-boot-app") version "<NEXT_VERSION>"`), and attached CycloneDX SBOM files.

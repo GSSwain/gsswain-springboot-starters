@@ -92,7 +92,7 @@ Consumers apply `io.github.gsswain.starters.spring-boot-app` (single version) an
 
 # Generate CycloneDX SBOM and run Trivy vulnerability scan
 ./gradlew :starters:starter-webflux:cyclonedxBom :starters:starter-webflux-test:cyclonedxBom
-./gradlew :starters:starter-webflux:trivyScan :starters:starter-webflux-test:trivyScan -Pgsswain.trivy.required=true
+./gradlew :starters:starter-webflux:trivyScan :starters:starter-webflux-test:trivyScan -Pspringboot.trivy.required=true
 
 # Check and apply Spotless formatting
 ./gradlew :starters:starter-webflux:spotlessCheck :starters:starter-webflux-test:spotlessCheck

@@ -25,12 +25,12 @@ Four dedicated JVM Test Suites are configured on **JUnit 6** (`junit-platform-la
 ./gradlew qualityCheck
 
 # Enforce mandatory Trivy binary in CI (fails if trivy is missing or HIGH/CRITICAL CVEs exist)
-./gradlew qualityCheck -Pgsswain.trivy.required=true
+./gradlew qualityCheck -Pspringboot.trivy.required=true
 ```
 
 ## 2. Quality Gates & Default Thresholds
 
-| Tool | Version | Default Gate | Configuration DSL (`gsswainQuality`) |
+| Tool | Version | Default Gate | Configuration DSL (`springbootQuality`) |
 |---|---|---|---|
 | Spotless | `8.12.0` | Google Java Format, unused import removal, trailing whitespace, newline EOF | Auto-excludes `**/build/generated/**` |
 | JaCoCo | `0.8.16` | **>= 80% line** and **>= 70% branch** coverage | `lineCoverageMinimum`, `branchCoverageMinimum`, `coverageExclusions` |
@@ -43,7 +43,7 @@ Generated Protobuf classes (`**/proto/**`, `**/*Proto.class`, `**/*OuterClass*.c
 Customizing thresholds in a module's `build.gradle.kts` (only when justified):
 
 ```kotlin
-gsswainQuality {
+springbootQuality {
     lineCoverageMinimum.set(java.math.BigDecimal("0.85"))
     branchCoverageMinimum.set(java.math.BigDecimal("0.75"))
     mutationThreshold.set(70)
@@ -79,4 +79,4 @@ All modules use `com.tngtech.archunit:archunit-junit6` and can import reusable r
 
 ## 6. Local Java Toolchain Fallback
 
-The build targets Java `25` LTS via Gradle toolchains. If you need to test against a different local JDK temporarily, pass `-Pgsswain.javaVersion=25` (or `21` if testing fallback).
+The build targets Java `25` LTS via Gradle toolchains. If you need to test against a different local JDK temporarily, pass `-Pspringboot.javaVersion=25` (or `21` if testing fallback).

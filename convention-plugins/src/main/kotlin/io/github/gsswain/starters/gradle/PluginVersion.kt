@@ -3,7 +3,7 @@ package io.github.gsswain.starters.gradle
 import java.util.Properties
 
 internal object PluginVersion {
-    private const val RESOURCE_PATH = "META-INF/gsswain-starters-version.properties"
+    private const val RESOURCE_PATH = "META-INF/springboot-starters-version.properties"
 
     private val properties: Properties by lazy {
         val props = Properties()

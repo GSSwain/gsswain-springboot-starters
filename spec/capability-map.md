@@ -19,7 +19,7 @@
 
 | Component | Version | Notes |
 |---|---|---|
-| **Java LTS** | `25` (Gradle Toolchain) | JEP 491 resolves Virtual Thread `synchronized` pinning; fallback property `gsswain.javaVersion=21` supported if local JDK differs |
+| **Java LTS** | `25` (Gradle Toolchain) | JEP 491 resolves Virtual Thread `synchronized` pinning; fallback property `springboot.javaVersion=21` supported if local JDK differs |
 | **Gradle** | `9.9.2` (Kotlin DSL) | Minimum `9.1.0` for Java 25; `9.9.2` adds Kotlin DSL incremental compilation & JUnit Platform non-method filtering for ArchUnit |
 | **Spring Boot** | `4.1.3` | Spring Framework 7, Jakarta EE 11, modularized starters (`spring-boot-starter-webmvc`), **Jackson 3** (`tools.jackson.*`), **JUnit 6** |
 | **Spring Cloud** | `2025.1.x` (Oakwood) | Certified for Spring Boot `4.1.x` (`2025.1.2+`) |

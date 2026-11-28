@@ -103,7 +103,7 @@ dependencies {
 }
 ```
 
-> **Note:** `springboot-starter-core` is added automatically by `io.github.gsswain.starters.spring-boot-app`. To opt out (rare), configure `gsswainApp { autoAddCore.set(false) }`.
+> **Note:** `springboot-starter-core` is added automatically by `io.github.gsswain.starters.spring-boot-app`. To opt out (rare), configure `springbootApp { autoAddCore.set(false) }`.
 
 ## 4. Configuration Property Reference (`gsswain.*`)
 
