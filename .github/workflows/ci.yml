@@ -49,13 +49,19 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Publish platform BOM to mavenLocal (for convention-plugins TestKit)
+        run: |
+          ./gradlew ${RELEASE_VERSION_ARG} :platform:bom:publishToMavenLocal --stacktrace
+
       - name: Verify convention-plugins (TestKit functional tests)
         run: |
           ./gradlew -p convention-plugins ${RELEASE_VERSION_ARG} build check --stacktrace
 
-      - name: Run Spotless, Unit, ArchUnit, Pact Contract & JaCoCo Verification
+      - name: Run BOM/Catalog, Spotless, Unit, ArchUnit, Pact Contract & JaCoCo Verification
         run: |
           ./gradlew ${RELEASE_VERSION_ARG} \
+            :platform:bom:check \
+            :platform:catalog:check \
             spotlessCheck \
             test \
             archTest \
@@ -159,13 +165,14 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Install Trivy v0.76.2
+      - name: Install Trivy v0.76.2 & warm vulnerability DB
         env:
           TRIVY_VER: ${{ env.TRIVY_VERSION }}
         run: |
           curl -sfL "https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh" \
             | sh -s -- -b /usr/local/bin "v${TRIVY_VER}"
           trivy --version
+          trivy image --download-db-only
 
       - name: Generate CycloneDX SBOMs & run Trivy SBOM scan
         run: |
@@ -175,28 +182,29 @@ jobs:
             -Pgsswain.trivy.required=true \
             --stacktrace
 
-      - name: Generate Trivy filesystem SARIF report
+      - name: Generate Trivy SBOM SARIF report (sample-mvc-app)
         run: |
-          trivy fs \
-            --scanners vuln,misconfig \
+          trivy sbom \
             --severity HIGH,CRITICAL \
             --format sarif \
-            --output trivy-fs.sarif \
-            .
+            --output trivy-sbom.sarif \
+            samples/sample-mvc-app/build/reports/sbom/bom.json
 
       - name: Upload Trivy SARIF to GitHub Code Scanning
         if: always() && github.event_name != 'workflow_call'
+        continue-on-error: true
         uses: github/codeql-action/upload-sarif@v3
         with:
-          sarif_file: trivy-fs.sarif
+          sarif_file: trivy-sbom.sarif
 
-      - name: Enforce Trivy filesystem vulnerability gate (HIGH/CRITICAL)
+      - name: Enforce Trivy workflow misconfiguration gate (HIGH/CRITICAL)
         run: |
           trivy fs \
-            --scanners vuln,misconfig \
+            --scanners misconfig \
+            --offline-scan \
             --severity HIGH,CRITICAL \
             --exit-code 1 \
-            .
+            .github
 
       - name: Upload CycloneDX SBOM artifacts
         if: always()

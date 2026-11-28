@@ -61,5 +61,7 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
         run: |
-          gh pr review --approve "$PR_URL"
+          if ! gh pr review --approve "$PR_URL"; then
+            echo "::warning::Skipping PR approval (enable 'Allow GitHub Actions to create and approve pull requests' in Settings -> Actions -> General if branch protection requires reviews)."
+          fi
           gh pr merge --auto --squash "$PR_URL"
