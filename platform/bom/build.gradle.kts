@@ -60,6 +60,13 @@ dependencies {
         api(libs.wiremock.jetty12)
         api(libs.datasource.micrometer)
         api(libs.datasource.micrometer.spring.boot)
+
+        // Transitive security remediation constraints (Trivy CVE fixes)
+        api(libs.guava)
+        api(libs.handlebars)
+        api(libs.bouncycastle.bcprov)
+        api(libs.bouncycastle.bcpkix)
+        api(libs.bouncycastle.bcutil)
     }
 }
 

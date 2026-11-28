@@ -18,6 +18,9 @@ pitest = "1.30.2"
 pitest-junit5-plugin = "1.2.3"
 cyclonedx = "3.6.1"
 trivy = "0.76.2"
+guava = "33.7.2-jre"
+handlebars = "4.5.2"
+bouncycastle = "1.85"
 
 [libraries]
 # Upstream BOMs
@@ -38,6 +41,13 @@ archunit-junit6 = { module = "com.tngtech.archunit:archunit-junit6", version.ref
 wiremock-jetty12 = { module = "org.wiremock:wiremock-jetty12", version.ref = "wiremock" }
 datasource-micrometer = { module = "net.ttddyy.observation:datasource-micrometer", version.ref = "datasource-micrometer" }
 datasource-micrometer-spring-boot = { module = "net.ttddyy.observation:datasource-micrometer-spring-boot", version.ref = "datasource-micrometer" }
+
+# Transitive Security Remediation Constraints (Trivy CVE fixes)
+guava = { module = "com.google.guava:guava", version.ref = "guava" }
+handlebars = { module = "com.github.jknack:handlebars", version.ref = "handlebars" }
+bouncycastle-bcprov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
+bouncycastle-bcpkix = { module = "org.bouncycastle:bcpkix-jdk18on", version.ref = "bouncycastle" }
+bouncycastle-bcutil = { module = "org.bouncycastle:bcutil-jdk18on", version.ref = "bouncycastle" }
 
 # Gradle Plugin Artifacts (consumed by convention-plugins)
 spring-boot-gradle-plugin = { module = "org.springframework.boot:spring-boot-gradle-plugin", version.ref = "spring-boot" }
