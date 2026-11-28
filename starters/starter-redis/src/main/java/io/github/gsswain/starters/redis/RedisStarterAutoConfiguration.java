@@ -22,7 +22,7 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
-/** Auto-configuration for {@code gsswain-starter-redis}. */
+/** Auto-configuration for {@code springboot-starter-redis}. */
 @AutoConfiguration(
     beforeName = {
       "org.springframework.boot.data.redis.autoconfigure.DataRedisAutoConfiguration",

@@ -1,10 +1,10 @@
-# Spec: `starter-spanner` (`gsswain-starter-spanner` & `gsswain-starter-spanner-test`) — V1
+# Spec: `starter-spanner` (`springboot-starter-spanner` & `springboot-starter-spanner-test`) — V1
 
 ## Objective
 
-Provide an opinionated, production-ready Google Cloud Spanner Spring Boot 4 starter (`gsswain-starter-spanner`) and matching zero-boilerplate Testcontainers test starter (`gsswain-starter-spanner-test`) for services built on the `gsswain-springboot-starters` platform.
+Provide an opinionated, production-ready Google Cloud Spanner Spring Boot 4 starter (`springboot-starter-spanner`) and matching zero-boilerplate Testcontainers test starter (`springboot-starter-spanner-test`) for services built on the `gsswain-springboot-starters` platform.
 
-Consumers add `implementation("io.github.gsswain.starters:gsswain-starter-spanner")` and `testImplementation("io.github.gsswain.starters:gsswain-starter-spanner-test")` (with zero version numbers via `io.github.gsswain.starters.spring-boot-app`) and immediately receive:
+Consumers add `implementation("io.github.gsswain.starters:springboot-starter-spanner")` and `testImplementation("io.github.gsswain.starters:springboot-starter-spanner-test")` (with zero version numbers via `io.github.gsswain.starters.spring-boot-app`) and immediately receive:
 
 - Tuned Cloud Spanner session pool and RPC timeout defaults suitable for cloud-native microservices (preventing cold-start session exhaustion and runaway queries).
 - OpenTelemetry / Micrometer query and transaction tracing integrated with `starter-core` without leaking SQL bind values by default.
@@ -22,9 +22,9 @@ Consumers add `implementation("io.github.gsswain.starters:gsswain-starter-spanne
 | Spring Boot | **4.1.3** | Auto-configuration (`AutoConfiguration.imports`), modular Actuator health (`org.springframework.boot.health.contributor.*`) |
 | Spring Cloud | **2025.1.x (Oakwood)** | Spring Cloud alignment with Boot 4.1.x |
 | Spring Cloud GCP | **8.3.1** (`com.google.cloud:spring-cloud-gcp-starter-data-spanner`) | Spring Data Cloud Spanner repositories, `SpannerTemplate`, `SpannerOptions` |
-| Core Starter | `io.github.gsswain.starters:gsswain-starter-core` | Structured GCP JSON logging, OTel/Micrometer tracing, Actuator defaults, Virtual Threads |
+| Core Starter | `io.github.gsswain.starters:springboot-starter-core` | Structured GCP JSON logging, OTel/Micrometer tracing, Actuator defaults, Virtual Threads |
 | Observability | Micrometer `ObservationRegistry` + OpenTelemetry SDK (managed by Boot 4 BOM + GCP BOM) | Query/transaction spans, latency timers, session pool gauges |
-| Test Runtime | `io.github.gsswain.starters:gsswain-starter-core-test`, **JUnit 6**, **Testcontainers 2.0.5** (`org.testcontainers:testcontainers-gcloud`, `testcontainers-junit-jupiter`), `spring-boot-testcontainers` | `SpannerEmulatorContainer` lifecycle and DDL bootstrapper |
+| Test Runtime | `io.github.gsswain.starters:springboot-starter-core-test`, **JUnit 6**, **Testcontainers 2.0.5** (`org.testcontainers:testcontainers-gcloud`, `testcontainers-junit-jupiter`), `spring-boot-testcontainers` | `SpannerEmulatorContainer` lifecycle and DDL bootstrapper |
 | Quality Gates | Spotless **8.12.0** (Google Java Format), JaCoCo **0.8.16**, PITest **1.19.0 / 1.30.2** (`pitest-junit5-plugin` **1.2.3**), ArchUnit **1.5.0** (`archunit-junit6`), CycloneDX **3.6.1**, Trivy **v0.76.2** | Enforced by `convention-plugins` |
 
 ---
@@ -259,7 +259,7 @@ public class SpannerTestcontainersAutoConfiguration {
    - Unit tests for `SpannerHealthIndicator`: `UP` on `SELECT 1`, `DOWN` on query error or timeout expiration.
    - Unit tests for `SpannerObservationHelper`: verifies `Observation` tags (`db.system=spanner`, `db.operation`) and verifies SQL statement text is omitted unless `record-statement=true`.
 2. **Integration Tests (`integrationTest` source set, Testcontainers 2.0):**
-   - Boot a Spring Boot 4 test context with `gsswain-starter-spanner-test` and a test DDL file under `src/integrationTest/resources/db/spanner/01-schema.sql`.
+   - Boot a Spring Boot 4 test context with `springboot-starter-spanner-test` and a test DDL file under `src/integrationTest/resources/db/spanner/01-schema.sql`.
    - Assert zero boilerplate: `SpannerEmulatorBootstrapper` creates the instance, creates the database, and applies DDL before any repository query executes.
    - Execute CRUD operations via Spring Data `SpannerRepository` and `SpannerTemplate`, assert persistence, verify OTel/Micrometer observation spans are recorded, and verify `/actuator/health` reports `spanner: UP`.
    - Verify re-running bootstrapper against an already-initialized emulator database is idempotent (for `reuse=true`).
@@ -272,7 +272,7 @@ public class SpannerTestcontainersAutoConfiguration {
 ## Boundaries
 
 ### Always
-- Depend on `gsswain-starter-core` (runtime) and `gsswain-starter-core-test` (test).
+- Depend on `springboot-starter-core` (runtime) and `springboot-starter-core-test` (test).
 - Register auto-configurations exclusively in `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`.
 - Configure Spanner's built-in OpenTelemetry integration (`SpannerOptions.enableOpenTelemetryTraces()` / `setOpenTelemetry(openTelemetry)`) using the `OpenTelemetry` bean provided by `starter-core` when present.
 - Ensure `SpannerEmulatorBootstrapper` executes BEFORE `SpannerTemplate` / Spring Data repository initialization uses the database (e.g., via `BeanFactoryPostProcessor` / `@DependsOn` / eager bootstrap bean wired ahead of `SpannerDatabaseAdminTemplate` consumers).
@@ -293,8 +293,8 @@ public class SpannerTestcontainersAutoConfiguration {
 
 ## Success Criteria
 
-1. Adding `gsswain-starter-spanner` configures `SpannerOptions` session pool defaults, RPC timeouts, OTel/Micrometer tracing, and `SpannerHealthIndicator` automatically with zero user boilerplate.
-2. Adding `gsswain-starter-spanner-test` starts `SpannerEmulatorContainer`, wires emulator properties, creates the configured instance and database, and applies `classpath*:db/spanner/*.sql` DDL automatically before tests run.
+1. Adding `springboot-starter-spanner` configures `SpannerOptions` session pool defaults, RPC timeouts, OTel/Micrometer tracing, and `SpannerHealthIndicator` automatically with zero user boilerplate.
+2. Adding `springboot-starter-spanner-test` starts `SpannerEmulatorContainer`, wires emulator properties, creates the configured instance and database, and applies `classpath*:db/spanner/*.sql` DDL automatically before tests run.
 3. Spring Data `SpannerRepository` and `SpannerTemplate` operations succeed in `integrationTest` against the bootstrapped emulator, emit Micrometer/OTel spans, and `/actuator/health` reports `spanner` as `UP`.
 4. `SpannerOptions` validation fails fast at startup with a clear message if `min-sessions > max-sessions` or timeouts are non-positive.
 5. `gsswain.spanner.enabled=false` and `gsswain.spanner.test.enabled=false` cleanly back off all beans.

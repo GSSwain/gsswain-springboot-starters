@@ -1,4 +1,4 @@
-# `gsswain-starter-pubsub` (`starters/starter-pubsub`)
+# `springboot-starter-pubsub` (`starters/starter-pubsub`)
 
 Production-hardened Google Cloud Pub/Sub starter combining `com.google.cloud:spring-cloud-gcp-starter-pubsub`, W3C Trace Context propagation (`traceparent`/`tracestate`), Jackson 3 & Protobuf payload serializers, bounded publisher/subscriber defaults, and an Actuator health indicator.
 
@@ -6,14 +6,14 @@ Production-hardened Google Cloud Pub/Sub starter combining `com.google.cloud:spr
 
 ```kotlin
 dependencies {
-    implementation("io.github.gsswain.starters:gsswain-starter-pubsub")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-pubsub-test")
+    implementation("io.github.gsswain.starters:springboot-starter-pubsub")
+    testImplementation("io.github.gsswain.starters:springboot-starter-pubsub-test")
 }
 ```
 
 ## 2. Auto-Configured Defaults
 
-- **Spring Cloud GCP Pub/Sub & Resilience Defaults:** Bundles `com.google.cloud:spring-cloud-gcp-starter-pubsub` (`8.3.1`) and `gsswain-starter-core`. `PubSubDefaultsEnvironmentPostProcessor` registers lowest-precedence publisher batching/retry timeouts and subscriber pull/ack/flow-control defaults so consumer `application.yml` values always win.
+- **Spring Cloud GCP Pub/Sub & Resilience Defaults:** Bundles `com.google.cloud:spring-cloud-gcp-starter-pubsub` (`8.3.1`) and `springboot-starter-core`. `PubSubDefaultsEnvironmentPostProcessor` registers lowest-precedence publisher batching/retry timeouts and subscriber pull/ack/flow-control defaults so consumer `application.yml` values always win.
 - **Jackson 3 & Protobuf Serializers:** Registers `Jackson3PubSubPayloadSerializer` (`application/json` using `tools.jackson.*`, primary by default) and `ProtobufPubSubPayloadSerializer` (`application/x-protobuf` with `protobuf-type` attribute) behind `PubSubPayloadSerializer`.
 - **W3C Trace Context Propagation:** `PubSubTraceContextPropagator`, `TracedPubSubPublisher` (`PRODUCER` spans + W3C attribute injection), and `TracedPubSubMessageHandler` (`CONSUMER` spans + W3C parent extraction + typed deserialization) propagate OpenTelemetry traces across Pub/Sub message boundaries.
 - **Bounded Actuator Health Indicator:** `PubSubHealthIndicator` verifies Pub/Sub connectivity within `gsswain.pubsub.health.timeout` (`3s`) by probing a configured topic or listing topics.
@@ -85,4 +85,4 @@ public class OrderEventGateway {
 
 ## 5. Test Starter & Testcontainers Behavior
 
-Add [`gsswain-starter-pubsub-test`](../starter-pubsub-test/README.md) and annotate integration tests with `@EnablePubSubEmulatorTest` to automatically boot a Testcontainers `2.0.5` `PubSubEmulatorContainer`, configure `NoCredentialsProvider`, and idempotently bootstrap topics and subscriptions.
+Add [`springboot-starter-pubsub-test`](../starter-pubsub-test/README.md) and annotate integration tests with `@EnablePubSubEmulatorTest` to automatically boot a Testcontainers `2.0.5` `PubSubEmulatorContainer`, configure `NoCredentialsProvider`, and idempotently bootstrap topics and subscriptions.

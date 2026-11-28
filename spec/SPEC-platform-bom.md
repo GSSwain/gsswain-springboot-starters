@@ -4,10 +4,10 @@
 
 Provide the monorepo's single authoritative dependency-management foundation via two published Gradle platform artifacts:
 
-1. **`io.github.gsswain.starters:gsswain-starters-bom`** (`platform/bom`): A Maven Bill of Materials (`java-platform`) that imports the curated upstream BOMs (Spring Boot, Spring Cloud, Spring Cloud GCP, Testcontainers) and constrains every internal starter (`gsswain-starter-*`, `gsswain-starter-*-test`) and non-BOM library to verified, compatible versions.
-2. **`io.github.gsswain.starters:gsswain-starters-catalog`** (`platform/catalog`): A published Gradle Version Catalog (`version-catalog`) mirroring `gradle/libs.versions.toml` plus typed aliases for all `gsswain-starter-*` modules for consumers who opt into Gradle catalog aliases alongside the `spring-boot-app` convention plugin.
+1. **`io.github.gsswain.starters:springboot-starters-bom`** (`platform/bom`): A Maven Bill of Materials (`java-platform`) that imports the curated upstream BOMs (Spring Boot, Spring Cloud, Spring Cloud GCP, Testcontainers) and constrains every internal starter (`springboot-starter-*`, `springboot-starter-*-test`) and non-BOM library to verified, compatible versions.
+2. **`io.github.gsswain.starters:gsswain-starters-catalog`** (`platform/catalog`): A published Gradle Version Catalog (`version-catalog`) mirroring `gradle/libs.versions.toml` plus typed aliases for all `springboot-starter-*` modules for consumers who opt into Gradle catalog aliases alongside the `spring-boot-app` convention plugin.
 
-Together with `convention-plugins`, `gsswain-starters-bom` guarantees the **single-version consumer contract**: upgrading one version number in a downstream `build.gradle.kts` atomically upgrades Spring Boot, Spring Cloud GCP, all starters, and all test/quality libraries with zero version conflicts.
+Together with `convention-plugins`, `springboot-starters-bom` guarantees the **single-version consumer contract**: upgrading one version number in a downstream `build.gradle.kts` atomically upgrades Spring Boot, Spring Cloud GCP, all starters, and all test/quality libraries with zero version conflicts.
 
 ---
 
@@ -27,7 +27,7 @@ Together with `convention-plugins`, `gsswain-starters-bom` guarantees the **sing
   - `com.tngtech.archunit:archunit-junit6:1.5.0`
   - `org.wiremock:wiremock-jetty12:3.13.2` (matches `starter-webclient-test` & avoids Testcontainers 1.x conflicts)
   - `net.ttddyy.observation:datasource-micrometer:2.3.0` & `net.ttddyy.observation:datasource-micrometer-spring-boot:2.3.0` (Spring Boot 4 `2.x` JDBC Micrometer/OTel observability used by `starter-postgres`)
-  - All 16 internal starter artifacts (`gsswain-starter-{core,web,webflux,webclient,pubsub,spanner,postgres,redis}` and their `-test` companions) constrained to `${project.version}`
+  - All 16 internal starter artifacts (`springboot-starter-{core,web,webflux,webclient,pubsub,spanner,postgres,redis}` and their `-test` companions) constrained to `${project.version}`
 - **Publishing Target:** GitHub Packages (`https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`)
 
 ---
@@ -60,7 +60,7 @@ gradle/
 └── libs.versions.toml                  # Single version source of truth for monorepo, BOM & catalog
 platform/
 ├── bom/
-│   ├── build.gradle.kts                # java-platform + maven-publish (gsswain-starters-bom)
+│   ├── build.gradle.kts                # java-platform + maven-publish (springboot-starters-bom)
 │   └── src/
 │       └── test/
 │           └── kotlin/
@@ -138,10 +138,10 @@ dependencies {
 publishing {
     publications {
         create<MavenPublication>("maven") {
-            artifactId = "gsswain-starters-bom"
+            artifactId = "springboot-starters-bom"
             from(components["javaPlatform"])
             pom {
-                name.set("gsswain-starters-bom")
+                name.set("springboot-starters-bom")
                 description.set(project.description)
                 url.set("https://github.com/gsswain/gsswain-springboot-starters")
             }
@@ -179,9 +179,9 @@ catalog {
             "core", "web", "webflux", "webclient",
             "pubsub", "spanner", "postgres", "redis"
         ).forEach { name ->
-            library("gsswain-starter-$name", "io.github.gsswain.starters", "gsswain-starter-$name")
+            library("springboot-starter-$name", "io.github.gsswain.starters", "springboot-starter-$name")
                 .versionRef(startersVersion)
-            library("gsswain-starter-$name-test", "io.github.gsswain.starters", "gsswain-starter-$name-test")
+            library("springboot-starter-$name-test", "io.github.gsswain.starters", "springboot-starter-$name-test")
                 .versionRef(startersVersion)
         }
     }
@@ -213,11 +213,11 @@ publishing {
 
 1. **BOM POM Structural Verification:** A Gradle verification task / JUnit test parses `platform/bom/build/publications/maven/pom-default.xml` and asserts:
    - All 4 upstream BOMs appear in `<dependencyManagement>` with `<type>pom</type>` and `<scope>import</scope>`.
-   - All 16 internal starter coordinates (`gsswain-starter-*` and `gsswain-starter-*-test`) appear with the exact current `${project.version}`.
+   - All 16 internal starter coordinates (`springboot-starter-*` and `springboot-starter-*-test`) appear with the exact current `${project.version}`.
    - Zero `SNAPSHOT` or empty version entries exist in release mode.
    - Zero legacy Jackson 2 (`com.fasterxml.jackson.databind`), JUnit 4 (`junit:junit`), or Testcontainers 1.x (`org.testcontainers:postgresql` without `testcontainers-` prefix) entries are declared in BOM constraints.
 2. **Dependency Resolution & Conflict Verification:** A dedicated resolution check resolves a synthetic configuration importing `project(":platform:bom")` alongside every managed library (Spring Boot 4.1.3, Spring Cloud GCP 8.3.1, Protobuf 4.x, Testcontainers 2.0.5, Pact 4.7.7, ArchUnit 1.5.0) and asserts zero broken coordinates and consistent `protobuf-java` major version (`4.x`) across gRPC/GCP and starter dependencies.
-3. **Catalog TOML Verification:** Parses `platform/catalog/build/version-catalog/libs.versions.toml` and verifies every `gsswain-starter-*` and `gsswain-starter-*-test` alias resolves to `io.github.gsswain.starters` with the current project version.
+3. **Catalog TOML Verification:** Parses `platform/catalog/build/version-catalog/libs.versions.toml` and verifies every `springboot-starter-*` and `springboot-starter-*-test` alias resolves to `io.github.gsswain.starters` with the current project version.
 4. **Consumer Zero-Version Smoke Test (via `convention-plugins` TestKit):** Confirms a published local BOM allows a standalone consumer build to declare starters without versions.
 
 ---
@@ -247,7 +247,7 @@ publishing {
 - [ ] `./gradlew :platform:bom:generatePomFileForMavenPublication` produces a valid Maven POM with all 4 upstream BOM imports, all 16 internal starter constraints, and all curated non-BOM constraints.
 - [ ] `./gradlew :platform:catalog:generateCatalogAsToml` produces a valid Gradle TOML catalog including all 16 starter aliases.
 - [ ] Zero unresolved artifacts or incompatible `protobuf-java` / Jackson / JUnit version conflicts when resolving all managed dependencies together.
-- [ ] Publishing to `mavenLocal` and importing `platform("io.github.gsswain.starters:gsswain-starters-bom:<version>")` in an external Gradle build resolves every starter and managed dependency with zero explicit versions.
+- [ ] Publishing to `mavenLocal` and importing `platform("io.github.gsswain.starters:springboot-starters-bom:<version>")` in an external Gradle build resolves every starter and managed dependency with zero explicit versions.
 - [ ] GitHub Packages Maven publication metadata (`groupId`, `artifactId`, `version`, repository URL) matches `io.github.gsswain.starters` and `https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`.
 
 ---

@@ -1,10 +1,10 @@
-# Spec: `starter-redis` (`gsswain-starter-redis` & `gsswain-starter-redis-test`) — V1
+# Spec: `starter-redis` (`springboot-starter-redis` & `springboot-starter-redis-test`) — V1
 
 ## Objective
 
-Provide an opinionated, production-ready Redis on GCP (Cloud Memorystore for Redis) Spring Boot 4 starter (`gsswain-starter-redis`) and matching zero-boilerplate Testcontainers test starter (`gsswain-starter-redis-test`) for services built on the `gsswain-springboot-starters` platform.
+Provide an opinionated, production-ready Redis on GCP (Cloud Memorystore for Redis) Spring Boot 4 starter (`springboot-starter-redis`) and matching zero-boilerplate Testcontainers test starter (`springboot-starter-redis-test`) for services built on the `gsswain-springboot-starters` platform.
 
-Consumers add `implementation("io.github.gsswain.starters:gsswain-starter-redis")` and `testImplementation("io.github.gsswain.starters:gsswain-starter-redis-test")` (with zero version numbers via `io.github.gsswain.starters.spring-boot-app`) and immediately receive:
+Consumers add `implementation("io.github.gsswain.starters:springboot-starter-redis")` and `testImplementation("io.github.gsswain.starters:springboot-starter-redis-test")` (with zero version numbers via `io.github.gsswain.starters.spring-boot-app`) and immediately receive:
 
 - Spring Data Redis configured with **Lettuce** (Netty-based, Java 25 Virtual Thread friendly) and hardened connection, command, and shutdown timeouts.
 - First-class GCP Memorystore security options via `gsswain.redis.*`: optional TLS with Memorystore server CA PEM loading, password AUTH, and optional GCP IAM token-based authentication via Lettuce `RedisCredentialsProvider`.
@@ -22,10 +22,10 @@ Consumers add `implementation("io.github.gsswain.starters:gsswain-starter-redis"
 | Gradle | **9.9.2** (Kotlin DSL) | Multi-module build via `io.github.gsswain.starters.java-library` & `.quality` |
 | Spring Boot | **4.1.3** | Modular starters (`spring-boot-starter-data-redis`, `spring-boot-starter-cache`, `spring-boot-starter-actuator`) |
 | Redis Client | **Lettuce** (managed by Boot 4.1.3 BOM) | Non-blocking Netty client, TLS, `RedisCredentialsProvider`, Micrometer `ClientResources` |
-| Core Starter | `io.github.gsswain.starters:gsswain-starter-core` | Structured GCP JSON logging, OTel/Micrometer tracing, Actuator defaults |
+| Core Starter | `io.github.gsswain.starters:springboot-starter-core` | Structured GCP JSON logging, OTel/Micrometer tracing, Actuator defaults |
 | Serialization | **Jackson 3** (`tools.jackson.*`) & **`protobuf-java` 4.36.2** | Safe, fast JSON and Protobuf `RedisSerializer` implementations |
 | GCP IAM Auth (optional) | `com.google.auth:google-auth-library-oauth2-http` (aligned with GCP BOM 8.3.1, `compileOnly`/`optional` or runtime via BOM) | Memorystore IAM short-lived OAuth2 access tokens |
-| Test Runtime | `io.github.gsswain.starters:gsswain-starter-core-test`, **JUnit 6**, **Testcontainers 2.0.5** (`testcontainers`, `testcontainers-junit-jupiter`), `spring-boot-testcontainers` | `@ServiceConnection(name = "redis")` container auto-wiring |
+| Test Runtime | `io.github.gsswain.starters:springboot-starter-core-test`, **JUnit 6**, **Testcontainers 2.0.5** (`testcontainers`, `testcontainers-junit-jupiter`), `spring-boot-testcontainers` | `@ServiceConnection(name = "redis")` container auto-wiring |
 | Quality Gates | Spotless **8.12.0** (Google Java Format), JaCoCo **0.8.16**, PITest **1.19.0 / 1.30.2** (`pitest-junit5-plugin` **1.2.3**), ArchUnit **1.5.0** (`archunit-junit6`), CycloneDX **3.6.1**, Trivy **v0.76.2** | Enforced by `convention-plugins` |
 
 ---
@@ -260,7 +260,7 @@ public class RedisTestcontainersAutoConfiguration {
      - `GcpIamRedisCredentialsProvider` refreshes OAuth2 access tokens via injected `GoogleCredentials` mock and propagates token failures clearly.
    - Serializer unit tests for `Jackson3RedisSerializer` (records, nested DTOs, null/empty byte arrays, malformed JSON) and `ProtobufRedisSerializer` (generated `Message` round-trip, invalid bytes).
 2. **Integration Tests (`integrationTest` source set, Testcontainers 2.0):**
-   - Boot a Spring Boot 4 test context with `gsswain-starter-redis` + `gsswain-starter-redis-test` with ZERO manual `@DynamicPropertySource` configuration.
+   - Boot a Spring Boot 4 test context with `springboot-starter-redis` + `springboot-starter-redis-test` with ZERO manual `@DynamicPropertySource` configuration.
    - Assert `RedisTemplate` set/get round-trips for JSON (Jackson 3) and Protobuf payloads, and assert `@Cacheable` applies configured `key-prefix` and TTL.
    - Assert `RedisTestHelper.flushAll()` isolates test state cleanly.
    - Verify Lettuce Micrometer metrics (`lettuce.command.*`) appear in `MeterRegistry`, OTel spans are emitted for Redis commands, and `/actuator/health` reports `redis: UP`.
@@ -274,7 +274,7 @@ public class RedisTestcontainersAutoConfiguration {
 ## Boundaries
 
 ### Always
-- Depend on `gsswain-starter-core` (runtime) and `gsswain-starter-core-test` (test).
+- Depend on `springboot-starter-core` (runtime) and `springboot-starter-core-test` (test).
 - Register auto-configurations exclusively in `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` (use `META-INF/spring.factories` only for `EnvironmentPostProcessor`).
 - Use **Lettuce** exclusively (never Jedis) and **Jackson 3** (`tools.jackson.*`) exclusively (never Jackson 2 or `JdkSerializationRedisSerializer`).
 - Use `@ServiceConnection(name = "redis")` with `GenericContainer("redis:7-alpine")` in `starter-redis-test`.
@@ -296,9 +296,9 @@ public class RedisTestcontainersAutoConfiguration {
 
 ## Success Criteria
 
-1. Adding `gsswain-starter-redis` configures Lettuce timeouts, `ClientOptions`, Micrometer Lettuce latency metrics, OTel tracing, Jackson 3 / Protobuf serializers, and `RedisCacheConfiguration` defaults with zero user boilerplate.
+1. Adding `springboot-starter-redis` configures Lettuce timeouts, `ClientOptions`, Micrometer Lettuce latency metrics, OTel tracing, Jackson 3 / Protobuf serializers, and `RedisCacheConfiguration` defaults with zero user boilerplate.
 2. Configuring `gsswain.redis.tls.*` or `gsswain.redis.auth.mode=GCP_IAM` wires Memorystore CA PEM truststore and OAuth2 token-backed `RedisCredentialsProvider` cleanly.
-3. Adding `gsswain-starter-redis-test` starts Testcontainers `redis:7-alpine` via `@ServiceConnection(name = "redis")`, disables Memorystore TLS/IAM automatically, and passes full read/write/cache integration tests with zero test boilerplate.
+3. Adding `springboot-starter-redis-test` starts Testcontainers `redis:7-alpine` via `@ServiceConnection(name = "redis")`, disables Memorystore TLS/IAM automatically, and passes full read/write/cache integration tests with zero test boilerplate.
 4. Integration tests verify Lettuce Micrometer metrics (`lettuce.command.*`), OTel command spans, Jackson 3 & Protobuf round-trips, and `/actuator/health` `redis: UP`.
 5. `gsswain.redis.enabled=false` and `gsswain.redis.test.enabled=false` cleanly back off all beans.
 6. `./gradlew :starters:starter-redis:qualityCheck :starters:starter-redis-test:qualityCheck` passes Spotless, unit tests, integration tests, ArchUnit, JaCoCo (>= 80% line / 70% branch), PITest (>= 60% mutation score), CycloneDX SBOM, and Trivy scan (and `:check` passes the fast local gate cleanly without Docker).

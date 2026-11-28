@@ -6,7 +6,7 @@ plugins {
 description = "Dual HTTP client starter supporting reactive WebClient (Reactor Netty HTTP/2) and blocking RestClient (JDK 25 HttpClient HTTP/2) with Protobuf codecs and W3C OTel tracing"
 
 dependencies {
-    api("io.github.gsswain.starters:gsswain-starter-core")
+    api("io.github.gsswain.starters:springboot-starter-core")
     api("org.springframework.boot:spring-boot-starter-webclient")
     api("org.springframework.boot:spring-boot-starter-restclient")
     api("io.projectreactor.netty:reactor-netty-http")
@@ -14,7 +14,7 @@ dependencies {
 
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
 
-    testImplementation("io.github.gsswain.starters:gsswain-starter-core-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-core-test")
     testImplementation("io.projectreactor:reactor-test")
 
     integrationTestImplementation("org.testcontainers:testcontainers-junit-jupiter")

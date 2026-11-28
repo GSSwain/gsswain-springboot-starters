@@ -26,7 +26,7 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * Spring Boot 4 auto-configuration for {@code gsswain-starter-pubsub}.
+ * Spring Boot 4 auto-configuration for {@code springboot-starter-pubsub}.
  *
  * <p>Registers Jackson 3 and Protobuf payload serializers, W3C Trace Context propagation helpers,
  * traced publisher/consumer wrappers, and a bounded Actuator {@link HealthIndicator}.

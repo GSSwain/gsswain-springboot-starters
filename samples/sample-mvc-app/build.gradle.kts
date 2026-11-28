@@ -10,18 +10,18 @@ description =
     "Reference Spring Boot 4 WebMVC + Virtual Threads Order Service proving single-version starter consumption"
 
 dependencies {
-    // Zero version numbers — all versions come from gsswain-starters-bom auto-imported by the plugin
-    implementation("io.github.gsswain.starters:gsswain-starter-web")
-    implementation("io.github.gsswain.starters:gsswain-starter-postgres")
-    implementation("io.github.gsswain.starters:gsswain-starter-redis")
-    implementation("io.github.gsswain.starters:gsswain-starter-pubsub")
-    implementation("io.github.gsswain.starters:gsswain-starter-webclient")
+    // Zero version numbers — all versions come from springboot-starters-bom auto-imported by the plugin
+    implementation("io.github.gsswain.starters:springboot-starter-web")
+    implementation("io.github.gsswain.starters:springboot-starter-postgres")
+    implementation("io.github.gsswain.starters:springboot-starter-redis")
+    implementation("io.github.gsswain.starters:springboot-starter-pubsub")
+    implementation("io.github.gsswain.starters:springboot-starter-webclient")
 
-    testImplementation("io.github.gsswain.starters:gsswain-starter-web-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-postgres-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-redis-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-pubsub-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-webclient-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-web-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-postgres-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-redis-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-pubsub-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-webclient-test")
 
     contractTestImplementation("au.com.dius.pact.consumer:junit5")
     contractTestImplementation("au.com.dius.pact.provider:spring7")

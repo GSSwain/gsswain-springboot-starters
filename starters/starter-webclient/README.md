@@ -1,4 +1,4 @@
-# `gsswain-starter-webclient`
+# `springboot-starter-webclient`
 
 Server-agnostic dual outbound HTTP client starter on **Spring Boot 4.1.3** supporting **both** reactive `WebClient` (Reactor Netty HTTP/2) and blocking `RestClient` (JDK 25 `HttpClient` HTTP/2, Virtual Thread friendly) with binary Protocol Buffers codecs, W3C `traceparent` observation propagation, bounded timeouts/pools, and named client overrides.
 
@@ -12,14 +12,14 @@ plugins {
 }
 
 dependencies {
-    implementation("io.github.gsswain.starters:gsswain-starter-webclient")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-webclient-test")
+    implementation("io.github.gsswain.starters:springboot-starter-webclient")
+    testImplementation("io.github.gsswain.starters:springboot-starter-webclient-test")
 }
 ```
 
 ## What's Included
 
-- Transitive `gsswain-starter-core`, `spring-boot-starter-webclient`, `spring-boot-starter-restclient`, `io.projectreactor.netty:reactor-netty-http`, and `com.google.protobuf:protobuf-java:4.36.2`.
+- Transitive `springboot-starter-core`, `spring-boot-starter-webclient`, `spring-boot-starter-restclient`, `io.projectreactor.netty:reactor-netty-http`, and `com.google.protobuf:protobuf-java:4.36.2`.
 - **Zero web-server bleed:** Pulls neither Tomcat/WebMVC nor WebFlux server auto-configurations — safe in Servlet apps (`starter-web`), Reactive apps (`starter-webflux`), and non-web workers alike (enforced by ArchUnit `WebClientStarterArchitectureTest`).
 - **Reactive `WebClient` (`ReactiveWebClientAutoConfiguration`):** Configures Reactor Netty `ConnectionProvider`, `ChannelOption.CONNECT_TIMEOUT_MILLIS`, Netty `ReadTimeoutHandler`/`WriteTimeoutHandler`, `responseTimeout`, HTTP/2 protocol negotiation (`H2` + `H2C` + `HTTP11`, or prior-knowledge `H2C` when opted in), `ProtobufDecoder`/`ProtobufEncoder` with `maxInMemorySize` cap, and `ObservationRegistry` W3C trace propagation.
 - **Blocking `RestClient` (`BlockingRestClientAutoConfiguration`):** Configures JDK 25 `java.net.http.HttpClient` (`Version.HTTP_2`) + `JdkClientHttpRequestFactory` with connect/read timeouts, `ClientBinaryProtobufHttpMessageConverter` (supporting both `application/x-protobuf` and `application/protobuf` with exact `Content-Length` for HTTP/2 `h2c` POST compatibility), and `ObservationRegistry` W3C trace propagation.

@@ -3,7 +3,7 @@ package io.github.gsswain.starters.core.properties;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
-/** Configuration properties for {@code gsswain-starter-core} under {@code gsswain.core.*}. */
+/** Configuration properties for {@code springboot-starter-core} under {@code gsswain.core.*}. */
 @ConfigurationProperties(prefix = "gsswain.core")
 public record GsswainCoreProperties(
     @DefaultValue("true") boolean enabled,

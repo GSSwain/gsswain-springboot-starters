@@ -4,7 +4,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
 /**
- * Configuration properties for {@code gsswain-starter-redis-test} under {@code
+ * Configuration properties for {@code springboot-starter-redis-test} under {@code
  * gsswain.redis.test.*}.
  */
 @ConfigurationProperties(prefix = "gsswain.redis.test")

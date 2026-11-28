@@ -19,7 +19,6 @@ dependencyResolutionManagement {
 
 val allSubprojects = listOf(
     "platform:bom",
-    "platform:catalog",
     "starters:starter-core",
     "starters:starter-core-test",
     "starters:starter-web",

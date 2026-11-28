@@ -1,18 +1,18 @@
-# `gsswain-starter-spanner-test`
+# `springboot-starter-spanner-test`
 
-Companion test starter for [`gsswain-starter-spanner`](../starter-spanner/README.md) providing zero-boilerplate Testcontainers 2.0.5 `SpannerEmulatorContainer` (`org.testcontainers.gcloud.SpannerEmulatorContainer`) auto-configuration, eager instance/database/DDL bootstrapping (`classpath*:db/spanner/*.sql`), and `@EnableSpannerEmulatorTest`.
+Companion test starter for [`springboot-starter-spanner`](../starter-spanner/README.md) providing zero-boilerplate Testcontainers 2.0.5 `SpannerEmulatorContainer` (`org.testcontainers.gcloud.SpannerEmulatorContainer`) auto-configuration, eager instance/database/DDL bootstrapping (`classpath*:db/spanner/*.sql`), and `@EnableSpannerEmulatorTest`.
 
 ## Coordinates & Usage
 
 ```kotlin
 dependencies {
-    testImplementation("io.github.gsswain.starters:gsswain-starter-spanner-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-spanner-test")
 }
 ```
 
 ## What's Included
 
-- Transitive `gsswain-starter-spanner`, `gsswain-starter-core-test`, `spring-boot-testcontainers`, and `org.testcontainers:testcontainers-gcloud` (`2.0.5`).
+- Transitive `springboot-starter-spanner`, `springboot-starter-core-test`, `spring-boot-testcontainers`, and `org.testcontainers:testcontainers-gcloud` (`2.0.5`).
 - **`SpannerTestcontainersAutoConfiguration`:** Runs before `GcpContextAutoConfiguration` and `GcpSpannerAutoConfiguration`, starts `SpannerEmulatorContainer`, eagerly runs `SpannerEmulatorBootstrapper` (idempotent instance, database, and DDL creation), supplies `NoCredentials` (no GCP ADC needed in tests), and wires `spring.cloud.gcp.spanner.*` emulator properties via `DynamicPropertyRegistrar`.
 - **`SpannerDdlScriptParser`:** Deterministically loads and parses DDL files from `classpath*:db/spanner/*.sql` (stripping `--` and `/* ... */` comments while preserving quoted literals).
 - **`SpannerEmulatorBootstrapper.truncateAllTables(DatabaseClient)`:** Utility to wipe all user tables between integration tests cleanly.

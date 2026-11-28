@@ -87,6 +87,6 @@ class JavaLibraryPluginFunctionalTest {
         assertEquals(TaskOutcome.SUCCESS, result.task(":sourcesJar")?.outcome)
         assertEquals(TaskOutcome.SUCCESS, result.task(":javadocJar")?.outcome)
         val pomText = File(projectDir, "build/publications/maven/pom-default.xml").readText()
-        assertTrue(pomText.contains("<artifactId>gsswain-starter-demo</artifactId>"))
+        assertTrue(pomText.contains("<artifactId>springboot-starter-demo</artifactId>"))
     }
 }

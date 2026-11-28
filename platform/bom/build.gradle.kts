@@ -41,12 +41,12 @@ dependencies {
             if (rootProject.findProject(runtimePath) != null) {
                 api(project(runtimePath))
             } else {
-                api("io.github.gsswain.starters:gsswain-starter-$name:${project.version}")
+                api("io.github.gsswain.starters:springboot-starter-$name:${project.version}")
             }
             if (rootProject.findProject(testPath) != null) {
                 api(project(testPath))
             } else {
-                api("io.github.gsswain.starters:gsswain-starter-$name-test:${project.version}")
+                api("io.github.gsswain.starters:springboot-starter-$name-test:${project.version}")
             }
         }
 
@@ -73,10 +73,10 @@ dependencies {
 publishing {
     publications {
         create<MavenPublication>("maven") {
-            artifactId = "gsswain-starters-bom"
+            artifactId = "springboot-starters-bom"
             from(components["javaPlatform"])
             pom {
-                name.set("gsswain-starters-bom")
+                name.set("springboot-starters-bom")
                 description.set(project.description)
                 url.set("https://github.com/gsswain/gsswain-springboot-starters")
             }
@@ -240,7 +240,7 @@ val verifyBomPom =
         pomFile.set(layout.buildDirectory.file("publications/maven/pom-default.xml"))
         expectedVersion.set(project.version.toString())
         expectedStarterArtifacts.set(
-            starterNames.flatMap { listOf("gsswain-starter-$it", "gsswain-starter-$it-test") },
+            starterNames.flatMap { listOf("springboot-starter-$it", "springboot-starter-$it-test") },
         )
     }
 

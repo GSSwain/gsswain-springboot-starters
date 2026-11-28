@@ -2,12 +2,12 @@
 
 ## Objective
 
-Build and publish a self-contained Gradle 9.9.2 Kotlin DSL convention plugin bundle (`io.github.gsswain.starters:gsswain-starters-convention-plugins`) that standardizes builds across both this monorepo (via `includeBuild("convention-plugins")`) and every downstream consumer repository.
+Build and publish a self-contained Gradle 9.9.2 Kotlin DSL convention plugin bundle (`io.github.gsswain.starters:springboot-starters-convention-plugins`) that standardizes builds across both this monorepo (via `includeBuild("convention-plugins")`) and every downstream consumer repository.
 
 It exposes three composable plugin IDs:
 1. **`io.github.gsswain.starters.quality`** — Configures separate Gradle JVM Test Suites (`test`, `integrationTest`, `contractTest`, `archTest`), Spotless (Google Java Format), JaCoCo (`>= 80%` line / `>= 70%` branch), PITest (`>= 60%` mutation score on JUnit 6), CycloneDX SBOM generation, and Trivy vulnerability scanning.
-2. **`io.github.gsswain.starters.java-library`** — Applies `java-library`, `maven-publish`, `io.github.gsswain.starters.quality`, Java 25 LTS toolchain, auto-imports `gsswain-starters-bom` at the plugin's own version, and configures GitHub Packages publishing.
-3. **`io.github.gsswain.starters.spring-boot-app`** — The **single-version consumer plugin**: applies `java`, Spring Boot Gradle Plugin (`4.1.3`), `io.github.gsswain.starters.quality`, Java 25 LTS toolchain, and **automatically imports `platform("io.github.gsswain.starters:gsswain-starters-bom:<pluginVersion>")`** across all main, annotation-processor, and test-suite configurations so consumers declare **zero versions** on any starter or managed dependency.
+2. **`io.github.gsswain.starters.java-library`** — Applies `java-library`, `maven-publish`, `io.github.gsswain.starters.quality`, Java 25 LTS toolchain, auto-imports `springboot-starters-bom` at the plugin's own version, and configures GitHub Packages publishing.
+3. **`io.github.gsswain.starters.spring-boot-app`** — The **single-version consumer plugin**: applies `java`, Spring Boot Gradle Plugin (`4.1.3`), `io.github.gsswain.starters.quality`, Java 25 LTS toolchain, and **automatically imports `platform("io.github.gsswain.starters:springboot-starters-bom:<pluginVersion>")`** across all main, annotation-processor, and test-suite configurations so consumers declare **zero versions** on any starter or managed dependency.
 
 ---
 
@@ -114,7 +114,7 @@ class SpringBootAppConventionPlugin : Plugin<Project> {
             if (extension.autoAddCore.get()) {
                 project.dependencies.add(
                     "implementation",
-                    "io.github.gsswain.starters:gsswain-starter-core",
+                    "io.github.gsswain.starters:springboot-starter-core",
                 )
             }
         }
@@ -129,7 +129,7 @@ class SpringBootAppConventionPlugin : Plugin<Project> {
 
     private fun configureBomAutoImport(project: Project) {
         val bomVersion = PluginVersion.current()
-        val bomCoordinate = "io.github.gsswain.starters:gsswain-starters-bom:$bomVersion"
+        val bomCoordinate = "io.github.gsswain.starters:springboot-starters-bom:$bomVersion"
         val bomPlatform = project.dependencies.platform(bomCoordinate)
 
         // Apply BOM across all compile, processor, and test-suite configurations
@@ -158,10 +158,10 @@ class SpringBootAppConventionPlugin : Plugin<Project> {
 
 ### Interface Contracts Exposed to All Modules & Consumers
 
-1. **Embedded Version Property (`PluginVersion.current()`) & Atomic Release Versioning:** `convention-plugins/settings.gradle.kts` sets `rootProject.name = "convention-plugins"` (matching `:convention-plugins:publish` in CI). `convention-plugins/build.gradle.kts` resolves `version` from `-PreleaseVersion=<X.Y.Z>` (falling back to root `../gradle.properties`), generates `META-INF/gsswain-starters-version.properties` containing `version=${project.version}`, and embeds it into the plugin JAR. At runtime, both `java-library` and `spring-boot-app` read this version to import `io.github.gsswain.starters:gsswain-starters-bom:<version>`, stamping the exact same `<X.Y.Z>` across BOM, Catalog, convention plugins, and all 16 starters atomically. Inside the monorepo itself, Gradle dependency substitution maps `io.github.gsswain.starters:gsswain-starters-bom` to `project(":platform:bom")` so local builds never require pre-publishing!
+1. **Embedded Version Property (`PluginVersion.current()`) & Atomic Release Versioning:** `convention-plugins/settings.gradle.kts` sets `rootProject.name = "convention-plugins"` (matching `:convention-plugins:publish` in CI). `convention-plugins/build.gradle.kts` resolves `version` from `-PreleaseVersion=<X.Y.Z>` (falling back to root `../gradle.properties`), generates `META-INF/gsswain-starters-version.properties` containing `version=${project.version}`, and embeds it into the plugin JAR. At runtime, both `java-library` and `spring-boot-app` read this version to import `io.github.gsswain.starters:springboot-starters-bom:<version>`, stamping the exact same `<X.Y.Z>` across BOM, Catalog, convention plugins, and all 16 starters atomically. Inside the monorepo itself, Gradle dependency substitution maps `io.github.gsswain.starters:springboot-starters-bom` to `project(":platform:bom")` so local builds never require pre-publishing!
 2. **Test Suites Contract (`io.github.gsswain.starters.quality`):**
    - `test` (`src/test/java`) — Fast unit tests (JUnit 6, no Docker).
-   - `integrationTest` (`src/integrationTest/java`) — Testcontainers 2.0.5 integration tests; `integrationTestImplementation` extends `testImplementation` and `integrationTestRuntimeOnly` extends `testRuntimeOnly` (in addition to `main` output & runtime dependencies) so consumer `testImplementation("io.github.gsswain.starters:gsswain-starter-*-test")` declarations work in `integrationTest` with zero duplicate dependency entries; runs after `test`.
+   - `integrationTest` (`src/integrationTest/java`) — Testcontainers 2.0.5 integration tests; `integrationTestImplementation` extends `testImplementation` and `integrationTestRuntimeOnly` extends `testRuntimeOnly` (in addition to `main` output & runtime dependencies) so consumer `testImplementation("io.github.gsswain.starters:springboot-starter-*-test")` declarations work in `integrationTest` with zero duplicate dependency entries; runs after `test`.
    - `contractTest` (`src/contractTest/java`) — Pact JVM 4.7.7 consumer/provider contract tests (also extends `testImplementation`/`testRuntimeOnly`); runs after `test`.
    - `archTest` (`src/archTest/java`) — ArchUnit 1.5.0 (`archunit-junit6`) architecture tests; runs as part of `check`.
    - Every suite automatically configures `useJUnitPlatform()` and adds `junit-platform-launcher` on runtimeOnly to prevent JUnit 6 launcher mismatches.
@@ -185,8 +185,8 @@ class SpringBootAppConventionPlugin : Plugin<Project> {
 All verification uses **Gradle TestKit** (`gradleTestKit()`) running real isolated Gradle 9.9.2 projects against a temporary local Maven repository containing the locally published BOM and plugins:
 
 1. **Single-Version Consumer Proof (`SpringBootAppPluginFunctionalTest`):**
-   - Creates a minimal consumer `build.gradle.kts` with ONLY `id("io.github.gsswain.starters.spring-boot-app") version "<version>"` and unversioned `implementation("io.github.gsswain.starters:gsswain-starter-core")`.
-   - Asserts `./gradlew dependencies --configuration runtimeClasspath` resolves Spring Boot `4.1.3` and `gsswain-starter-core` with zero version declarations and passes `--configuration-cache`.
+   - Creates a minimal consumer `build.gradle.kts` with ONLY `id("io.github.gsswain.starters.spring-boot-app") version "<version>"` and unversioned `implementation("io.github.gsswain.starters:springboot-starter-core")`.
+   - Asserts `./gradlew dependencies --configuration runtimeClasspath` resolves Spring Boot `4.1.3` and `springboot-starter-core` with zero version declarations and passes `--configuration-cache`.
 2. **Test Suite Isolation (`QualityPluginFunctionalTest`):**
    - Verifies `test`, `integrationTest`, `contractTest`, and `archTest` compile and run independently from their respective `src/<suite>/java` directories on JUnit 6.
 3. **Quality Gate Enforcement (`QualityPluginFunctionalTest`):**
@@ -215,7 +215,7 @@ All verification uses **Gradle TestKit** (`gradleTestKit()`) running real isolat
 
 ### Never
 - Hardcode GitHub Packages tokens or personal credentials anywhere in plugin code or tests.
-- Require downstream consumers to manually add `platform("io.github.gsswain.starters:gsswain-starters-bom:...")` or specify starter versions.
+- Require downstream consumers to manually add `platform("io.github.gsswain.starters:springboot-starters-bom:...")` or specify starter versions.
 - Pull JUnit 4 (`junit:junit`) or legacy `junit-platform-runner` onto any test suite classpath.
 
 ---
@@ -241,5 +241,5 @@ All verification uses **Gradle TestKit** (`gradleTestKit()`) running real isolat
 
 ## Open Questions
 
-1. **In-Monorepo Version Substitution:** Confirm using Gradle `dependencySubstitution` in root `settings.gradle.kts` (`substitute(module("io.github.gsswain.starters:gsswain-starters-bom")).using(project(":platform:bom"))`, plus each starter) so monorepo subprojects and `samples/*` resolve against local workspace modules automatically while external consumers resolve from GitHub Packages.
+1. **In-Monorepo Version Substitution:** Confirm using Gradle `dependencySubstitution` in root `settings.gradle.kts` (`substitute(module("io.github.gsswain.starters:springboot-starters-bom")).using(project(":platform:bom"))`, plus each starter) so monorepo subprojects and `samples/*` resolve against local workspace modules automatically while external consumers resolve from GitHub Packages.
 2. **Trivy Scan Input:** Decide whether `trivyScan` defaults to scanning the CycloneDX SBOM (`trivy sbom build/reports/sbom/bom.json`, which reflects the exact Gradle-resolved graph) or `trivy fs .` (which also catches secrets/misconfigs); recommending `trivy sbom` in the per-module Gradle task + `trivy fs .` at repo root in CI gives both exact dependency accuracy and secret/IaC scanning.

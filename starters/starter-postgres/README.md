@@ -1,4 +1,4 @@
-# `gsswain-starter-postgres` (`starters/starter-postgres`)
+# `springboot-starter-postgres` (`starters/starter-postgres`)
 
 Production-hardened JDBC PostgreSQL starter for Google Cloud SQL combining `com.google.cloud:spring-cloud-gcp-starter-sql-postgresql`, HikariCP pool & server-side timeout defaults, Flyway migrations, and `datasource-micrometer` observability. *(JDBC-only in V1; R2DBC is deferred to V2.)*
 
@@ -6,8 +6,8 @@ Production-hardened JDBC PostgreSQL starter for Google Cloud SQL combining `com.
 
 ```kotlin
 dependencies {
-    implementation("io.github.gsswain.starters:gsswain-starter-postgres")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-postgres-test")
+    implementation("io.github.gsswain.starters:springboot-starter-postgres")
+    testImplementation("io.github.gsswain.starters:springboot-starter-postgres-test")
 }
 ```
 
@@ -69,4 +69,4 @@ public class OrderRepository {
 
 ## 5. Test Starter & Testcontainers Behavior
 
-Add [`gsswain-starter-postgres-test`](../starter-postgres-test/README.md) and annotate integration tests with `@EnablePostgresTest` to automatically boot a Testcontainers `2.0.5` `PostgreSQLContainer` (`postgres:17-alpine`) via `@ServiceConnection` while disabling Cloud SQL Socket Factory automatically.
+Add [`springboot-starter-postgres-test`](../starter-postgres-test/README.md) and annotate integration tests with `@EnablePostgresTest` to automatically boot a Testcontainers `2.0.5` `PostgreSQLContainer` (`postgres:17-alpine`) via `@ServiceConnection` while disabling Cloud SQL Socket Factory automatically.

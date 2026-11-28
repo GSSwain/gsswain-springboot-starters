@@ -1,18 +1,18 @@
-# `gsswain-starter-webflux-test`
+# `springboot-starter-webflux-test`
 
-Companion test starter for [`gsswain-starter-webflux`](../starter-webflux/README.md) bundling Spring Boot 4's modular `spring-boot-starter-webflux-test`, `reactor-test` (`StepVerifier`), `WebTestClient` Protocol Buffers helpers, RFC 7807 assertions, Reactor context-propagation assertions, and Testcontainers 2.x JUnit 6 support.
+Companion test starter for [`springboot-starter-webflux`](../starter-webflux/README.md) bundling Spring Boot 4's modular `spring-boot-starter-webflux-test`, `reactor-test` (`StepVerifier`), `WebTestClient` Protocol Buffers helpers, RFC 7807 assertions, Reactor context-propagation assertions, and Testcontainers 2.x JUnit 6 support.
 
 ## Coordinates & Usage
 
 ```kotlin
 dependencies {
-    testImplementation("io.github.gsswain.starters:gsswain-starter-webflux-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-webflux-test")
 }
 ```
 
 ## What's Included
 
-- Transitive `gsswain-starter-webflux`, `gsswain-starter-core-test`, `spring-boot-starter-webflux-test` (JUnit 6, `@WebFluxTest`, `WebTestClient`, `@MockitoBean`), `io.projectreactor:reactor-test`, `protobuf-java`, and `org.testcontainers:testcontainers-junit-jupiter`.
+- Transitive `springboot-starter-webflux`, `springboot-starter-core-test`, `spring-boot-starter-webflux-test` (JUnit 6, `@WebFluxTest`, `WebTestClient`, `@MockitoBean`), `io.projectreactor:reactor-test`, `protobuf-java`, and `org.testcontainers:testcontainers-junit-jupiter`.
 
 ## Test Helpers & Annotations (`io.github.gsswain.starters.webflux.test`)
 

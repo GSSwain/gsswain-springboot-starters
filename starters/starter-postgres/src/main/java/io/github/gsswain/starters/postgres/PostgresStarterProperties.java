@@ -5,7 +5,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
 /**
- * Configuration properties for {@code gsswain-starter-postgres} under {@code gsswain.postgres.*}.
+ * Configuration properties for {@code springboot-starter-postgres} under {@code
+ * gsswain.postgres.*}.
  */
 @ConfigurationProperties(prefix = "gsswain.postgres")
 public record PostgresStarterProperties(

@@ -6,7 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.util.unit.DataSize;
 
 /**
- * Configuration properties for {@code gsswain-starter-webclient} under the {@code
+ * Configuration properties for {@code springboot-starter-webclient} under the {@code
  * gsswain.webclient} prefix.
  *
  * @param http2 HTTP/2 protocol settings

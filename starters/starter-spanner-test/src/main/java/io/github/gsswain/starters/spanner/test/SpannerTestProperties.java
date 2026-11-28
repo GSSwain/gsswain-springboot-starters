@@ -5,7 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
 /**
- * Configuration properties for {@code gsswain-starter-spanner-test}.
+ * Configuration properties for {@code springboot-starter-spanner-test}.
  *
  * @param enabled master switch enabling or disabling Spanner emulator Testcontainers auto-wiring
  * @param image Docker image name for the Cloud Spanner emulator

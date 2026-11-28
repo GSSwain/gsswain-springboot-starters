@@ -5,7 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
 /**
- * Configuration properties for {@code gsswain-starter-pubsub}.
+ * Configuration properties for {@code springboot-starter-pubsub}.
  *
  * @param enabled master switch enabling or disabling starter auto-configuration
  * @param serializer default payload serializer format ({@code JSON} or {@code PROTOBUF})

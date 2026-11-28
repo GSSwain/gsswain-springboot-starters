@@ -113,9 +113,9 @@ group = "com.example.smoke"
 version = "1.0.0"
 
 dependencies {
-    // ZERO version numbers — all managed by gsswain-starters-bom auto-imported by spring-boot-app
-    implementation("io.github.gsswain.starters:gsswain-starter-web")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-web-test")
+    // ZERO version numbers — all managed by springboot-starters-bom auto-imported by spring-boot-app
+    implementation("io.github.gsswain.starters:springboot-starter-web")
+    testImplementation("io.github.gsswain.starters:springboot-starter-web-test")
 }
 EOF
 
@@ -183,12 +183,12 @@ DEPS_OUTPUT="$(
   cd "${WORK_DIR}" && ./gradlew --no-daemon dependencies --configuration runtimeClasspath
 )"
 
-if ! grep -Fq "io.github.gsswain.starters:gsswain-starter-core" <<< "${DEPS_OUTPUT}"; then
-  echo "ERROR: Expected auto-added gsswain-starter-core on runtimeClasspath" >&2
+if ! grep -Fq "io.github.gsswain.starters:springboot-starter-core" <<< "${DEPS_OUTPUT}"; then
+  echo "ERROR: Expected auto-added springboot-starter-core on runtimeClasspath" >&2
   exit 1
 fi
-if ! grep -Fq "io.github.gsswain.starters:gsswain-starter-web" <<< "${DEPS_OUTPUT}"; then
-  echo "ERROR: Expected gsswain-starter-web on runtimeClasspath" >&2
+if ! grep -Fq "io.github.gsswain.starters:springboot-starter-web" <<< "${DEPS_OUTPUT}"; then
+  echo "ERROR: Expected springboot-starter-web on runtimeClasspath" >&2
   exit 1
 fi
 if ! grep -Fq "${RELEASE_VERSION}" <<< "${DEPS_OUTPUT}"; then

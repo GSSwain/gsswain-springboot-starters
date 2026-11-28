@@ -27,7 +27,7 @@ class SpringBootAppConventionPlugin : Plugin<Project> {
             if (extension.autoAddCore.get()) {
                 project.dependencies.add(
                     "implementation",
-                    "io.github.gsswain.starters:gsswain-starter-core",
+                    "io.github.gsswain.starters:springboot-starter-core",
                 )
             }
         }
@@ -53,7 +53,7 @@ class SpringBootAppConventionPlugin : Plugin<Project> {
                 project.dependencies.platform(localBom)
             } else {
                 project.dependencies.platform(
-                    "io.github.gsswain.starters:gsswain-starters-bom:${PluginVersion.current()}",
+                    "io.github.gsswain.starters:springboot-starters-bom:${PluginVersion.current()}",
                 )
             }
         listOf(

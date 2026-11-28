@@ -13,7 +13,7 @@ Four dedicated JVM Test Suites are configured on **JUnit 6** (`junit-platform-la
 | `integrationTest` | `src/integrationTest/java` | Testcontainers `2.0.5` real container/emulator tests | `qualityCheck` |
 | `contractTest` | `src/contractTest/java` | Pact JVM `4.7.7` consumer (`junit5`) & provider (`spring7`) tests | `qualityCheck` |
 
-`integrationTest`, `contractTest`, and `archTest` automatically extend `testImplementation` and `testRuntimeOnly`, so declaring `testImplementation("io.github.gsswain.starters:gsswain-starter-*-test")` makes test starters available across all four suites without duplication.
+`integrationTest`, `contractTest`, and `archTest` automatically extend `testImplementation` and `testRuntimeOnly`, so declaring `testImplementation("io.github.gsswain.starters:springboot-starter-*-test")` makes test starters available across all four suites without duplication.
 
 ### Fast Local Gate vs Full CI Gate
 
@@ -54,11 +54,11 @@ gsswainQuality {
 
 Never manually instantiate `PostgreSQLContainer`, `PubSubEmulatorContainer`, `SpannerEmulatorContainer`, or Redis containers in consumer tests. Add the companion `*-test` starter and annotate your test class:
 
-- **PostgreSQL:** `@EnablePostgresTest` (`gsswain-starter-postgres-test`) — starts `postgres:17-alpine` via `@ServiceConnection` and automatically disables Cloud SQL Socket Factory (`spring.cloud.gcp.sql.enabled=false`).
-- **Redis:** `@EnableRedisTest(flushBeforeEach = true)` (`gsswain-starter-redis-test`) — starts `redis:7-alpine` via `@ServiceConnection(name = "redis")` and disables Memorystore TLS/IAM security.
-- **Pub/Sub:** `@EnablePubSubEmulatorTest` (`gsswain-starter-pubsub-test`) — starts `PubSubEmulatorContainer` and bootstraps declared topics/subscriptions.
-- **Spanner:** `@EnableSpannerEmulatorTest` (`gsswain-starter-spanner-test`) — starts `SpannerEmulatorContainer` and applies DDL scripts from `classpath*:db/spanner/*.sql`.
-- **WireMock:** `@EnableWireMockContainer` (`gsswain-starter-webclient-test`) — starts `wiremock/wiremock:3.13.2` for HTTP/2 & Protobuf stubbing.
+- **PostgreSQL:** `@EnablePostgresTest` (`springboot-starter-postgres-test`) — starts `postgres:17-alpine` via `@ServiceConnection` and automatically disables Cloud SQL Socket Factory (`spring.cloud.gcp.sql.enabled=false`).
+- **Redis:** `@EnableRedisTest(flushBeforeEach = true)` (`springboot-starter-redis-test`) — starts `redis:7-alpine` via `@ServiceConnection(name = "redis")` and disables Memorystore TLS/IAM security.
+- **Pub/Sub:** `@EnablePubSubEmulatorTest` (`springboot-starter-pubsub-test`) — starts `PubSubEmulatorContainer` and bootstraps declared topics/subscriptions.
+- **Spanner:** `@EnableSpannerEmulatorTest` (`springboot-starter-spanner-test`) — starts `SpannerEmulatorContainer` and applies DDL scripts from `classpath*:db/spanner/*.sql`.
+- **WireMock:** `@EnableWireMockContainer` (`springboot-starter-webclient-test`) — starts `wiremock/wiremock:3.13.2` for HTTP/2 & Protobuf stubbing.
 
 Requirements: Docker daemon running locally (`Docker 29.x` or compatible) for `integrationTest`.
 
@@ -70,7 +70,7 @@ Requirements: Docker daemon running locally (`Docker 29.x` or compatible) for `i
 
 ## 5. ArchUnit (`1.5.0`) Architecture Enforcement
 
-All modules use `com.tngtech.archunit:archunit-junit6` and can import reusable rules from `CoreArchRules` (`gsswain-starter-core-test`):
+All modules use `com.tngtech.archunit:archunit-junit6` and can import reusable rules from `CoreArchRules` (`springboot-starter-core-test`):
 
 - No `@Autowired` field injection (constructor injection only)
 - No legacy `com.fasterxml.jackson.*` imports (Jackson 3 `tools.jackson.*` only)

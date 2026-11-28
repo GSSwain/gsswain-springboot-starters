@@ -2,15 +2,15 @@
 
 ## Objective
 
-Provide an opinionated, production-ready Spring MVC starter (`gsswain-starter-web`) and matching test starter (`gsswain-starter-web-test`) for blocking HTTP services in the `gsswain-springboot-starters` monorepo.
+Provide an opinionated, production-ready Spring MVC starter (`springboot-starter-web`) and matching test starter (`springboot-starter-web-test`) for blocking HTTP services in the `gsswain-springboot-starters` monorepo.
 
-Consumers apply the single-version convention plugin (`io.github.gsswain.starters.spring-boot-app`) and declare `gsswain-starter-web` without a version to automatically receive:
-- **Spring Boot 4 modularized Spring MVC** (`spring-boot-starter-webmvc` on Tomcat 11 / Jakarta EE 11) paired with Java 25 Virtual Threads from `gsswain-starter-core` (eliminating `synchronized` thread pinning under JEP 491).
+Consumers apply the single-version convention plugin (`io.github.gsswain.starters.spring-boot-app`) and declare `springboot-starter-web` without a version to automatically receive:
+- **Spring Boot 4 modularized Spring MVC** (`spring-boot-starter-webmvc` on Tomcat 11 / Jakarta EE 11) paired with Java 25 Virtual Threads from `springboot-starter-core` (eliminating `synchronized` thread pinning under JEP 491).
 - **HTTP/2 enabled by default** (`server.http2.enabled=true`), supporting `h2c` (cleartext HTTP/2) in internal/mesh environments and ALPN `h2` automatically when TLS (`server.ssl.enabled=true`) is configured.
 - **Protocol Buffers (`application/x-protobuf` and `application/protobuf`) auto-configured by default** via `ProtobufHttpMessageConverter` while preserving Jackson 3 (`tools.jackson.*`) JSON as the default when no Protobuf `Accept` header is sent.
 - **RFC 7807 / RFC 9457 `ProblemDetail` global exception handling** with structured validation error fields and automatic Micrometer/OpenTelemetry `traceId` enrichment, without leaking internal stack traces.
 - **Strict isolation from Spring WebFlux** so Servlet-based services never suffer accidental reactive classpath bleed or ambiguous web-application type detection.
-- **Zero-boilerplate testing (`gsswain-starter-web-test`)** bundling Spring Boot 4's modular `spring-boot-starter-webmvc-test`, `MockMvc`/`MockMvcTester` Protobuf request/assertion helpers, `ProblemDetail` matchers, and Testcontainers 2.x integration support.
+- **Zero-boilerplate testing (`springboot-starter-web-test`)** bundling Spring Boot 4's modular `spring-boot-starter-webmvc-test`, `MockMvc`/`MockMvcTester` Protobuf request/assertion helpers, `ProblemDetail` matchers, and Testcontainers 2.x integration support.
 
 ### Configuration Properties & Public API Contract
 
@@ -38,12 +38,12 @@ Consumers apply the single-version convention plugin (`io.github.gsswain.starter
 | Language | Java 25 LTS (Gradle toolchain; JEP 491 Virtual Threads) | Runtime & compilation target |
 | Build Tool | Gradle 9.9.2 (Kotlin DSL) | Multi-module build & publishing |
 | Framework | Spring Boot 4.1.3 (`spring-boot-starter-webmvc`, `spring-boot-starter-validation`) | Modular Boot 4 Spring MVC + Tomcat 11 + Jakarta EE 11 |
-| Core Starter | `io.github.gsswain.starters:gsswain-starter-core` | Structured JSON logging, OTel/Micrometer tracing, Actuator, Virtual Threads |
+| Core Starter | `io.github.gsswain.starters:springboot-starter-core` | Structured JSON logging, OTel/Micrometer tracing, Actuator, Virtual Threads |
 | JSON Serialization | Jackson 3 (`tools.jackson.*`, managed by Boot 4 BOM) | Default JSON & `application/problem+json` serialization |
 | Protobuf | `com.google.protobuf:protobuf-java:4.36.2` (aligned with GCP BOM) | Binary Protobuf message support (`ProtobufHttpMessageConverter`) |
 | Protobuf Build Plugin (tests) | `com.google.protobuf` Gradle plugin `0.10.1` | Compiles test-only `.proto` fixtures |
 | Metadata Processor | `org.springframework.boot:spring-boot-configuration-processor` | Generates `spring-configuration-metadata.json` for `gsswain.web.*` |
-| Test Starter Base | `io.github.gsswain.starters:gsswain-starter-core-test`, `spring-boot-starter-webmvc-test` | JUnit 6, `@WebMvcTest` (`org.springframework.boot.webmvc.test.autoconfigure`), `MockMvc` / `MockMvcTester`, `@MockitoBean` |
+| Test Starter Base | `io.github.gsswain.starters:springboot-starter-core-test`, `spring-boot-starter-webmvc-test` | JUnit 6, `@WebMvcTest` (`org.springframework.boot.webmvc.test.autoconfigure`), `MockMvc` / `MockMvcTester`, `@MockitoBean` |
 | Integration & Containers | Testcontainers `2.0.5` (`testcontainers-junit-jupiter`) | Base Testcontainers lifecycle support |
 | Contract Testing | Pact JVM `4.7.7` (`au.com.dius.pact.provider:spring7`) | Boot 4 / Spring 7 provider verification |
 | Architecture Testing | ArchUnit `1.5.0` (`com.tngtech.archunit:archunit-junit6`) | Enforces Servlet/WebFlux isolation & auto-config rules |
@@ -217,13 +217,13 @@ public class WebProtobufAutoConfiguration {
 ## Boundaries
 
 - **Always:**
-  - Depend on `gsswain-starter-core` (runtime) and `gsswain-starter-core-test` (test) and inherit all managed versions from `gsswain-starters-bom`.
+  - Depend on `springboot-starter-core` (runtime) and `springboot-starter-core-test` (test) and inherit all managed versions from `springboot-starters-bom`.
   - Register auto-configurations exclusively in `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` and guard every bean with `@ConditionalOnMissingBean` and `@ConditionalOnWebApplication(type = Type.SERVLET)`.
   - Keep `server.http2.enabled=true` and `spring.mvc.problemdetails.enabled=true` at lowest `PropertySource` precedence so application configs can override them.
   - Validate that JSON remains the default media type when `Accept` is omitted or `*/*`.
   - Run Spotless, unit tests, integration tests, ArchUnit, JaCoCo, and PITest before completing changes.
 - **Ask first:**
-  - Adding any new transitive runtime dependency to `gsswain-starter-web` (e.g., CORS/security/compression libraries or alternative servlet containers like Jetty/Undertow).
+  - Adding any new transitive runtime dependency to `springboot-starter-web` (e.g., CORS/security/compression libraries or alternative servlet containers like Jetty/Undertow).
   - Changing the `gsswain.web.*` property schema or default values in a backward-incompatible way.
   - Adding Protobuf-encoded error response payloads (`google.rpc.Status`) alongside RFC 7807 JSON.
 - **Never:**
@@ -241,7 +241,7 @@ public class WebProtobufAutoConfiguration {
 5. Triggering validation (`400`) and unhandled (`500`) errors returns `application/problem+json` conforming to RFC 7807 with `type`, `title`, `status`, `detail`, `instance`, `timestamp`, and `traceId`, and omits stack traces.
 6. Setting `gsswain.web.protobuf.enabled=false` or `gsswain.web.problem-details.enabled=false` or `server.http2.enabled=false` cleanly disables the respective behavior without breaking startup.
 7. ArchUnit (`archTest`) confirms zero WebFlux/Reactor Netty classes on `starter-web` compile/runtime classpaths; JaCoCo passes (>= 80% line / >= 70% branch); PITest passes (>= 60% mutation score); Spotless passes.
-8. `gsswain-starter-web-test` enables a consumer `@WebMvcTest` to send and assert Protobuf messages in <= 3 lines using `ProtobufMockMvcSupport`.
+8. `springboot-starter-web-test` enables a consumer `@WebMvcTest` to send and assert Protobuf messages in <= 3 lines using `ProtobufMockMvcSupport`.
 
 ## Out of Scope (Deferred)
 

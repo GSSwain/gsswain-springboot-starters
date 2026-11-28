@@ -15,8 +15,8 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 
 /**
- * Early Spring Boot 4 auto-configuration for {@code gsswain-starter-spanner} that registers tuned
- * {@link SessionPoolOptions} and {@link SpannerOptionsConfiguration} before {@link
+ * Early Spring Boot 4 auto-configuration for {@code springboot-starter-spanner} that registers
+ * tuned {@link SessionPoolOptions} and {@link SpannerOptionsConfiguration} before {@link
  * GcpSpannerAutoConfiguration} initializes the Spanner client.
  */
 @AutoConfiguration(before = GcpSpannerAutoConfiguration.class)

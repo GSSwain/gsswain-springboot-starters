@@ -1,4 +1,4 @@
-# `gsswain-starter-core-test` (`starters/starter-core-test`)
+# `springboot-starter-core-test` (`starters/starter-core-test`)
 
 Reusable JUnit 6 test foundation for asserting GCP Cloud Logging JSON output, OpenTelemetry W3C traces, Testcontainers `2.0.5` defaults, and ArchUnit `1.5.0` architecture rules.
 
@@ -6,7 +6,7 @@ Reusable JUnit 6 test foundation for asserting GCP Cloud Logging JSON output, Op
 
 ```kotlin
 dependencies {
-    testImplementation("io.github.gsswain.starters:gsswain-starter-core-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-core-test")
 }
 ```
 

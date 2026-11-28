@@ -8,7 +8,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Configures Google Cloud Spanner client OpenTelemetry trace and metric hooks using the {@link
- * OpenTelemetry} instance provided by {@code gsswain-starter-core}.
+ * OpenTelemetry} instance provided by {@code springboot-starter-core}.
  */
 public final class SpannerOpenTelemetryCustomizer {
 

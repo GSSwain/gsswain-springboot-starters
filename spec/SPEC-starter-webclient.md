@@ -2,17 +2,17 @@
 
 ## Objective
 
-Provide a unified, production-ready outbound HTTP client starter (`gsswain-starter-webclient`) and matching WireMock-backed test starter (`gsswain-starter-webclient-test`) that supports **both** reactive `WebClient` (Reactor Netty) and blocking `RestClient` (JDK `HttpClient` / optional Jetty) in the `gsswain-springboot-starters` monorepo.
+Provide a unified, production-ready outbound HTTP client starter (`springboot-starter-webclient`) and matching WireMock-backed test starter (`springboot-starter-webclient-test`) that supports **both** reactive `WebClient` (Reactor Netty) and blocking `RestClient` (JDK `HttpClient` / optional Jetty) in the `gsswain-springboot-starters` monorepo.
 
-Consumers apply `io.github.gsswain.starters.spring-boot-app` (single version) and declare `gsswain-starter-webclient` without a version to automatically receive:
+Consumers apply `io.github.gsswain.starters.spring-boot-app` (single version) and declare `springboot-starter-webclient` without a version to automatically receive:
 - **Dual-client support without server bleed**: Works cleanly in Spring MVC services (`starter-web`), Spring WebFlux services (`starter-webflux`), and non-web worker apps — auto-configuring `RestClient.Builder` (via `spring-boot-starter-restclient`) and `WebClient.Builder` (via `spring-boot-starter-webclient`) without pulling in Tomcat or Reactor Netty HTTP servers.
 - **HTTP/2 enabled by default** on both clients:
   - Reactive `WebClient`: Reactor Netty `HttpClient` configured for `H2` (ALPN over TLS) + `H2C` / `HTTP11` (configurable `h2c` upgrade vs prior knowledge to avoid mesh/server protocol hangs).
   - Blocking `RestClient`: JDK 25 `java.net.http.HttpClient` (`Version.HTTP_2`, Virtual Thread friendly) by default, with optional Jetty `JettyClientHttpRequestFactory` support when Jetty HTTP client is on the classpath or configured.
 - **Protobuf codecs (`application/x-protobuf` and `application/protobuf`) auto-configured by default** for both `WebClient` (`ProtobufEncoder`/`ProtobufDecoder` with `maxInMemorySize` cap) and `RestClient` (`ProtobufHttpMessageConverter`), while keeping Jackson 3 JSON intact.
-- **W3C trace-context propagation (`traceparent` / `tracestate`) and client metrics** wired automatically via Micrometer `ObservationRegistry` + OpenTelemetry from `gsswain-starter-core`.
+- **W3C trace-context propagation (`traceparent` / `tracestate`) and client metrics** wired automatically via Micrometer `ObservationRegistry` + OpenTelemetry from `springboot-starter-core`.
 - **Sensible, externalized timeouts and connection-pool defaults** under `gsswain.webclient.*`, plus optional per-named-client overrides (`gsswain.webclient.clients.<name>.*`).
-- **Zero-boilerplate contract & integration testing (`gsswain-starter-webclient-test`)** providing a Testcontainers 2.x WireMock container (`wiremock/wiremock`) with HTTP/2 support, a JUnit 6 extension / `DynamicPropertyRegistrar`, and Protobuf + W3C `traceparent` stubbing/verification helpers.
+- **Zero-boilerplate contract & integration testing (`springboot-starter-webclient-test`)** providing a Testcontainers 2.x WireMock container (`wiremock/wiremock`) with HTTP/2 support, a JUnit 6 extension / `DynamicPropertyRegistrar`, and Protobuf + W3C `traceparent` stubbing/verification helpers.
 
 ### Configuration Properties & Public API Contract
 
@@ -52,12 +52,12 @@ Consumers apply `io.github.gsswain.starters.spring-boot-app` (single version) an
 | Build Tool | Gradle 9.9.2 (Kotlin DSL) | Multi-module build & publishing |
 | Framework (Blocking Client) | Spring Boot 4.1.3 (`spring-boot-starter-restclient`) | Modular Boot 4 `RestClient` + `RestClientCustomizer` (`org.springframework.boot.restclient`) |
 | Framework (Reactive Client) | Spring Boot 4.1.3 (`spring-boot-starter-webclient`, `io.projectreactor.netty:reactor-netty-http`) | Modular Boot 4 `WebClient` + `WebClientCustomizer` (`org.springframework.boot.webclient`) |
-| Core Starter | `io.github.gsswain.starters:gsswain-starter-core` | Micrometer `ObservationRegistry`, OTel W3C `traceparent` propagation, structured logging |
+| Core Starter | `io.github.gsswain.starters:springboot-starter-core` | Micrometer `ObservationRegistry`, OTel W3C `traceparent` propagation, structured logging |
 | JSON Serialization | Jackson 3 (`tools.jackson.*`, managed by Boot 4 BOM) | Default JSON client codecs |
 | Protobuf | `com.google.protobuf:protobuf-java:4.36.2` | `ProtobufEncoder`/`ProtobufDecoder` (`WebClient`) & `ProtobufHttpMessageConverter` (`RestClient`) |
 | Protobuf Build Plugin (tests) | `com.google.protobuf` Gradle plugin `0.10.1` | Compiles test-only `.proto` fixtures |
 | Metadata Processor | `org.springframework.boot:spring-boot-configuration-processor` | Generates `spring-configuration-metadata.json` for `gsswain.webclient.*` |
-| Test Starter Base | `io.github.gsswain.starters:gsswain-starter-core-test`, Testcontainers `2.0.5` (`testcontainers-junit-jupiter`) | Container-based HTTP/2 & Protobuf testing on JUnit 6 |
+| Test Starter Base | `io.github.gsswain.starters:springboot-starter-core-test`, Testcontainers `2.0.5` (`testcontainers-junit-jupiter`) | Container-based HTTP/2 & Protobuf testing on JUnit 6 |
 | WireMock (Test Starter) | `org.wiremock:wiremock-jetty12:3.13.2` (client DSL) + Docker image `wiremock/wiremock:3.13.2` | WireMock container + Java stubbing/verification API (avoids Testcontainers 1.x / JUnit 4 conflicts) |
 | Contract Testing | Pact JVM `4.7.7` (`au.com.dius.pact.consumer:junit5`) | Consumer contract verification for outbound calls |
 | Architecture Testing | ArchUnit `1.5.0` (`com.tngtech.archunit:archunit-junit6`) | Enforces zero server-runtime bleed (no Tomcat / WebMVC / WebFlux server) |
@@ -253,7 +253,7 @@ public class BlockingRestClientAutoConfiguration {
 ## Boundaries
 
 - **Always:**
-  - Depend on `gsswain-starter-core` (runtime) and `gsswain-starter-core-test` (test), inheriting all managed versions from `gsswain-starters-bom`.
+  - Depend on `springboot-starter-core` (runtime) and `springboot-starter-core-test` (test), inheriting all managed versions from `springboot-starters-bom`.
   - Register auto-configurations in `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` using Boot 4 `WebClientCustomizer` and `RestClientCustomizer`.
   - Keep `starter-webclient` strictly server-agnostic so it composes cleanly with `starter-web`, `starter-webflux`, or non-web batch/worker applications.
   - Propagate W3C `traceparent` headers automatically when `ObservationRegistry` is present.
@@ -278,7 +278,7 @@ public class BlockingRestClientAutoConfiguration {
 5. Integration tests prove slow WireMock responses fail deterministically when exceeding configured `gsswain.webclient.timeouts.read` / `response` durations.
 6. `GsswainHttpClientFactory` creates distinct named `WebClient` and `RestClient` instances honoring `gsswain.webclient.clients.<name>.*` overrides.
 7. ArchUnit (`archTest`) confirms zero WebMVC/Tomcat/WebFlux-server dependencies; Pact (`contractTest`), JaCoCo (>= 80% line / >= 70% branch), PITest (>= 60%), and Spotless all pass.
-8. `gsswain-starter-webclient-test` allows a consumer test class to spin up an HTTP/2 WireMock Testcontainer and stub/verify Protobuf + `traceparent` in <= 5 lines via `@EnableWireMockContainer` and `ProtobufWireMockSupport`.
+8. `springboot-starter-webclient-test` allows a consumer test class to spin up an HTTP/2 WireMock Testcontainer and stub/verify Protobuf + `traceparent` in <= 5 lines via `@EnableWireMockContainer` and `ProtobufWireMockSupport`.
 
 ## Out of Scope (Deferred)
 
@@ -291,5 +291,5 @@ public class BlockingRestClientAutoConfiguration {
 ## Open Questions
 
 1. **Jetty `RestClient` auto-configuration fallback:** Should V1 include an optional `@ConditionalOnClass(org.eclipse.jetty.client.HttpClient.class)` bean for `JettyClientHttpRequestFactory` (for consumers needing `h2c` prior-knowledge with blocking `RestClient`), or rely purely on JDK 25 `java.net.http.HttpClient` + consumer `@Bean` override in V1?
-2. **WireMock Testcontainers artifact vs custom `GenericContainer`:** Should `gsswain-starter-webclient-test` wrap `GenericContainer<>("wiremock/wiremock:3.13.2")` directly (guaranteed Testcontainers 2.0.5 + JUnit 6 compatibility) rather than depending on `org.wiremock.integrations.testcontainers:wiremock-testcontainers-module:1.0-alpha-15` (still alpha and may target Testcontainers 1.x)? *(Recommended for V1: direct `GenericContainer` wrapper + `org.wiremock:wiremock-jetty12:3.13.2` client API.)*
+2. **WireMock Testcontainers artifact vs custom `GenericContainer`:** Should `springboot-starter-webclient-test` wrap `GenericContainer<>("wiremock/wiremock:3.13.2")` directly (guaranteed Testcontainers 2.0.5 + JUnit 6 compatibility) rather than depending on `org.wiremock.integrations.testcontainers:wiremock-testcontainers-module:1.0-alpha-15` (still alpha and may target Testcontainers 1.x)? *(Recommended for V1: direct `GenericContainer` wrapper + `org.wiremock:wiremock-jetty12:3.13.2` client API.)*
 3. **Reactor Netty `WebClient` `h2c` default:** When `gsswain.webclient.http2.enabled=true` and `h2c-prior-knowledge=false` on cleartext `http://` URLs, Reactor Netty supports `HttpProtocol.H2C` + `HttpProtocol.HTTP11` (upgrade). Confirm whether `h2c-prior-knowledge` should be configurable per-named-client (included in V1 spec above) for internal GCP services that require prior knowledge.

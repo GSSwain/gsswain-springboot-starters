@@ -2,16 +2,16 @@
 
 ## Objective
 
-Provide an opinionated, non-blocking Spring WebFlux starter (`gsswain-starter-webflux`) and matching test starter (`gsswain-starter-webflux-test`) on Reactor Netty for high-concurrency reactive services in the `gsswain-springboot-starters` monorepo.
+Provide an opinionated, non-blocking Spring WebFlux starter (`springboot-starter-webflux`) and matching test starter (`springboot-starter-webflux-test`) on Reactor Netty for high-concurrency reactive services in the `gsswain-springboot-starters` monorepo.
 
-Consumers apply `io.github.gsswain.starters.spring-boot-app` (single version) and declare `gsswain-starter-webflux` without a version to automatically receive:
-- **Spring Boot 4 modularized WebFlux on Reactor Netty** (`spring-boot-starter-webflux`) combined with `gsswain-starter-core` (structured GCP JSON logging, OpenTelemetry/Micrometer tracing, Actuator probes).
+Consumers apply `io.github.gsswain.starters.spring-boot-app` (single version) and declare `springboot-starter-webflux` without a version to automatically receive:
+- **Spring Boot 4 modularized WebFlux on Reactor Netty** (`spring-boot-starter-webflux`) combined with `springboot-starter-core` (structured GCP JSON logging, OpenTelemetry/Micrometer tracing, Actuator probes).
 - **HTTP/2 enabled by default on Reactor Netty** (`server.http2.enabled=true`), supporting `h2c` (cleartext HTTP/2) when TLS is disabled and ALPN `h2` automatically when `server.ssl.enabled=true` is configured.
 - **Reactive Protocol Buffers codecs (`ProtobufEncoder` / `ProtobufDecoder`) auto-configured by default** for `application/x-protobuf` and `application/protobuf`, with safe direct-memory bounds (`maxInMemorySize`), automatic offloading of large Protobuf payloads onto `Schedulers.boundedElastic()` so Reactor Netty event loops are never blocked, and strict protection against binary `DataBuffer` body-logging leaks.
 - **Reactor automatic context propagation enabled by default** (`spring.reactor.context-propagation=auto` + `Hooks.enableAutomaticContextPropagation()`), ensuring Micrometer/OpenTelemetry `traceId`/`spanId` and SLF4J MDC fields (`logging.googleapis.com/trace`, `logging.googleapis.com/spanId`) flow intact across `Mono`/`Flux` operators and scheduler hops.
 - **RFC 7807 / RFC 9457 reactive error handling** covering both `@RestController` endpoints and functional `RouterFunction` / filter-level errors with `traceId` enrichment.
 - **Strict isolation from Spring WebMVC / Servlet APIs** so reactive apps never accidentally boot Tomcat or block event loops.
-- **Zero-boilerplate reactive testing (`gsswain-starter-webflux-test`)** bundling Boot 4's `spring-boot-starter-webflux-test`, `WebTestClient` Protobuf helpers, context-propagation assertions, Netty direct-memory leak detection support, and Testcontainers 2.x integration support.
+- **Zero-boilerplate reactive testing (`springboot-starter-webflux-test`)** bundling Boot 4's `spring-boot-starter-webflux-test`, `WebTestClient` Protobuf helpers, context-propagation assertions, Netty direct-memory leak detection support, and Testcontainers 2.x integration support.
 
 ### Configuration Properties & Public API Contract
 
@@ -49,13 +49,13 @@ Consumers apply `io.github.gsswain.starters.spring-boot-app` (single version) an
 | Language | Java 25 LTS (Gradle toolchain) | Runtime & compilation target |
 | Build Tool | Gradle 9.9.2 (Kotlin DSL) | Multi-module build & publishing |
 | Framework | Spring Boot 4.1.3 (`spring-boot-starter-webflux`, `spring-boot-starter-validation`) | Modular Boot 4 WebFlux + Reactor Netty |
-| Core Starter | `io.github.gsswain.starters:gsswain-starter-core` | Structured GCP JSON logging, OTel/Micrometer tracing, Actuator |
+| Core Starter | `io.github.gsswain.starters:springboot-starter-core` | Structured GCP JSON logging, OTel/Micrometer tracing, Actuator |
 | Context Propagation | Micrometer `context-propagation` + `reactor-core` (managed by Boot 4 BOM) | Automatic Reactor `Context` ↔ `ThreadLocal`/MDC/OTel bridging |
 | JSON Serialization | Jackson 3 (`tools.jackson.*`, managed by Boot 4 BOM) | Default JSON & `application/problem+json` codecs |
 | Protobuf | `com.google.protobuf:protobuf-java:4.36.2` | Reactive `ProtobufEncoder` / `ProtobufDecoder` |
 | Protobuf Build Plugin (tests) | `com.google.protobuf` Gradle plugin `0.10.1` | Compiles test-only `.proto` fixtures |
 | Metadata Processor | `org.springframework.boot:spring-boot-configuration-processor` | Generates `spring-configuration-metadata.json` for `gsswain.webflux.*` |
-| Test Starter Base | `io.github.gsswain.starters:gsswain-starter-core-test`, `spring-boot-starter-webflux-test`, `io.projectreactor:reactor-test` | JUnit 6, `@WebFluxTest` (`org.springframework.boot.webflux.test.autoconfigure`), `WebTestClient`, `StepVerifier`, `@MockitoBean` |
+| Test Starter Base | `io.github.gsswain.starters:springboot-starter-core-test`, `spring-boot-starter-webflux-test`, `io.projectreactor:reactor-test` | JUnit 6, `@WebFluxTest` (`org.springframework.boot.webflux.test.autoconfigure`), `WebTestClient`, `StepVerifier`, `@MockitoBean` |
 | Integration & Containers | Testcontainers `2.0.5` (`testcontainers-junit-jupiter`) | Base Testcontainers lifecycle support |
 | Contract Testing | Pact JVM `4.7.7` (`au.com.dius.pact.provider:spring7`) | Boot 4 / Spring 7 provider verification |
 | Architecture Testing | ArchUnit `1.5.0` (`com.tngtech.archunit:archunit-junit6`) | Enforces WebFlux/WebMVC isolation & non-blocking rules |
@@ -234,7 +234,7 @@ public class WebFluxProtobufAutoConfiguration {
 ## Boundaries
 
 - **Always:**
-  - Depend on `gsswain-starter-core` (runtime) and `gsswain-starter-core-test` (test), inheriting all versions from `gsswain-starters-bom`.
+  - Depend on `springboot-starter-core` (runtime) and `springboot-starter-core-test` (test), inheriting all versions from `springboot-starters-bom`.
   - Register auto-configurations in `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` guarded by `@ConditionalOnWebApplication(type = Type.REACTIVE)` and `@ConditionalOnMissingBean`.
   - Enforce `maxInMemorySize` on Protobuf decoding and explicitly release `DataBuffer`s on cancel/error paths.
   - Keep binary `application/x-protobuf` / `application/protobuf` streams excluded from body-logging filters.
@@ -258,7 +258,7 @@ public class WebFluxProtobufAutoConfiguration {
 5. Integration test proves an inbound W3C `traceparent` header propagates into both Micrometer `Tracer` and SLF4J MDC across `Mono.delay` and `publishOn(Schedulers.boundedElastic())` hops.
 6. Both `@RestController` validation/runtime errors and `RouterFunction` errors return RFC 7807 `application/problem+json` with `traceId` and without stack traces.
 7. ArchUnit (`archTest`) confirms zero WebMVC/Servlet/Tomcat dependencies and zero `.block*()` calls in main sources; JaCoCo (>= 80% line / >= 70% branch), PITest (>= 60%), and Spotless all pass.
-8. `gsswain-starter-webflux-test` enables a consumer `@WebFluxTest` to exchange and assert Protobuf payloads and context propagation cleanly using `ProtobufWebTestClientSupport`.
+8. `springboot-starter-webflux-test` enables a consumer `@WebFluxTest` to exchange and assert Protobuf payloads and context propagation cleanly using `ProtobufWebTestClientSupport`.
 
 ## Out of Scope (Deferred)
 

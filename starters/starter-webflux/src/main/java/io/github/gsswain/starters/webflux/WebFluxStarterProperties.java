@@ -4,7 +4,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.util.unit.DataSize;
 
 /**
- * Configuration properties for {@code gsswain-starter-webflux} under the {@code gsswain.webflux}
+ * Configuration properties for {@code springboot-starter-webflux} under the {@code gsswain.webflux}
  * prefix.
  *
  * @param http2 Reactor Netty HTTP/2 defaults

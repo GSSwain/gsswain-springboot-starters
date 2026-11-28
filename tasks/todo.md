@@ -15,12 +15,12 @@
     - `gradle/libs.versions.toml` pins the full verified Nov 2026 baseline (Boot `4.1.3`, Cloud `2025.1.2`, GCP `8.3.1`, Testcontainers `2.0.5`, `logstash-logback-encoder` `9.0`, `protobuf-java` `4.36.2`, `protobuf` plugin `0.10.1`, Pact `4.7.7`, ArchUnit `1.5.0`, WireMock Jetty 12 `3.13.2`, `datasource-micrometer[:spring-boot]` `2.3.0`, Spotless `8.12.0`, JaCoCo `0.8.16`, PITest `1.19.0` / `1.30.2` / `pitest-junit5-plugin` `1.2.3`, CycloneDX `3.6.1`).
   - **Verify:** `./gradlew --version && ./gradlew projects`
 
-- [x] **T1.2: Implement `platform/bom` (`gsswain-starters-bom`) & `platform/catalog` (`gsswain-starters-catalog`) with verification tests**
+- [x] **T1.2: Implement `platform/bom` (`springboot-starters-bom`) & `platform/catalog` (`gsswain-starters-catalog`) with verification tests**
   - **Owner:** `foundation-platform`
   - **Files:** `platform/bom/build.gradle.kts`, `platform/bom/src/test/kotlin/io/github/gsswain/starters/platform/BomVerificationTest.kt`, `platform/catalog/build.gradle.kts`, `platform/catalog/src/test/kotlin/io/github/gsswain/starters/platform/CatalogVerificationTest.kt`
   - **Acceptance:**
     - `platform/bom` imports all 4 upstream BOMs (`spring-boot-dependencies`, `spring-cloud-dependencies`, `spring-cloud-gcp-dependencies`, `testcontainers-bom`) and constrains all curated non-BOM libs + all 16 internal starters (dynamically or via published coords aligned to `project.version`).
-    - `platform/catalog` publishes `libs.versions.toml` + all 16 `gsswain-starter-*` / `gsswain-starter-*-test` aliases.
+    - `platform/catalog` publishes `libs.versions.toml` + all 16 `springboot-starter-*` / `springboot-starter-*-test` aliases.
     - Verification tests assert valid BOM POM, zero legacy Jackson 2 / JUnit 4 / TC 1.x constraints, zero `protobuf-java` resolution conflicts with GCP `libraries-bom`, valid Catalog TOML, and `-PreleaseVersion` stamping.
   - **Verify:** `./gradlew :platform:bom:build :platform:bom:check :platform:catalog:build :platform:catalog:check -PreleaseVersion=0.1.0-test`
 
@@ -35,14 +35,14 @@
     - `convention-plugins/settings.gradle.kts` sets `rootProject.name = "convention-plugins"` and imports `../gradle/libs.versions.toml`.
     - Resolves `version` from `-PreleaseVersion` (fallback `../gradle.properties`) and embeds `META-INF/gsswain-starters-version.properties`.
     - `io.github.gsswain.starters.quality` wires JVM Test Suites (`test`, `integrationTest` & `contractTest` extending `testImplementation`/`testRuntimeOnly`, `archTest`) on JUnit 6 + `junit-platform-launcher`, Spotless `8.12.0` (Google Java Format), JaCoCo `0.8.16` (`>=80%` line / `>=70%` branch), PITest `1.19.0` + `1.30.2` + `pitest-junit5-plugin:1.2.3` (`>=60%`), CycloneDX `3.6.1` (`build/reports/sbom/bom.json`), Configuration-Cache-safe `trivyScan` (`v0.76.2`), Protobuf exclusions, and `check` vs `qualityCheck`.
-    - `io.github.gsswain.starters.java-library` and `io.github.gsswain.starters.spring-boot-app` configure Java 25 toolchain (`-Pgsswain.javaVersion` fallback), auto-import `gsswain-starters-bom:<pluginVersion>` across all configurations, bundle `com.google.protobuf:0.10.1` + auto `protoc:4.36.2`, and configure GitHub Packages publishing / Boot `buildInfo()`.
+    - `io.github.gsswain.starters.java-library` and `io.github.gsswain.starters.spring-boot-app` configure Java 25 toolchain (`-Pgsswain.javaVersion` fallback), auto-import `springboot-starters-bom:<pluginVersion>` across all configurations, bundle `com.google.protobuf:0.10.1` + auto `protoc:4.36.2`, and configure GitHub Packages publishing / Boot `buildInfo()`.
   - **Verify:** `./gradlew -p convention-plugins compileKotlin classes`
 
 - [x] **T2.2: Write & pass Gradle TestKit functional test suite for `convention-plugins`**
   - **Owner:** `foundation-plugins`
   - **Files:** `convention-plugins/src/test/kotlin/io/github/gsswain/starters/gradle/SpringBootAppPluginFunctionalTest.kt`, `JavaLibraryPluginFunctionalTest.kt`, `QualityPluginFunctionalTest.kt`
   - **Acceptance:**
-    - Proves single-version consumer builds resolve Spring Boot `4.1.3` + `gsswain-starter-*` with ZERO version strings and pass `--configuration-cache`.
+    - Proves single-version consumer builds resolve Spring Boot `4.1.3` + `springboot-starter-*` with ZERO version strings and pass `--configuration-cache`.
     - Proves `test`, `integrationTest`, `contractTest`, `archTest` run independently on JUnit 6 and `integrationTest` inherits `testImplementation`.
     - Proves Spotless, JaCoCo (80%/70%), PITest (60% on JUnit 6), CycloneDX (`build/reports/sbom/bom.json`), and `trivyScan` (`-Pgsswain.trivy.required=true`) pass/fail as specified.
   - **Verify:** `./gradlew :platform:bom:publishToMavenLocal && ./gradlew -p convention-plugins build check`
@@ -51,7 +51,7 @@
 
 ## Wave 3: Core Runtime & Test Foundation *(Sequential — depends on Wave 2)*
 
-- [x] **T3.1: Implement `starters/starter-core` (`gsswain-starter-core`)**
+- [x] **T3.1: Implement `starters/starter-core` (`springboot-starter-core`)**
   - **Owner:** `core-starter`
   - **Files:** `starters/starter-core/**`
   - **Acceptance:**
@@ -59,7 +59,7 @@
     - Unit (`ApplicationContextRunner`), ArchUnit (`archunit-junit6` proving zero WebMVC/WebFlux/Jackson 2/GCP SDK deps), JaCoCo >=80%/70%, PITest >=60%, Spotless all pass.
   - **Verify:** `./gradlew :starters:starter-core:qualityCheck`
 
-- [x] **T3.2: Implement `starters/starter-core-test` (`gsswain-starter-core-test`)**
+- [x] **T3.2: Implement `starters/starter-core-test` (`springboot-starter-core-test`)**
   - **Owner:** `core-starter`
   - **Files:** `starters/starter-core-test/**`
   - **Acceptance:**
@@ -148,7 +148,7 @@
   - **Owner:** `samples-mvc-worker` (Wave 5A)
   - **Files:** `samples/sample-mvc-app/**`
   - **Acceptance:**
-    - `build.gradle.kts` applies ONLY `id("io.github.gsswain.starters.spring-boot-app")` and unversioned `id("com.google.protobuf")` with ZERO versions on `gsswain-starter-{web,postgres,redis,pubsub,webclient}` and their `-test` companions.
+    - `build.gradle.kts` applies ONLY `id("io.github.gsswain.starters.spring-boot-app")` and unversioned `id("com.google.protobuf")` with ZERO versions on `springboot-starter-{web,postgres,redis,pubsub,webclient}` and their `-test` companions.
     - Exposes JSON + `order.proto` (`application/x-protobuf`) HTTP/2 endpoints, Flyway + Postgres repository, Redis cache, Pub/Sub event publisher, `RestClient` Inventory client, RFC 7807 `ProblemDetail`.
     - Passes unit tests, Testcontainers E2E (`@WebIntegrationTest`, Postgres, Redis, Pub/Sub, `@EnableWireMockContainer`), Pact consumer (`junit5`) & provider (`spring7`), ArchUnit (layers + no WebFlux server deps), JaCoCo >=80%/70%, PITest >=60%, Spotless, CycloneDX.
   - **Verify:** `./gradlew :samples:sample-mvc-app:qualityCheck`
@@ -157,7 +157,7 @@
   - **Owner:** `samples-webflux-worker` (Wave 5A)
   - **Files:** `samples/sample-webflux-app/**`
   - **Acceptance:**
-    - `build.gradle.kts` applies ONLY `id("io.github.gsswain.starters.spring-boot-app")` and unversioned `id("com.google.protobuf")` with ZERO versions on `gsswain-starter-{webflux,spanner,pubsub,webclient}` and their `-test` companions.
+    - `build.gradle.kts` applies ONLY `id("io.github.gsswain.starters.spring-boot-app")` and unversioned `id("com.google.protobuf")` with ZERO versions on `springboot-starter-{webflux,spanner,pubsub,webclient}` and their `-test` companions.
     - Exposes reactive `Mono`/`Flux` JSON + `event.proto` (`application/x-protobuf`) HTTP/2 endpoints, Spanner repository (`resources/db/spanner/01-schema.sql`), Pub/Sub publisher & subscriber, reactive `WebClient` Enrichment client.
     - Passes StepVerifier/WebFlux unit tests, Testcontainers E2E (Spanner, Pub/Sub, WireMock, HTTP/2, Protobuf, Reactor OTel/MDC trace propagation across `boundedElastic`), Pact consumer (`junit5`) & provider (`spring7`), ArchUnit (layers + no Servlet/WebMVC/Tomcat), JaCoCo >=80%/70%, PITest >=60%, Spotless, CycloneDX.
   - **Verify:** `./gradlew :samples:sample-webflux-app:qualityCheck`

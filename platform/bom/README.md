@@ -1,6 +1,6 @@
-# `gsswain-starters-bom` (`platform/bom`)
+# `springboot-starters-bom` (`platform/bom`)
 
-Unified Gradle/Maven Bill of Materials (BOM) aligning Spring Boot `4.1.3`, Spring Cloud `2025.1.2`, Spring Cloud GCP `8.3.1`, Testcontainers `2.0.5`, curated non-BOM libraries, and all 16 internal `gsswain-starter-*` runtime and test modules to a single platform version.
+Unified Gradle/Maven Bill of Materials (BOM) aligning Spring Boot `4.1.3`, Spring Cloud `2025.1.2`, Spring Cloud GCP `8.3.1`, Testcontainers `2.0.5`, curated non-BOM libraries, and all 16 internal `springboot-starter-*` runtime and test modules to a single platform version.
 
 ## Coordinates
 
@@ -8,7 +8,7 @@ Unified Gradle/Maven Bill of Materials (BOM) aligning Spring Boot `4.1.3`, Sprin
 // Usually auto-imported by id("io.github.gsswain.starters.spring-boot-app") or java-library.
 // For manual import without the convention plugins:
 dependencies {
-    implementation(platform("io.github.gsswain.starters:gsswain-starters-bom:spring-bootV4.1.3_26112026_1"))
+    implementation(platform("io.github.gsswain.starters:springboot-starters-bom:spring-bootV4.1.3_26112026_1"))
 }
 ```
 
@@ -31,7 +31,7 @@ dependencies {
 | `org.wiremock:wiremock-jetty12` | `3.13.2` | HTTP/2 & Protobuf stubbing without legacy Jetty conflicts |
 | `net.ttddyy.observation:datasource-micrometer` / `-spring-boot` | `2.3.0` | JDBC Micrometer / OpenTelemetry query tracing |
 
-Plus all 16 internal starters (`gsswain-starter-{core,web,webflux,webclient,pubsub,spanner,postgres,redis}` and their `*-test` companions) pinned to the exact BOM release version.
+Plus all 16 internal starters (`springboot-starter-{core,web,webflux,webclient,pubsub,spanner,postgres,redis}` and their `*-test` companions) pinned to the exact BOM release version.
 
 ## Verification
 

@@ -23,7 +23,7 @@
 To maximize parallel throughput across swarm workers while guaranteeing **zero file collisions**:
 
 1. **Zero-Collision Root Wiring (Wave 1):**
-   - Root `settings.gradle.kts` pre-registers all 20 Gradle subprojects (`:platform:bom`, `:platform:catalog`, 16 `:starters:*` modules, 2 `:samples:*` apps) using a directory-existence guard (`if (file(path).resolve("build.gradle.kts").exists()) include(projectPath)`), and configures `includeBuild("convention-plugins")` plus `dependencySubstitution` mapping `io.github.gsswain.starters:gsswain-starters-bom` and all 16 `gsswain-starter-*` coordinates to local `:platform:bom` / `:starters:*` projects whenever they exist in the workspace.
+   - Root `settings.gradle.kts` pre-registers all 20 Gradle subprojects (`:platform:bom`, `:platform:catalog`, 16 `:starters:*` modules, 2 `:samples:*` apps) using a directory-existence guard (`if (file(path).resolve("build.gradle.kts").exists()) include(projectPath)`), and configures `includeBuild("convention-plugins")` plus `dependencySubstitution` mapping `io.github.gsswain.starters:springboot-starters-bom` and all 16 `springboot-starter-*` coordinates to local `:platform:bom` / `:starters:*` projects whenever they exist in the workspace.
    - `platform/bom/build.gradle.kts` declares all 16 internal starter constraints dynamically only for included starter projects (or all 16 once Wave 4 lands, verified in Wave 5 BOM completeness test), so **no Wave 4 starter worker ever edits root `settings.gradle.kts`, `gradle/libs.versions.toml`, or `platform/bom/build.gradle.kts`**.
    - If a Wave 4 worker discovers a genuinely missing third-party coordinate in `gradle/libs.versions.toml`, it requests a coordinator/foundation patch rather than editing shared root files concurrently.
 
@@ -51,7 +51,7 @@ To maximize parallel throughput across swarm workers while guaranteeing **zero f
   - Spring Boot `4.1.3`, Spring Cloud `2025.1.2`, Spring Cloud GCP `8.3.1`, Testcontainers `2.0.5`
   - `logstash-logback-encoder` `9.0`, `protobuf-java` & `protobuf-java-util` `4.36.2` (verified against GCP `libraries-bom`), `pact-consumer-junit5` & `pact-provider-spring7` `4.7.7`, `archunit-junit6` `1.5.0`, `wiremock-jetty12` `3.13.2`, `datasource-micrometer` & `datasource-micrometer-spring-boot` `2.3.0`, `google-auth-library-oauth2-http` (from GCP BOM)
   - Plugins: `org.springframework.boot:4.1.3`, `com.google.protobuf:0.10.1`, `com.diffplug.spotless:8.12.0`, `info.solidsoft.pitest:1.19.0`, `org.cyclonedx.bom:3.6.1`; tool versions: JaCoCo `0.8.16`, PIT `1.30.2`, `pitest-junit5-plugin` `1.2.3`.
-- Implement `platform/bom` (`gsswain-starters-bom`) and `platform/catalog` (`gsswain-starters-catalog`) with `-PreleaseVersion` atomic version resolution and structural POM/TOML verification tests.
+- Implement `platform/bom` (`springboot-starters-bom`) and `platform/catalog` (`gsswain-starters-catalog`) with `-PreleaseVersion` atomic version resolution and structural POM/TOML verification tests.
 - **Wave 1 Gate:** `./gradlew :platform:bom:build :platform:bom:check :platform:catalog:build :platform:catalog:check` passes; POM imports all 4 upstream BOMs with zero resolution conflicts (especially `protobuf-java` vs GCP BOM).
 
 ### Wave 2: Convention Plugins (`convention-plugins`)
@@ -64,9 +64,9 @@ To maximize parallel throughput across swarm workers while guaranteeing **zero f
 - **Wave 2 Gate:** `./gradlew -p convention-plugins build check` passes 100% of TestKit tests (including single-version consumer proof, JaCoCo fail/pass, PITest fail/pass on JUnit 6, Spotless fail/pass, CycloneDX SBOM generation).
 
 ### Wave 3: Core Starter (`starter-core` & `starter-core-test`)
-- Implement `starters/starter-core` (`gsswain-starter-core`):
+- Implement `starters/starter-core` (`springboot-starter-core`):
   - `GsswainCoreProperties` (`gsswain.core.*` record), `GsswainCoreEnvironmentPostProcessor` (`META-INF/spring.factories` setting lowest-precedence Virtual Threads, Actuator `health,info,prometheus` + probes, W3C tracing, and GCP JSON log config), `GsswainCoreAutoConfiguration` (`AutoConfiguration.imports`), `GcpCloudLoggingJsonProvider` + `GcpSeverityMapper` (`logstash-logback-encoder:9.0` + Jackson 3 `tools.jackson.core.JsonGenerator`), `logback-gcp-json.xml` & `logback-console.xml`, `CommonMetricsTagsCustomizer`.
-- Implement `starters/starter-core-test` (`gsswain-starter-core-test`):
+- Implement `starters/starter-core-test` (`springboot-starter-core-test`):
   - `LogCaptureExtension` + `CapturedLogRecord`, `TracingTestSupport` (in-memory OTel `SpanExporter` + W3C `traceparent` helpers), `TestcontainersDefaults` (TC 2.0.5), `CoreArchRules` (`archunit-junit6`).
 - **Wave 3 Gate:** `./gradlew :starters:starter-core:qualityCheck :starters:starter-core-test:qualityCheck` passes (`spotlessCheck`, `test`, `archTest` proving zero WebMVC/WebFlux/Jackson 2/GCP SDK deps, `jacocoTestCoverageVerification` >=80%/70%, `pitest` >=60%, `cyclonedxBom`).
 
@@ -86,7 +86,7 @@ Once Wave 3 passes, all 7 starter pairs run in parallel across isolated director
 
 ### Wave 5: Sample Apps, CI/CD, Dependabot Auto-Release & Documentation
 - **5A — Sample Applications (`samples/sample-mvc-app`, `samples/sample-webflux-app`):**
-  - Both apply ONLY `id("io.github.gsswain.starters.spring-boot-app")` (+ unversioned `id("com.google.protobuf")`) and declare ZERO versions on all `gsswain-starter-*` and `*-test` dependencies.
+  - Both apply ONLY `id("io.github.gsswain.starters.spring-boot-app")` (+ unversioned `id("com.google.protobuf")`) and declare ZERO versions on all `springboot-starter-*` and `*-test` dependencies.
   - `sample-mvc-app` (Order Service): MVC + Virtual Threads + HTTP/2 + JSON & `order.proto` Protobuf + Postgres/Flyway + Redis + Pub/Sub + `RestClient` (WireMock) + Pact consumer (`junit5`) & provider (`spring7`) + ArchUnit + full Testcontainers E2E.
   - `sample-webflux-app` (Event Ledger Service): WebFlux/Netty + HTTP/2 + JSON & `event.proto` Protobuf + Spanner (`db/spanner/01-schema.sql`) + Pub/Sub + `WebClient` (WireMock) + Reactor OTel/MDC trace propagation E2E + Pact consumer & provider + ArchUnit.
 - **5B — CI, Release Pipeline & Docs:**

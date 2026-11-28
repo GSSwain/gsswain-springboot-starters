@@ -5,7 +5,7 @@ plugins {
 description = "Google Cloud SQL PostgreSQL JDBC starter with HikariCP, Flyway, and Micrometer/OpenTelemetry observability"
 
 dependencies {
-    api("io.github.gsswain.starters:gsswain-starter-core")
+    api("io.github.gsswain.starters:springboot-starter-core")
     api("org.springframework.boot:spring-boot-starter-jdbc")
     api("org.springframework.boot:spring-boot-starter-flyway")
     api("org.flywaydb:flyway-database-postgresql")
@@ -15,9 +15,9 @@ dependencies {
 
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
 
-    testImplementation("io.github.gsswain.starters:gsswain-starter-core-test")
-    integrationTestImplementation("io.github.gsswain.starters:gsswain-starter-postgres-test") {
-        exclude(group = "io.github.gsswain.starters", module = "gsswain-starter-postgres")
+    testImplementation("io.github.gsswain.starters:springboot-starter-core-test")
+    integrationTestImplementation("io.github.gsswain.starters:springboot-starter-postgres-test") {
+        exclude(group = "io.github.gsswain.starters", module = "springboot-starter-postgres")
     }
     archTestImplementation("com.tngtech.archunit:archunit-junit6")
 }

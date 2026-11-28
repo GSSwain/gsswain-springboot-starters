@@ -102,7 +102,7 @@ gradlePlugin {
             id = "io.github.gsswain.starters.spring-boot-app"
             implementationClass = "io.github.gsswain.starters.gradle.SpringBootAppConventionPlugin"
             displayName = "gsswain Spring Boot App Convention Plugin"
-            description = "Single-version consumer plugin auto-importing gsswain-starters-bom."
+            description = "Single-version consumer plugin auto-importing springboot-starters-bom."
         }
     }
 }
@@ -111,7 +111,7 @@ publishing {
     publications {
         withType<MavenPublication>().configureEach {
             if (name == "pluginMaven") {
-                artifactId = "gsswain-starters-convention-plugins"
+                artifactId = "springboot-starters-convention-plugins"
             }
             pom {
                 url.set("https://github.com/gsswain/gsswain-springboot-starters")

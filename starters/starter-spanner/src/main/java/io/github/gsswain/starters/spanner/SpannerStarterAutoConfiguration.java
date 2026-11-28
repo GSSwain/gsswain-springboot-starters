@@ -20,8 +20,9 @@ import org.springframework.boot.health.contributor.HealthIndicator;
 import org.springframework.context.annotation.Bean;
 
 /**
- * Spring Boot 4 auto-configuration for {@code gsswain-starter-spanner} registering observability,
- * {@link DatabaseClient}, and Actuator health beans after {@link GcpSpannerAutoConfiguration}.
+ * Spring Boot 4 auto-configuration for {@code springboot-starter-spanner} registering
+ * observability, {@link DatabaseClient}, and Actuator health beans after {@link
+ * GcpSpannerAutoConfiguration}.
  */
 @AutoConfiguration(after = GcpSpannerAutoConfiguration.class)
 @ConditionalOnClass(SpannerTemplate.class)

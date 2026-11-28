@@ -1,4 +1,4 @@
-# `gsswain-starter-web`
+# `springboot-starter-web`
 
 Opinionated Spring MVC starter on **Spring Boot 4.1.3** (Tomcat 11 / Jakarta EE 11) + **Java 25 LTS** Virtual Threads with HTTP/2 enabled by default, binary Protocol Buffers support (`application/x-protobuf` and `application/protobuf`), RFC 7807 `ProblemDetail` global exception handling, and strict isolation from Spring WebFlux.
 
@@ -12,14 +12,14 @@ plugins {
 }
 
 dependencies {
-    implementation("io.github.gsswain.starters:gsswain-starter-web")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-web-test")
+    implementation("io.github.gsswain.starters:springboot-starter-web")
+    testImplementation("io.github.gsswain.starters:springboot-starter-web-test")
 }
 ```
 
 ## What's Included
 
-- Transitive `gsswain-starter-core` (GCP Cloud Logging JSON, OpenTelemetry/Micrometer W3C tracing, Actuator health/liveness/readiness/Prometheus probes, Java 25 Virtual Threads).
+- Transitive `springboot-starter-core` (GCP Cloud Logging JSON, OpenTelemetry/Micrometer W3C tracing, Actuator health/liveness/readiness/Prometheus probes, Java 25 Virtual Threads).
 - `spring-boot-starter-webmvc`, `spring-boot-starter-validation`, and `com.google.protobuf:protobuf-java:4.36.2`.
 - **HTTP/2 by default:** `WebDefaultsEnvironmentPostProcessor` registers lowest-precedence defaults `server.http2.enabled=true` (`h2c` cleartext upgrade + automatic ALPN `h2` when TLS is configured) and `spring.mvc.problemdetails.enabled=true`.
 - **Binary Protobuf + Jackson 3 JSON coexistence:** `BinaryProtobufHttpMessageConverter` handles both `application/x-protobuf` and `application/protobuf`, while `gsswainWebContentNegotiationConfigurer` keeps `application/json` (Jackson 3 `tools.jackson.*`) as the default when no `Accept` header is sent.

@@ -4,7 +4,7 @@ import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * Configuration properties for {@code gsswain-starter-web} under the {@code gsswain.web} prefix.
+ * Configuration properties for {@code springboot-starter-web} under the {@code gsswain.web} prefix.
  *
  * @param http2 HTTP/2 server default settings
  * @param protobuf Protocol Buffers HTTP message converter settings

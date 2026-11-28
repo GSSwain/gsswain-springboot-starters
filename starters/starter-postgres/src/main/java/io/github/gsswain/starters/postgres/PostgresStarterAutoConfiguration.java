@@ -8,7 +8,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 
-/** Auto-configuration for {@code gsswain-starter-postgres}. */
+/** Auto-configuration for {@code springboot-starter-postgres}. */
 @AutoConfiguration
 @EnableConfigurationProperties(PostgresStarterProperties.class)
 @ConditionalOnProperty(

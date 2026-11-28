@@ -1,12 +1,12 @@
-# `gsswain-starter-redis-test` (`starters/starter-redis-test`)
+# `springboot-starter-redis-test` (`starters/starter-redis-test`)
 
-Zero-boilerplate Testcontainers `2.0.5` Redis integration test starter for `gsswain-starter-redis`.
+Zero-boilerplate Testcontainers `2.0.5` Redis integration test starter for `springboot-starter-redis`.
 
 ## 1. Coordinates
 
 ```kotlin
 dependencies {
-    testImplementation("io.github.gsswain.starters:gsswain-starter-redis-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-redis-test")
 }
 ```
 

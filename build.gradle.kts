@@ -18,8 +18,8 @@ val starterArtifactToProjectPath =
         )
         .flatMap { name ->
             listOf(
-                "io.github.gsswain.starters:gsswain-starter-$name" to ":starters:starter-$name",
-                "io.github.gsswain.starters:gsswain-starter-$name-test" to
+                "io.github.gsswain.starters:springboot-starter-$name" to ":starters:starter-$name",
+                "io.github.gsswain.starters:springboot-starter-$name-test" to
                     ":starters:starter-$name-test",
             )
         }

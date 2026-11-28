@@ -4,7 +4,7 @@ import java.time.Duration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
-/** Configuration properties for {@code gsswain-starter-redis} under {@code gsswain.redis.*}. */
+/** Configuration properties for {@code springboot-starter-redis} under {@code gsswain.redis.*}. */
 @ConfigurationProperties(prefix = "gsswain.redis")
 public record RedisStarterProperties(
     @DefaultValue("true") boolean enabled,

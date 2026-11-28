@@ -12,7 +12,7 @@ import org.springframework.boot.micrometer.metrics.autoconfigure.MeterRegistryCu
 import org.springframework.context.annotation.Bean;
 import org.springframework.core.env.Environment;
 
-/** Core auto-configuration for {@code gsswain-starter-core}. */
+/** Core auto-configuration for {@code springboot-starter-core}. */
 @AutoConfiguration
 @EnableConfigurationProperties(GsswainCoreProperties.class)
 @ConditionalOnProperty(

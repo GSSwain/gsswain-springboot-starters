@@ -17,13 +17,13 @@ Provide two production-grade reference Spring Boot 4 applications inside the `gs
 |---|---|---|
 | Language & Runtime | Java 25 LTS (Gradle toolchain; Virtual Threads enabled via `starter-core`) | Java 25 (21 LTS local fallback) |
 | Build System | Gradle Kotlin DSL (`io.github.gsswain.starters.spring-boot-app`) | Gradle `9.9.2` |
-| Framework | Spring Boot `4.1.3` (Spring Framework 7, Jakarta EE 11, Jackson 3 `tools.jackson.*`, JUnit 6) | Managed by `gsswain-starters-bom` |
-| Cloud / GCP | Spring Cloud `2025.1.x` (Oakwood), Spring Cloud GCP `8.3.1` | Managed by `gsswain-starters-bom` |
-| Protobuf | `protobuf-java` `4.36.2` (aligned with GCP BOM) + `com.google.protobuf` Gradle plugin `0.10.1` | Managed by `gsswain-starters-bom` / convention plugin |
-| MVC App Starters | `gsswain-starter-web`, `gsswain-starter-postgres`, `gsswain-starter-redis`, `gsswain-starter-pubsub`, `gsswain-starter-webclient` (+ matching `*-test` starters) | Single version via `spring-boot-app` plugin |
-| WebFlux App Starters | `gsswain-starter-webflux`, `gsswain-starter-spanner`, `gsswain-starter-pubsub`, `gsswain-starter-webclient` (+ matching `*-test` starters) | Single version via `spring-boot-app` plugin |
+| Framework | Spring Boot `4.1.3` (Spring Framework 7, Jakarta EE 11, Jackson 3 `tools.jackson.*`, JUnit 6) | Managed by `springboot-starters-bom` |
+| Cloud / GCP | Spring Cloud `2025.1.x` (Oakwood), Spring Cloud GCP `8.3.1` | Managed by `springboot-starters-bom` |
+| Protobuf | `protobuf-java` `4.36.2` (aligned with GCP BOM) + `com.google.protobuf` Gradle plugin `0.10.1` | Managed by `springboot-starters-bom` / convention plugin |
+| MVC App Starters | `springboot-starter-web`, `springboot-starter-postgres`, `springboot-starter-redis`, `springboot-starter-pubsub`, `springboot-starter-webclient` (+ matching `*-test` starters) | Single version via `spring-boot-app` plugin |
+| WebFlux App Starters | `springboot-starter-webflux`, `springboot-starter-spanner`, `springboot-starter-pubsub`, `springboot-starter-webclient` (+ matching `*-test` starters) | Single version via `spring-boot-app` plugin |
 | Integration Testing | Testcontainers `2.0.5` (`testcontainers-postgresql`, `testcontainers-gcloud`, `testcontainers-junit-jupiter`, `redis:7-alpine`, WireMock) | Pulled transitively by `*-test` starters |
-| Contract Testing | Pact JVM `4.7.7` (`au.com.dius.pact.consumer:junit5`, `au.com.dius.pact.provider:spring7`) | Managed by `gsswain-starters-bom` |
+| Contract Testing | Pact JVM `4.7.7` (`au.com.dius.pact.consumer:junit5`, `au.com.dius.pact.provider:spring7`) | Managed by `springboot-starters-bom` |
 | Architecture Testing | ArchUnit `1.5.0` (`com.tngtech.archunit:archunit-junit6`) | Configured by `convention-plugins` |
 | Quality & Security | Spotless `8.12.0` (Google Java Format), JaCoCo `0.8.16` (>=80% line / >=70% branch), PITest `1.19.0` / `1.30.2` / `pitest-junit5-plugin` `1.2.3` (>=60% mutation), CycloneDX `3.6.1`, Trivy `v0.76.2` | Configured by `convention-plugins` |
 
@@ -187,18 +187,18 @@ plugins {
 }
 
 dependencies {
-    // Zero version numbers — all versions come from gsswain-starters-bom auto-imported by the plugin
-    implementation("io.github.gsswain.starters:gsswain-starter-web")
-    implementation("io.github.gsswain.starters:gsswain-starter-postgres")
-    implementation("io.github.gsswain.starters:gsswain-starter-redis")
-    implementation("io.github.gsswain.starters:gsswain-starter-pubsub")
-    implementation("io.github.gsswain.starters:gsswain-starter-webclient")
+    // Zero version numbers — all versions come from springboot-starters-bom auto-imported by the plugin
+    implementation("io.github.gsswain.starters:springboot-starter-web")
+    implementation("io.github.gsswain.starters:springboot-starter-postgres")
+    implementation("io.github.gsswain.starters:springboot-starter-redis")
+    implementation("io.github.gsswain.starters:springboot-starter-pubsub")
+    implementation("io.github.gsswain.starters:springboot-starter-webclient")
 
-    testImplementation("io.github.gsswain.starters:gsswain-starter-web-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-postgres-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-redis-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-pubsub-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-webclient-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-web-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-postgres-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-redis-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-pubsub-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-webclient-test")
 }
 ```
 
@@ -357,10 +357,10 @@ Both sample apps implement all four Gradle test suites (`test`, `integrationTest
 
 | Test Suite / Gate | `sample-mvc-app` Verification | `sample-webflux-app` Verification |
 |---|---|---|
-| **Unit (`test`)** | JUnit 6 tests for `OrderService` business rules, validation exceptions, cache hit/miss paths, and Boot 4 `@WebMvcTest` slice tests using `ProtobufMockMvcSupport` and `ProblemDetailResultMatchers` (`gsswain-starter-web-test`) verifying JSON, `application/x-protobuf`, and RFC 7807 `ProblemDetail` (`400`/`404`). | JUnit 6 + Reactor `StepVerifier` tests for `EventLedgerService`, validation errors, and Boot 4 `@WebFluxTest` slice tests using `ProtobufWebTestClientSupport` and `ProblemDetailWebTestClientAssertions` (`gsswain-starter-webflux-test`) verifying JSON, `application/x-protobuf`, and reactive RFC 7807 `ProblemDetail`. |
-| **Integration (`integrationTest`)** | Full `@WebIntegrationTest` (`@SpringBootTest(webEnvironment = RANDOM_PORT)`) + `@EnableWireMockContainer` (`gsswain-starter-webclient-test`, `ProtobufWireMockSupport`) booting **zero-boilerplate Testcontainers** from `*-test` starters: `PostgreSQLContainer` (with Flyway migration & Cloud SQL auto-disabled), Redis (`redis:7-alpine`), `PubSubEmulatorContainer`, and WireMock. Verifies: (1) HTTP/2 (`h2c`) negotiation with Java `HttpClient` / `RestClient`, (2) JSON + Protobuf round-trip, (3) Postgres persistence + Redis cache hit on second read, (4) Pub/Sub message published with W3C `traceparent` attribute verified via `TracingTestSupport`, (5) GCP structured JSON log output verified via `LogCaptureExtension` (`severity`, `logging.googleapis.com/trace`, `logging.googleapis.com/spanId`), (6) Actuator `/actuator/health/liveness`, `/actuator/health/readiness`, and `/actuator/prometheus`. | Full `@WebFluxIntegrationTest` + `@EnableWireMockContainer` booting **zero-boilerplate Testcontainers** from `*-test` starters: `SpannerEmulatorContainer` (with DDL schema auto-loaded), `PubSubEmulatorContainer`, and WireMock. Verifies: (1) Reactor Netty HTTP/2 (`h2c`) JSON + Protobuf round-trip, (2) Spanner persistence, (3) Pub/Sub publish & subscribe end-to-end, (4) **Reactor trace/MDC propagation** via `ReactiveContextPropagationAssertions`, `TracingTestSupport`, and `LogCaptureExtension` asserting the exact incoming W3C `traceparent` trace ID appears in downstream WireMock headers, Spanner thread (`boundedElastic`) structured logs, and emitted Pub/Sub message attributes, (5) Actuator health & Prometheus endpoints. |
+| **Unit (`test`)** | JUnit 6 tests for `OrderService` business rules, validation exceptions, cache hit/miss paths, and Boot 4 `@WebMvcTest` slice tests using `ProtobufMockMvcSupport` and `ProblemDetailResultMatchers` (`springboot-starter-web-test`) verifying JSON, `application/x-protobuf`, and RFC 7807 `ProblemDetail` (`400`/`404`). | JUnit 6 + Reactor `StepVerifier` tests for `EventLedgerService`, validation errors, and Boot 4 `@WebFluxTest` slice tests using `ProtobufWebTestClientSupport` and `ProblemDetailWebTestClientAssertions` (`springboot-starter-webflux-test`) verifying JSON, `application/x-protobuf`, and reactive RFC 7807 `ProblemDetail`. |
+| **Integration (`integrationTest`)** | Full `@WebIntegrationTest` (`@SpringBootTest(webEnvironment = RANDOM_PORT)`) + `@EnableWireMockContainer` (`springboot-starter-webclient-test`, `ProtobufWireMockSupport`) booting **zero-boilerplate Testcontainers** from `*-test` starters: `PostgreSQLContainer` (with Flyway migration & Cloud SQL auto-disabled), Redis (`redis:7-alpine`), `PubSubEmulatorContainer`, and WireMock. Verifies: (1) HTTP/2 (`h2c`) negotiation with Java `HttpClient` / `RestClient`, (2) JSON + Protobuf round-trip, (3) Postgres persistence + Redis cache hit on second read, (4) Pub/Sub message published with W3C `traceparent` attribute verified via `TracingTestSupport`, (5) GCP structured JSON log output verified via `LogCaptureExtension` (`severity`, `logging.googleapis.com/trace`, `logging.googleapis.com/spanId`), (6) Actuator `/actuator/health/liveness`, `/actuator/health/readiness`, and `/actuator/prometheus`. | Full `@WebFluxIntegrationTest` + `@EnableWireMockContainer` booting **zero-boilerplate Testcontainers** from `*-test` starters: `SpannerEmulatorContainer` (with DDL schema auto-loaded), `PubSubEmulatorContainer`, and WireMock. Verifies: (1) Reactor Netty HTTP/2 (`h2c`) JSON + Protobuf round-trip, (2) Spanner persistence, (3) Pub/Sub publish & subscribe end-to-end, (4) **Reactor trace/MDC propagation** via `ReactiveContextPropagationAssertions`, `TracingTestSupport`, and `LogCaptureExtension` asserting the exact incoming W3C `traceparent` trace ID appears in downstream WireMock headers, Spanner thread (`boundedElastic`) structured logs, and emitted Pub/Sub message attributes, (5) Actuator health & Prometheus endpoints. |
 | **Contract (`contractTest`)** | Pact JVM `4.7.7` consumer test (`au.com.dius.pact.consumer:junit5`) generating a pact against `inventory-service`; Pact provider verification (`au.com.dius.pact.provider:spring7`) verifying `checkout-ui-order-service.json` against `OrderController` with mocked service state. | Pact JVM `4.7.7` consumer test generating a pact against `enrichment-service`; Pact provider verification (`spring7`) verifying `analytics-event-ledger.json` against reactive `EventController`. |
-| **Architecture (`archTest`)** | ArchUnit `1.5.0` (`archunit-junit6`) importing reusable `CoreArchRules` (`gsswain-starter-core-test`) plus enforcing: layered architecture (`api -> service -> repository/cache/client/messaging`), no field injection, no imports of `org.springframework.web.reactive.function.server..` in app code and no `spring-boot-starter-webflux` / `org.springframework.boot.webflux.autoconfigure..` WebFlux server dependencies on classpath (note: `gsswain-starter-webclient` intentionally brings `spring-webflux` client classes for `WebClient`), no `com.fasterxml.jackson` (Jackson 2) imports in app code. | ArchUnit `1.5.0` (`archunit-junit6`) importing reusable `CoreArchRules` (`gsswain-starter-core-test`) plus enforcing: layered architecture, no field injection, no `jakarta.servlet` / Spring WebMVC imports, no `com.fasterxml.jackson` (Jackson 2) imports, and no direct `.block()` calls inside `api` or `service` reactive flows. |
+| **Architecture (`archTest`)** | ArchUnit `1.5.0` (`archunit-junit6`) importing reusable `CoreArchRules` (`springboot-starter-core-test`) plus enforcing: layered architecture (`api -> service -> repository/cache/client/messaging`), no field injection, no imports of `org.springframework.web.reactive.function.server..` in app code and no `spring-boot-starter-webflux` / `org.springframework.boot.webflux.autoconfigure..` WebFlux server dependencies on classpath (note: `springboot-starter-webclient` intentionally brings `spring-webflux` client classes for `WebClient`), no `com.fasterxml.jackson` (Jackson 2) imports in app code. | ArchUnit `1.5.0` (`archunit-junit6`) importing reusable `CoreArchRules` (`springboot-starter-core-test`) plus enforcing: layered architecture, no field injection, no `jakarta.servlet` / Spring WebMVC imports, no `com.fasterxml.jackson` (Jackson 2) imports, and no direct `.block()` calls inside `api` or `service` reactive flows. |
 | **Coverage & Mutation (`jacoco`, `pitest`)** | JaCoCo >= 80% line & >= 70% branch coverage; PITest >= 60% mutation score (excluding generated `*Proto` classes from coverage/mutation). | JaCoCo >= 80% line & >= 70% branch coverage; PITest >= 60% mutation score (excluding generated `*Proto` classes from coverage/mutation). |
 
 ---
@@ -369,7 +369,7 @@ Both sample apps implement all four Gradle test suites (`test`, `integrationTest
 
 ### Always
 - Apply `id("io.github.gsswain.starters.spring-boot-app")` as the sole platform convention plugin in each sample app's `build.gradle.kts`.
-- Declare all `gsswain-starter-*` and `gsswain-starter-*-test` dependencies with **no explicit version numbers**.
+- Declare all `springboot-starter-*` and `springboot-starter-*-test` dependencies with **no explicit version numbers**.
 - Keep `application.yml` minimal — rely on starter defaults for HTTP/2, Virtual Threads, structured logging, OTel tracing, Actuator, HikariCP, Lettuce, Spanner, and Pub/Sub so defaults are genuinely proven.
 - Exclude generated Protobuf classes (`**/proto/**`) from JaCoCo and PITest coverage targets via convention plugin defaults or sample app extension config so mutation/coverage metrics reflect handwritten application code.
 - Use explicit `application/x-protobuf` / `application/protobuf` `Content-Type` and `Accept` headers in all Protobuf tests (avoiding implicit Jackson fallback).
@@ -383,7 +383,7 @@ Both sample apps implement all four Gradle test suites (`test`, `integrationTest
 ### Never
 - Never declare explicit versions on any `io.github.gsswain.starters:*` dependency, Spring Boot dependency, Testcontainers dependency, or GCP dependency inside `samples/*/build.gradle.kts`.
 - Never manually instantiate `PostgreSQLContainer`, `PubSubEmulatorContainer`, `SpannerEmulatorContainer`, or Redis `GenericContainer` in sample app tests — all container wiring MUST come from the `*-test` starters to prove zero-boilerplate consumer ergonomics.
-- Never import `gsswain-starter-webflux` into `sample-mvc-app` or `gsswain-starter-web` into `sample-webflux-app`.
+- Never import `springboot-starter-webflux` into `sample-mvc-app` or `springboot-starter-web` into `sample-webflux-app`.
 - Never add body-logging servlet/webflux filters that buffer binary `application/x-protobuf` streams in `sample-webflux-app` (prevents direct-memory leaks and payload corruption).
 - Never commit real GCP credentials, project IDs, or API keys into `samples/`.
 
@@ -415,5 +415,5 @@ Both sample apps implement all four Gradle test suites (`test`, `integrationTest
 ## Open Questions
 
 1. **Protobuf Plugin Registration:** Should `io.github.gsswain.starters.spring-boot-app` automatically apply `com.google.protobuf` (`0.10.1`) and configure `protoc` `4.36.2` when `src/main/proto` exists, or should consumers apply `id("com.google.protobuf")` (version managed via plugin management / catalog)? Auto-applying or providing an opt-in helper keeps `samples/*/build.gradle.kts` strictly single-version even for Protobuf consumers.
-2. **Spanner Reactive Access Pattern:** Since Spring Cloud GCP `8.3.1` Spanner templates are synchronous/blocking under the hood, confirming whether `sample-webflux-app` should wrap `SpannerTemplate` calls with `Mono.fromCallable(...).subscribeOn(Schedulers.boundedElastic())` directly or via a small reactive adapter provided by `gsswain-starter-spanner`.
+2. **Spanner Reactive Access Pattern:** Since Spring Cloud GCP `8.3.1` Spanner templates are synchronous/blocking under the hood, confirming whether `sample-webflux-app` should wrap `SpannerTemplate` calls with `Mono.fromCallable(...).subscribeOn(Schedulers.boundedElastic())` directly or via a small reactive adapter provided by `springboot-starter-spanner`.
 3. **WireMock HTTP/2 Prior Knowledge (`h2c`):** Confirm in Phase 2 whether WireMock's container defaults cleanly negotiate `h2c` Upgrade vs Prior Knowledge with both Java `HttpClient` (`RestClient`) and Reactor Netty (`WebClient`), or if `starter-webclient-test` needs an explicit Jetty HTTP/2 connector flag on the WireMock container.

@@ -1,18 +1,18 @@
-# `gsswain-starter-webclient-test`
+# `springboot-starter-webclient-test`
 
-Companion test starter for [`gsswain-starter-webclient`](../starter-webclient/README.md) providing a Testcontainers 2.0.5 WireMock Docker container (`wiremock/wiremock:3.13.2` + `org.wiremock:wiremock-jetty12:3.13.2`), a JUnit 6 extension with automatic client base-URL property binding, and binary Protobuf + W3C `traceparent` verification helpers.
+Companion test starter for [`springboot-starter-webclient`](../starter-webclient/README.md) providing a Testcontainers 2.0.5 WireMock Docker container (`wiremock/wiremock:3.13.2` + `org.wiremock:wiremock-jetty12:3.13.2`), a JUnit 6 extension with automatic client base-URL property binding, and binary Protobuf + W3C `traceparent` verification helpers.
 
 ## Coordinates & Usage
 
 ```kotlin
 dependencies {
-    testImplementation("io.github.gsswain.starters:gsswain-starter-webclient-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-webclient-test")
 }
 ```
 
 ## What's Included
 
-- Transitive `gsswain-starter-webclient`, `gsswain-starter-core-test`, `org.testcontainers:testcontainers-junit-jupiter`, `org.wiremock:wiremock-jetty12`, and `com.google.protobuf:protobuf-java`.
+- Transitive `springboot-starter-webclient`, `springboot-starter-core-test`, `org.testcontainers:testcontainers-junit-jupiter`, `org.wiremock:wiremock-jetty12`, and `com.google.protobuf:protobuf-java`.
 
 ## Test Helpers & Annotations (`io.github.gsswain.starters.webclient.test`)
 

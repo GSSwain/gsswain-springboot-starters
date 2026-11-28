@@ -207,7 +207,7 @@ jobs:
   1. Re-verify via `uses: ./.github/workflows/ci.yml` (`workflow_call`) with `release_version: <NEXT_VERSION>` (ensures the exact tagged artifact coordinates pass all checks).
   2. Publish in strict order using `GITHUB_TOKEN` (`packages: write`):
      - Stage 1: `:platform:bom:publish`, `:platform:catalog:publish`
-     - Stage 2: `:convention-plugins:publish` (embeds `<NEXT_VERSION>` into `META-INF/gsswain-starters-version.properties` so `io.github.gsswain.starters.spring-boot-app` and `java-library` auto-import `gsswain-starters-bom:<NEXT_VERSION>`)
+     - Stage 2: `:convention-plugins:publish` (embeds `<NEXT_VERSION>` into `META-INF/gsswain-starters-version.properties` so `io.github.gsswain.starters.spring-boot-app` and `java-library` auto-import `springboot-starters-bom:<NEXT_VERSION>`)
      - Stage 3: All 16 starters (`starters/starter-*` and `starters/starter-*-test`)
   3. Create & push annotated git tag `<NEXT_VERSION>` (e.g., `spring-bootV4.1.3_26112026_1`).
   4. Create GitHub Release `<NEXT_VERSION>` with auto-generated release notes, consumer upgrade snippet (`id("io.github.gsswain.starters.spring-boot-app") version "<NEXT_VERSION>"`), and attached CycloneDX SBOM files.
@@ -266,7 +266,7 @@ jobs:
    - `dependabot-auto-merge.yml` auto-approves and enables squash auto-merge for `semver-patch`/`semver-minor` Dependabot PRs (defaulting to `GITHUB_TOKEN`, with optional GitHub App token if configured), and labels/skips `semver-major` PRs without merging.
 3. **Automated Boot-Aligned Release & Publish Verified:**
    - `compute-next-version.sh` passes all unit tests (`spring-bootV4.1.3_26112026_1`, same-day build increment, Boot bump to `4.1.4`, `docs`/`ci` only -> no-op, explicit override).
-   - Pushing a releasable commit to `main` or triggering `workflow_dispatch` runs `release.yml`, computes `spring-bootV<boot>_<ddMMYYYY>_<buildNumber>`, tags `<NEXT_VERSION>`, publishes `gsswain-starters-bom`, `gsswain-starters-catalog`, `gsswain-starters-convention-plugins`, and all 16 `gsswain-starter-*` artifacts to `https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`, and creates a GitHub Release with release notes and attached SBOMs.
+   - Pushing a releasable commit to `main` or triggering `workflow_dispatch` runs `release.yml`, computes `spring-bootV<boot>_<ddMMYYYY>_<buildNumber>`, tags `<NEXT_VERSION>`, publishes `springboot-starters-bom`, `gsswain-starters-catalog`, `springboot-starters-convention-plugins`, and all 16 `springboot-starter-*` artifacts to `https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`, and creates a GitHub Release with release notes and attached SBOMs.
 4. **Consumer Single-Version Proof in CI:** `consumer-smoke-test` passes in CI using an external temporary Gradle project that declares `id("io.github.gsswain.starters.spring-boot-app") version "spring-bootV4.1.3_26112026_0-ci"` and zero version numbers on starter dependencies.
 5. **Documentation Completeness:** Root `README.md`, all four `docs/*.md` guides (`architecture.md`, `consumer-guide.md`, `testing-and-quality.md`, `release-and-dependabot.md`), and all per-starter/platform/plugin `README.md` files exist, contain zero broken internal links, and match exact artifact coordinates, plugin IDs, and property prefixes.
 

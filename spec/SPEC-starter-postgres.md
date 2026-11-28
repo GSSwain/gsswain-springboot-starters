@@ -1,10 +1,10 @@
-# Spec: `starter-postgres` (`gsswain-starter-postgres` & `gsswain-starter-postgres-test`) — V1
+# Spec: `starter-postgres` (`springboot-starter-postgres` & `springboot-starter-postgres-test`) — V1
 
 ## Objective
 
-Provide an opinionated, production-ready PostgreSQL on Google Cloud SQL Spring Boot 4 JDBC starter (`gsswain-starter-postgres`) and matching zero-boilerplate Testcontainers test starter (`gsswain-starter-postgres-test`) for services built on the `gsswain-springboot-starters` platform.
+Provide an opinionated, production-ready PostgreSQL on Google Cloud SQL Spring Boot 4 JDBC starter (`springboot-starter-postgres`) and matching zero-boilerplate Testcontainers test starter (`springboot-starter-postgres-test`) for services built on the `gsswain-springboot-starters` platform.
 
-Consumers add `implementation("io.github.gsswain.starters:gsswain-starter-postgres")` and `testImplementation("io.github.gsswain.starters:gsswain-starter-postgres-test")` (with zero version numbers via `io.github.gsswain.starters.spring-boot-app`) and immediately receive:
+Consumers add `implementation("io.github.gsswain.starters:springboot-starter-postgres")` and `testImplementation("io.github.gsswain.starters:springboot-starter-postgres-test")` (with zero version numbers via `io.github.gsswain.starters.spring-boot-app`) and immediately receive:
 
 - Google Cloud SQL PostgreSQL connectivity via `spring-cloud-gcp-starter-cloud-sql-postgresql` (Cloud SQL Java Socket Factory with IAM/mTLS support).
 - Battle-tested HikariCP connection pool and PostgreSQL statement/lock timeout defaults tuned for Cloud SQL and Java 25 Virtual Threads.
@@ -26,9 +26,9 @@ Consumers add `implementation("io.github.gsswain.starters:gsswain-starter-postgr
 | Spring Cloud | **2025.1.x (Oakwood)** | Spring Cloud alignment with Boot 4.1.x |
 | Spring Cloud GCP | **8.3.1** (`com.google.cloud:spring-cloud-gcp-starter-cloud-sql-postgresql`) | Cloud SQL PostgreSQL Socket Factory & auto-configuration |
 | Database / Pool / Migrations | PostgreSQL JDBC driver, **HikariCP**, **Flyway** (`org.flywaydb:flyway-database-postgresql`) | Managed by Spring Boot 4.1.3 BOM |
-| Core Starter | `io.github.gsswain.starters:gsswain-starter-core` | Structured GCP JSON logging, OTel/Micrometer tracing, Actuator defaults |
+| Core Starter | `io.github.gsswain.starters:springboot-starter-core` | Structured GCP JSON logging, OTel/Micrometer tracing, Actuator defaults |
 | JDBC Observability | `net.ttddyy.observation:datasource-micrometer-spring-boot` (Boot 4 compatible) + Hikari `MicrometerMetricsTrackerFactory` | SQL query OTel spans + `hikaricp.*` metrics |
-| Test Runtime | `io.github.gsswain.starters:gsswain-starter-core-test`, **JUnit 6**, **Testcontainers 2.0.5** (`org.testcontainers:testcontainers-postgresql`, `testcontainers-junit-jupiter`), `spring-boot-testcontainers` | `@ServiceConnection` `PostgreSQLContainer` auto-wiring |
+| Test Runtime | `io.github.gsswain.starters:springboot-starter-core-test`, **JUnit 6**, **Testcontainers 2.0.5** (`org.testcontainers:testcontainers-postgresql`, `testcontainers-junit-jupiter`), `spring-boot-testcontainers` | `@ServiceConnection` `PostgreSQLContainer` auto-wiring |
 | Quality Gates | Spotless **8.12.0** (Google Java Format), JaCoCo **0.8.16**, PITest **1.19.0 / 1.30.2** (`pitest-junit5-plugin` **1.2.3**), ArchUnit **1.5.0** (`archunit-junit6`), CycloneDX **3.6.1**, Trivy **v0.76.2** | Enforced by `convention-plugins` |
 
 ---
@@ -242,7 +242,7 @@ public class PostgresTestcontainersAutoConfiguration {
      - `DisableCloudSqlEnvironmentPostProcessor` sets `spring.cloud.gcp.sql.enabled=false` whenever `starter-postgres-test` is active (even if `application.yml` defines a Cloud SQL `instance-connection-name`).
      - Validation fails fast on invalid pool bounds (`minimum-idle > maximum-pool-size` or `max-lifetime <= idle-timeout`).
 2. **Integration Tests (`integrationTest` source set, Testcontainers 2.0):**
-   - Boot a Spring Boot 4 test context with `gsswain-starter-postgres` + `gsswain-starter-postgres-test` and a simulated Cloud SQL config (`spring.cloud.gcp.sql.instance-connection-name=proj:region:inst`) to prove Cloud SQL Socket Factory is automatically disabled and `@ServiceConnection` binds Testcontainers `PostgreSQLContainer`.
+   - Boot a Spring Boot 4 test context with `springboot-starter-postgres` + `springboot-starter-postgres-test` and a simulated Cloud SQL config (`spring.cloud.gcp.sql.instance-connection-name=proj:region:inst`) to prove Cloud SQL Socket Factory is automatically disabled and `@ServiceConnection` binds Testcontainers `PostgreSQLContainer`.
    - Verify Flyway executes `db/migration/V1__init_test_table.sql` automatically.
    - Verify `SHOW statement_timeout` and `SHOW lock_timeout` on an acquired JDBC connection match `gsswain.postgres.timeouts.*`.
    - Execute `JdbcClient` queries, verify `hikaricp.connections.*` metrics appear in `MeterRegistry`, verify Micrometer/OTel JDBC span is recorded without bound parameter values, and verify `/actuator/health` reports `db: UP`.
@@ -255,7 +255,7 @@ public class PostgresTestcontainersAutoConfiguration {
 ## Boundaries
 
 ### Always
-- Depend on `gsswain-starter-core` (runtime) and `gsswain-starter-core-test` (test).
+- Depend on `springboot-starter-core` (runtime) and `springboot-starter-core-test` (test).
 - Register auto-configurations exclusively in `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` (use `META-INF/spring.factories` only for `EnvironmentPostProcessor`).
 - Use `org.testcontainers.postgresql.PostgreSQLContainer` (Testcontainers 2.0.5) with Boot 4 `@ServiceConnection`.
 - Disable Cloud SQL Socket Factory (`spring.cloud.gcp.sql.enabled=false`) automatically in `starter-postgres-test` so tests never require GCP credentials or Cloud SQL Auth Proxy.
@@ -277,8 +277,8 @@ public class PostgresTestcontainersAutoConfiguration {
 
 ## Success Criteria
 
-1. Adding `gsswain-starter-postgres` provides Cloud SQL PostgreSQL Socket Factory support, tuned HikariCP pool defaults, server-side `statement_timeout`/`lock_timeout`, Flyway migrations, HikariCP Micrometer metrics, and OTel JDBC tracing with zero boilerplate.
-2. Adding `gsswain-starter-postgres-test` automatically starts Testcontainers `PostgreSQLContainer` via `@ServiceConnection` and disables Cloud SQL Socket Factory even when `spring.cloud.gcp.sql.instance-connection-name` is configured in `application.yml`.
+1. Adding `springboot-starter-postgres` provides Cloud SQL PostgreSQL Socket Factory support, tuned HikariCP pool defaults, server-side `statement_timeout`/`lock_timeout`, Flyway migrations, HikariCP Micrometer metrics, and OTel JDBC tracing with zero boilerplate.
+2. Adding `springboot-starter-postgres-test` automatically starts Testcontainers `PostgreSQLContainer` via `@ServiceConnection` and disables Cloud SQL Socket Factory even when `spring.cloud.gcp.sql.instance-connection-name` is configured in `application.yml`.
 3. Integration tests verify Flyway migrations run automatically, `SHOW statement_timeout` matches configured defaults, `hikaricp.connections.active` metric is registered, OTel JDBC spans emit, and `/actuator/health` reports `db: UP`.
 4. Explicit consumer `spring.datasource.hikari.*` properties override starter defaults without conflict.
 5. `gsswain.postgres.enabled=false` and `gsswain.postgres.test.enabled=false` cleanly disable respective auto-configurations.

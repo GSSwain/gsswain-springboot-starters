@@ -6,7 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
 /**
- * Configuration properties for {@code gsswain-starter-pubsub-test}.
+ * Configuration properties for {@code springboot-starter-pubsub-test}.
  *
  * @param enabled master switch enabling or disabling Pub/Sub emulator Testcontainers auto-wiring
  * @param image Docker image name for the Google Cloud Pub/Sub emulator

@@ -1,10 +1,10 @@
-# Spec: `starter-pubsub` (`gsswain-starter-pubsub` & `gsswain-starter-pubsub-test`) — V1
+# Spec: `starter-pubsub` (`springboot-starter-pubsub` & `springboot-starter-pubsub-test`) — V1
 
 ## Objective
 
-Provide an opinionated, production-ready Google Cloud Pub/Sub Spring Boot 4 starter (`gsswain-starter-pubsub`) and matching zero-boilerplate Testcontainers test starter (`gsswain-starter-pubsub-test`) for services built on the `gsswain-springboot-starters` platform.
+Provide an opinionated, production-ready Google Cloud Pub/Sub Spring Boot 4 starter (`springboot-starter-pubsub`) and matching zero-boilerplate Testcontainers test starter (`springboot-starter-pubsub-test`) for services built on the `gsswain-springboot-starters` platform.
 
-Consumers add `implementation("io.github.gsswain.starters:gsswain-starter-pubsub")` and `testImplementation("io.github.gsswain.starters:gsswain-starter-pubsub-test")` (with zero version numbers when applying `io.github.gsswain.starters.spring-boot-app`) and immediately receive:
+Consumers add `implementation("io.github.gsswain.starters:springboot-starter-pubsub")` and `testImplementation("io.github.gsswain.starters:springboot-starter-pubsub-test")` (with zero version numbers when applying `io.github.gsswain.starters.spring-boot-app`) and immediately receive:
 
 - Sensible Spring Cloud GCP Pub/Sub publisher/subscriber defaults (retry, batching, flow control, ack extension, Virtual Thread compatibility).
 - Automatic W3C Trace Context (`traceparent` / `tracestate`) propagation across Pub/Sub message attributes wired to Micrometer Tracing / OpenTelemetry from `starter-core`.
@@ -23,9 +23,9 @@ Consumers add `implementation("io.github.gsswain.starters:gsswain-starter-pubsub
 | Spring Boot | **4.1.3** | Auto-configuration (`AutoConfiguration.imports`), modular Actuator health (`org.springframework.boot.health.contributor.*`) |
 | Spring Cloud | **2025.1.x (Oakwood)** | Spring Cloud alignment with Boot 4.1.x |
 | Spring Cloud GCP | **8.3.1** (`com.google.cloud:spring-cloud-gcp-starter-pubsub`) | Core Pub/Sub `PubSubTemplate`, `PubSubAdmin`, publisher/subscriber factories |
-| Core Starter | `io.github.gsswain.starters:gsswain-starter-core` | Structured GCP JSON logging, OTel/Micrometer tracing, Actuator defaults, Virtual Threads |
+| Core Starter | `io.github.gsswain.starters:springboot-starter-core` | Structured GCP JSON logging, OTel/Micrometer tracing, Actuator defaults, Virtual Threads |
 | Serialization | **Jackson 3** (`tools.jackson.*`) & **`protobuf-java` 4.36.2** (aligned with GCP `libraries-bom`) | JSON and Protobuf message payload codecs |
-| Test Runtime | `io.github.gsswain.starters:gsswain-starter-core-test`, **JUnit 6**, **Testcontainers 2.0.5** (`org.testcontainers:testcontainers-gcloud`, `testcontainers-junit-jupiter`), `spring-boot-testcontainers` | Emulator container lifecycle and integration test helpers |
+| Test Runtime | `io.github.gsswain.starters:springboot-starter-core-test`, **JUnit 6**, **Testcontainers 2.0.5** (`org.testcontainers:testcontainers-gcloud`, `testcontainers-junit-jupiter`), `spring-boot-testcontainers` | Emulator container lifecycle and integration test helpers |
 | Quality Gates | Spotless **8.12.0** (Google Java Format), JaCoCo **0.8.16**, PITest **1.19.0 / 1.30.2** (`pitest-junit5-plugin` **1.2.3**), ArchUnit **1.5.0** (`archunit-junit6`), CycloneDX **3.6.1**, Trivy **v0.76.2** | Enforced by `convention-plugins` |
 
 ---
@@ -250,7 +250,7 @@ public class PubSubTestcontainersAutoConfiguration {
    - Verify `PubSubTraceContextPropagator` injects `traceparent` on publish and extracts parent trace ID into a child span on consume using Micrometer's `SimpleTracer` / OTel test tracer.
    - Verify `PubSubHealthIndicator` returns `UP` on healthy probe, `DOWN` on exception or timeout.
 2. **Integration Tests (`integrationTest` source set, Testcontainers 2.0):**
-   - Boot a real Spring Boot 4 test context using `gsswain-starter-pubsub-test` with ZERO manual `@DynamicPropertySource` code.
+   - Boot a real Spring Boot 4 test context using `springboot-starter-pubsub-test` with ZERO manual `@DynamicPropertySource` code.
    - Verify `PubSubEmulatorBootstrapper` creates declared topics/subscriptions idempotently.
    - Publish JSON and Protobuf messages through `TracedPubSubPublisher`, consume via subscriber, assert payload equality AND verify that the consumer span shares the publisher's W3C `traceId`.
    - Verify `/actuator/health` includes the `pubsub` component reporting `UP`.
@@ -263,7 +263,7 @@ public class PubSubTestcontainersAutoConfiguration {
 ## Boundaries
 
 ### Always
-- Depend on `gsswain-starter-core` (runtime) and `gsswain-starter-core-test` (test) without re-implementing logging/OTel setup.
+- Depend on `springboot-starter-core` (runtime) and `springboot-starter-core-test` (test) without re-implementing logging/OTel setup.
 - Register all auto-configurations exclusively in `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` (use `META-INF/spring.factories` only for `EnvironmentPostProcessor`).
 - Use `org.springframework.boot.health.contributor.HealthIndicator` and `Health` (Spring Boot 4 health API).
 - Use `tools.jackson.*` (Jackson 3) and `org.testcontainers.gcloud.PubSubEmulatorContainer` (Testcontainers 2.0.5).
@@ -285,8 +285,8 @@ public class PubSubTestcontainersAutoConfiguration {
 
 ## Success Criteria
 
-1. Adding `gsswain-starter-pubsub` alone configures Spring Cloud GCP Pub/Sub defaults, `TracedPubSubPublisher`, `PubSubPayloadSerializer`, and `PubSubHealthIndicator` with zero user `@Configuration` code.
-2. Adding `gsswain-starter-pubsub-test` starts `PubSubEmulatorContainer`, wires emulator host and no-credentials mode automatically, and creates configured topics/subscriptions before tests run.
+1. Adding `springboot-starter-pubsub` alone configures Spring Cloud GCP Pub/Sub defaults, `TracedPubSubPublisher`, `PubSubPayloadSerializer`, and `PubSubHealthIndicator` with zero user `@Configuration` code.
+2. Adding `springboot-starter-pubsub-test` starts `PubSubEmulatorContainer`, wires emulator host and no-credentials mode automatically, and creates configured topics/subscriptions before tests run.
 3. End-to-end integration test proves a message published with an active OTel span arrives at the subscriber with the exact same W3C `traceId` in both Micrometer `Tracer` and structured JSON logs (`logging.googleapis.com/trace`).
 4. Both JSON (Jackson 3) and Protobuf (`protobuf-java` 4.36.2) payloads round-trip cleanly across Pub/Sub emulator topics.
 5. Setting `gsswain.pubsub.enabled=false` or `gsswain.pubsub.test.enabled=false` completely disables the respective auto-configuration without context errors.

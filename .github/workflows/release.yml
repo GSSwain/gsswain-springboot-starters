@@ -120,7 +120,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Stage 1 — Publish Platform BOM & Gradle Version Catalog
+      - name: Stage 1 — Publish Platform BOM
         env:
           NEXT_VERSION: ${{ needs.prepare.outputs.version }}
           GITHUB_ACTOR: ${{ github.actor }}
@@ -128,7 +128,6 @@ jobs:
         run: |
           ./gradlew -PreleaseVersion="${NEXT_VERSION}" \
             :platform:bom:publish \
-            :platform:catalog:publish \
             --stacktrace
 
       - name: Stage 2 — Publish Convention Plugins (embeds BOM version)
@@ -207,7 +206,7 @@ jobs:
 
           - **Managed Spring Boot baseline:** \`${BOOT_VERSION}\`
           - **Maven repository:** \`https://maven.pkg.github.com/gsswain/gsswain-springboot-starters\`
-          - **Artifacts published:** \`gsswain-starters-bom\`, \`gsswain-starters-catalog\`, \`gsswain-starters-convention-plugins\`, and all 16 \`gsswain-starter-*\` runtime & \`*-test\` modules.
+          - **Artifacts published:** \`springboot-starters-bom\`, \`springboot-starters-convention-plugins\`, and all 16 \`springboot-starter-*\` runtime & \`*-test\` modules.
           EOF
 
           SBOM_FILES=()

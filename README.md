@@ -44,19 +44,19 @@ plugins {
 }
 
 dependencies {
-    // ZERO version numbers — gsswain-starter-core is added automatically,
-    // and gsswain-starters-bom is auto-imported at the exact plugin version.
-    implementation("io.github.gsswain.starters:gsswain-starter-web")
-    implementation("io.github.gsswain.starters:gsswain-starter-postgres")
-    implementation("io.github.gsswain.starters:gsswain-starter-redis")
-    implementation("io.github.gsswain.starters:gsswain-starter-pubsub")
-    implementation("io.github.gsswain.starters:gsswain-starter-webclient")
+    // ZERO version numbers — springboot-starter-core is added automatically,
+    // and springboot-starters-bom is auto-imported at the exact plugin version.
+    implementation("io.github.gsswain.starters:springboot-starter-web")
+    implementation("io.github.gsswain.starters:springboot-starter-postgres")
+    implementation("io.github.gsswain.starters:springboot-starter-redis")
+    implementation("io.github.gsswain.starters:springboot-starter-pubsub")
+    implementation("io.github.gsswain.starters:springboot-starter-webclient")
 
-    testImplementation("io.github.gsswain.starters:gsswain-starter-web-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-postgres-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-redis-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-pubsub-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-webclient-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-web-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-postgres-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-redis-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-pubsub-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-webclient-test")
 }
 ```
 
@@ -90,17 +90,16 @@ Example: `spring-bootV4.1.3_26112026_1` (Spring Boot `4.1.3`, UTC date `26/11/20
 
 | Module | Artifact / Plugin ID | Purpose | Documentation |
 |---|---|---|---|
-| `platform/bom` | `io.github.gsswain.starters:gsswain-starters-bom` | Unified BOM importing Boot, Cloud, GCP, Testcontainers & curated libs | [BOM README](platform/bom/README.md) |
-| `platform/catalog` | `io.github.gsswain.starters:gsswain-starters-catalog` | Published Gradle Version Catalog | [Catalog README](platform/catalog/README.md) |
+| `platform/bom` | `io.github.gsswain.starters:springboot-starters-bom` | Unified BOM importing Boot, Cloud, GCP, Testcontainers & curated libs (version catalog `gradle/libs.versions.toml` stays internal) | [BOM README](platform/bom/README.md) |
 | `convention-plugins` | `io.github.gsswain.starters.{spring-boot-app,java-library,quality}` | Single-version BOM auto-import & quality gates | [Convention Plugins README](convention-plugins/README.md) |
-| `starters/starter-core` | `gsswain-starter-core` (+ `-test`) | GCP JSON logging, OTel tracing, Actuator probes, Virtual Threads | [Core](starters/starter-core/README.md) / [Test](starters/starter-core-test/README.md) |
-| `starters/starter-web` | `gsswain-starter-web` (+ `-test`) | Spring WebMVC, HTTP/2, JSON + Protobuf, RFC 7807 `ProblemDetail` | [Web](starters/starter-web/README.md) / [Test](starters/starter-web-test/README.md) |
-| `starters/starter-webflux` | `gsswain-starter-webflux` (+ `-test`) | Spring WebFlux (Netty), HTTP/2, reactive Protobuf, Reactor OTel/MDC | [WebFlux](starters/starter-webflux/README.md) / [Test](starters/starter-webflux-test/README.md) |
-| `starters/starter-webclient` | `gsswain-starter-webclient` (+ `-test`) | HTTP/2 `WebClient` & `RestClient`, Protobuf, W3C tracing, WireMock | [WebClient](starters/starter-webclient/README.md) / [Test](starters/starter-webclient-test/README.md) |
-| `starters/starter-pubsub` | `gsswain-starter-pubsub` (+ `-test`) | GCP Pub/Sub defaults, W3C trace attributes, JSON/Protobuf, emulator | [Pub/Sub](starters/starter-pubsub/README.md) / [Test](starters/starter-pubsub-test/README.md) |
-| `starters/starter-spanner` | `gsswain-starter-spanner` (+ `-test`) | GCP Spanner session pool, timeouts, OTel tracing, emulator + DDL | [Spanner](starters/starter-spanner/README.md) / [Test](starters/starter-spanner-test/README.md) |
-| `starters/starter-postgres` | `gsswain-starter-postgres` (+ `-test`) | Cloud SQL PostgreSQL (JDBC), HikariCP, Flyway, `datasource-micrometer` | [Postgres](starters/starter-postgres/README.md) / [Test](starters/starter-postgres-test/README.md) |
-| `starters/starter-redis` | `gsswain-starter-redis` (+ `-test`) | Memorystore Redis (Lettuce), TLS/IAM, Jackson 3/Protobuf, Testcontainers | [Redis](starters/starter-redis/README.md) / [Test](starters/starter-redis-test/README.md) |
+| `starters/starter-core` | `springboot-starter-core` (+ `-test`) | GCP JSON logging, OTel tracing, Actuator probes, Virtual Threads | [Core](starters/starter-core/README.md) / [Test](starters/starter-core-test/README.md) |
+| `starters/starter-web` | `springboot-starter-web` (+ `-test`) | Spring WebMVC, HTTP/2, JSON + Protobuf, RFC 7807 `ProblemDetail` | [Web](starters/starter-web/README.md) / [Test](starters/starter-web-test/README.md) |
+| `starters/starter-webflux` | `springboot-starter-webflux` (+ `-test`) | Spring WebFlux (Netty), HTTP/2, reactive Protobuf, Reactor OTel/MDC | [WebFlux](starters/starter-webflux/README.md) / [Test](starters/starter-webflux-test/README.md) |
+| `starters/starter-webclient` | `springboot-starter-webclient` (+ `-test`) | HTTP/2 `WebClient` & `RestClient`, Protobuf, W3C tracing, WireMock | [WebClient](starters/starter-webclient/README.md) / [Test](starters/starter-webclient-test/README.md) |
+| `starters/starter-pubsub` | `springboot-starter-pubsub` (+ `-test`) | GCP Pub/Sub defaults, W3C trace attributes, JSON/Protobuf, emulator | [Pub/Sub](starters/starter-pubsub/README.md) / [Test](starters/starter-pubsub-test/README.md) |
+| `starters/starter-spanner` | `springboot-starter-spanner` (+ `-test`) | GCP Spanner session pool, timeouts, OTel tracing, emulator + DDL | [Spanner](starters/starter-spanner/README.md) / [Test](starters/starter-spanner-test/README.md) |
+| `starters/starter-postgres` | `springboot-starter-postgres` (+ `-test`) | Cloud SQL PostgreSQL (JDBC), HikariCP, Flyway, `datasource-micrometer` | [Postgres](starters/starter-postgres/README.md) / [Test](starters/starter-postgres-test/README.md) |
+| `starters/starter-redis` | `springboot-starter-redis` (+ `-test`) | Memorystore Redis (Lettuce), TLS/IAM, Jackson 3/Protobuf, Testcontainers | [Redis](starters/starter-redis/README.md) / [Test](starters/starter-redis-test/README.md) |
 | `samples/sample-mvc-app` | Order Service (WebMVC) | Single-version MVC proof (`web`, `postgres`, `redis`, `pubsub`, `webclient`, HTTP/2, Protobuf, Pact, ArchUnit, PITest) | [Sample Specs](spec/SPEC-sample-apps.md) |
 | `samples/sample-webflux-app` | Event Ledger Service (WebFlux) | Single-version Reactive proof (`webflux`, `spanner`, `pubsub`, `webclient`, HTTP/2, Protobuf, OTel/MDC, Pact, ArchUnit, PITest) | [Sample Specs](spec/SPEC-sample-apps.md) |
 

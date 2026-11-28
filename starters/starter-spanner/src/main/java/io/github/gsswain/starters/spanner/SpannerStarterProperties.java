@@ -5,7 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
 /**
- * Configuration properties for {@code gsswain-starter-spanner}.
+ * Configuration properties for {@code springboot-starter-spanner}.
  *
  * @param enabled master switch enabling or disabling starter auto-configuration
  * @param sessionPool Cloud Spanner session pool sizing and timeout settings

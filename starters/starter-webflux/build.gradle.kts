@@ -6,7 +6,7 @@ plugins {
 description = "Spring WebFlux starter on Reactor Netty with HTTP/2 defaults, offloading Protobuf codecs, automatic context propagation, RFC 7807 error handling, and WebMVC isolation"
 
 dependencies {
-    api("io.github.gsswain.starters:gsswain-starter-core")
+    api("io.github.gsswain.starters:springboot-starter-core")
     api("org.springframework.boot:spring-boot-starter-webflux")
     api("org.springframework.boot:spring-boot-starter-validation")
     api("com.google.protobuf:protobuf-java")
@@ -14,7 +14,7 @@ dependencies {
 
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
 
-    testImplementation("io.github.gsswain.starters:gsswain-starter-core-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-core-test")
     testImplementation("org.springframework.boot:spring-boot-starter-webflux-test")
     testImplementation("io.projectreactor:reactor-test")
 

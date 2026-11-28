@@ -44,7 +44,7 @@ class JavaLibraryConventionPlugin : Plugin<Project> {
                 project.dependencies.platform(localBom)
             } else {
                 project.dependencies.platform(
-                    "io.github.gsswain.starters:gsswain-starters-bom:${PluginVersion.current()}",
+                    "io.github.gsswain.starters:springboot-starters-bom:${PluginVersion.current()}",
                 )
             }
         listOf(
@@ -80,7 +80,7 @@ class JavaLibraryConventionPlugin : Plugin<Project> {
                 from(project.components.getByName("java"))
                 artifactId =
                     if (project.name.startsWith("starter-")) {
-                        "gsswain-${project.name}"
+                        "springboot-${project.name}"
                     } else {
                         project.name
                     }

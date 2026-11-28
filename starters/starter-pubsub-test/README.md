@@ -1,12 +1,12 @@
-# `gsswain-starter-pubsub-test` (`starters/starter-pubsub-test`)
+# `springboot-starter-pubsub-test` (`starters/starter-pubsub-test`)
 
-Zero-boilerplate Testcontainers `2.0.5` Google Cloud Pub/Sub emulator integration test starter for `gsswain-starter-pubsub`.
+Zero-boilerplate Testcontainers `2.0.5` Google Cloud Pub/Sub emulator integration test starter for `springboot-starter-pubsub`.
 
 ## 1. Coordinates
 
 ```kotlin
 dependencies {
-    testImplementation("io.github.gsswain.starters:gsswain-starter-pubsub-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-pubsub-test")
 }
 ```
 

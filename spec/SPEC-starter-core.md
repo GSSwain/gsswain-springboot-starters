@@ -2,14 +2,14 @@
 
 ## Objective
 
-Provide the universal, stack-agnostic runtime foundation (`io.github.gsswain.starters:gsswain-starter-core`) and companion test foundation (`io.github.gsswain.starters:gsswain-starter-core-test`) depended on by every other starter (`web`, `webflux`, `webclient`, `pubsub`, `spanner`, `postgres`, `redis`) and every consumer application.
+Provide the universal, stack-agnostic runtime foundation (`io.github.gsswain.starters:springboot-starter-core`) and companion test foundation (`io.github.gsswain.starters:springboot-starter-core-test`) depended on by every other starter (`web`, `webflux`, `webclient`, `pubsub`, `spanner`, `postgres`, `redis`) and every consumer application.
 
-`gsswain-starter-core` delivers zero-boilerplate, production-hardened observability and runtime defaults for GCP-hosted Spring Boot 4 services:
+`springboot-starter-core` delivers zero-boilerplate, production-hardened observability and runtime defaults for GCP-hosted Spring Boot 4 services:
 1. **GCP Cloud Logging Structured JSON Logging** (`logstash-logback-encoder:9.0` on Jackson 3 `tools.jackson.*`): emits JSON matching Google Cloud Logging's structured log schema (`severity`, `message`, `timestamp`, `logger`, `thread`, `logging.googleapis.com/trace`, `logging.googleapis.com/spanId`, `logging.googleapis.com/trace_sampled`, plus structured MDC/key-value fields), with an opt-in human-readable console mode for local development (`gsswain.core.logging.format=console`).
 2. **OpenTelemetry & Micrometer Distributed Tracing**: built on Spring Boot 4's official `spring-boot-starter-opentelemetry` + `micrometer-tracing-bridge-otel` + `opentelemetry-exporter-otlp`, W3C `traceparent`/`tracestate` propagation enabled by default, and automatic `traceId`/`spanId` MDC correlation.
 3. **Spring Boot Actuator & Prometheus Defaults**: `spring-boot-starter-actuator` + `micrometer-registry-prometheus` pre-configured with Kubernetes liveness & readiness probes (`health`, `info`, `prometheus` exposed; sensitive endpoints kept closed; common metric tags `application` and `environment`).
 4. **Java 25 Virtual Threads Enabled by Default**: sets `spring.threads.virtual.enabled=true` via a low-precedence `EnvironmentPostProcessor` (always overridable by consumer `application.yml`).
-5. **Reusable Test Foundation (`gsswain-starter-core-test`)**: provides JUnit 6 extensions and helpers for structured GCP log assertions (`LogCaptureExtension`), OpenTelemetry/Micrometer span & W3C `traceparent` verification (`TracingTestSupport`), Testcontainers 2.0.5 shared defaults (`TestcontainersDefaults`), and baseline ArchUnit `1.5.0` (`archunit-junit6`) architectural rules (`CoreArchRules`).
+5. **Reusable Test Foundation (`springboot-starter-core-test`)**: provides JUnit 6 extensions and helpers for structured GCP log assertions (`LogCaptureExtension`), OpenTelemetry/Micrometer span & W3C `traceparent` verification (`TracingTestSupport`), Testcontainers 2.0.5 shared defaults (`TestcontainersDefaults`), and baseline ArchUnit `1.5.0` (`archunit-junit6`) architectural rules (`CoreArchRules`).
 
 ---
 
@@ -44,7 +44,7 @@ Provide the universal, stack-agnostic runtime foundation (`io.github.gsswain.sta
 ```text
 starters/
 ├── starter-core/
-│   ├── build.gradle.kts                                         # artifactId: gsswain-starter-core
+│   ├── build.gradle.kts                                         # artifactId: springboot-starter-core
 │   └── src/
 │       ├── main/
 │       │   ├── java/io/github/gsswain/starters/core/
@@ -70,7 +70,7 @@ starters/
 │       └── archTest/java/io/github/gsswain/starters/core/
 │           └── StarterCoreArchTest.java                         # Enforces zero WebMVC/WebFlux/Jackson2/GCP SDK deps
 └── starter-core-test/
-    ├── build.gradle.kts                                         # artifactId: gsswain-starter-core-test
+    ├── build.gradle.kts                                         # artifactId: springboot-starter-core-test
     └── src/
         ├── main/java/io/github/gsswain/starters/core/test/
         │   ├── logging/
@@ -209,7 +209,7 @@ public class GsswainCoreAutoConfiguration {
   - `management.endpoint.health.show-details=when-authorized`
   - `management.tracing.propagation.type=w3c`
   - `logging.config=classpath:io/github/gsswain/starters/core/logging/logback-gcp-json.xml` (unless user defines custom `logging.config`, `logback-spring.xml`, or sets `gsswain.core.logging.format=CONSOLE`)
-- **Test Starter Contracts (`gsswain-starter-core-test`):**
+- **Test Starter Contracts (`springboot-starter-core-test`):**
   - `@ExtendWith(LogCaptureExtension.class)` injects `LogCapture` for asserting structured GCP JSON fields (`severity`, `logging.googleapis.com/trace`, `logging.googleapis.com/spanId`, `message`).
   - `TracingTestSupport` provides an in-memory OpenTelemetry `SpanExporter` and W3C `traceparent` parser/validator reusable by `starter-web-test`, `starter-webflux-test`, `starter-webclient-test`, and `starter-pubsub-test`.
   - `CoreArchRules` exports reusable `ArchRule` constants for all downstream starter and sample-app `archTest` suites.
@@ -257,7 +257,7 @@ public class GsswainCoreAutoConfiguration {
 
 ## Success Criteria
 
-- [ ] A minimal Spring Boot 4.1.3 application depending only on `gsswain-starter-core` boots with Java 25 Virtual Threads enabled (`spring.threads.virtual.enabled=true`), Actuator `/actuator/health/liveness`, `/actuator/health/readiness`, and `/actuator/prometheus` configured, and OpenTelemetry W3C tracing active.
+- [ ] A minimal Spring Boot 4.1.3 application depending only on `springboot-starter-core` boots with Java 25 Virtual Threads enabled (`spring.threads.virtual.enabled=true`), Actuator `/actuator/health/liveness`, `/actuator/health/readiness`, and `/actuator/prometheus` configured, and OpenTelemetry W3C tracing active.
 - [ ] Every log event emitted in default `JSON` mode is valid JSON containing `severity`, `message`, `timestamp`, `logger`, and (when inside an active span) `logging.googleapis.com/trace`, `logging.googleapis.com/spanId`, and `logging.googleapis.com/trace_sampled`.
 - [ ] Setting `gsswain.core.logging.format=CONSOLE` switches to human-readable local console logging without breaking MDC trace correlation.
 - [ ] Setting `gsswain.core.enabled=false` cleanly disables all `GsswainCoreAutoConfiguration` beans.

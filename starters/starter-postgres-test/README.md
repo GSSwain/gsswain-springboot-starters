@@ -1,12 +1,12 @@
-# `gsswain-starter-postgres-test` (`starters/starter-postgres-test`)
+# `springboot-starter-postgres-test` (`starters/starter-postgres-test`)
 
-Zero-boilerplate Testcontainers `2.0.5` PostgreSQL integration test starter for `gsswain-starter-postgres`.
+Zero-boilerplate Testcontainers `2.0.5` PostgreSQL integration test starter for `springboot-starter-postgres`.
 
 ## 1. Coordinates
 
 ```kotlin
 dependencies {
-    testImplementation("io.github.gsswain.starters:gsswain-starter-postgres-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-postgres-test")
 }
 ```
 

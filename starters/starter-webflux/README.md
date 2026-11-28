@@ -1,4 +1,4 @@
-# `gsswain-starter-webflux`
+# `springboot-starter-webflux`
 
 Opinionated reactive Spring WebFlux starter on **Spring Boot 4.1.3** + **Reactor Netty** with HTTP/2 enabled by default, event-loop-safe offloading Protocol Buffers codecs, automatic Reactor/Micrometer/OTel/MDC context propagation, RFC 7807 reactive error handling, and strict isolation from Spring WebMVC / Servlet APIs.
 
@@ -12,14 +12,14 @@ plugins {
 }
 
 dependencies {
-    implementation("io.github.gsswain.starters:gsswain-starter-webflux")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-webflux-test")
+    implementation("io.github.gsswain.starters:springboot-starter-webflux")
+    testImplementation("io.github.gsswain.starters:springboot-starter-webflux-test")
 }
 ```
 
 ## What's Included
 
-- Transitive `gsswain-starter-core`, `spring-boot-starter-webflux`, `spring-boot-starter-validation`, `com.google.protobuf:protobuf-java:4.36.2`, and `io.micrometer:context-propagation`.
+- Transitive `springboot-starter-core`, `spring-boot-starter-webflux`, `spring-boot-starter-validation`, `com.google.protobuf:protobuf-java:4.36.2`, and `io.micrometer:context-propagation`.
 - **HTTP/2 on Reactor Netty by default:** `WebFluxDefaultsEnvironmentPostProcessor` registers lowest-precedence defaults `server.http2.enabled=true` (`h2c` + ALPN `h2` with TLS), `spring.webflux.problemdetails.enabled=true`, and `spring.reactor.context-propagation=auto`. `WebFluxNettyHttp2AutoConfiguration` enforces a safe `maxConcurrentStreams` limit (default `256`).
 - **Offloading Reactive Protobuf codecs:** `OffloadingProtobufDecoder` and `OffloadingProtobufEncoder` support both `application/x-protobuf` and `application/protobuf`, enforce `maxInMemorySize` (`DataBufferLimitException` even on single-buffer `Mono` streams), immediately release pooled Netty `DataBuffer`s (verified under `-Dio.netty.leakDetection.level=PARANOID`), and offload payloads exceeding `offloadThreshold` (`64KB`) onto `Schedulers.boundedElastic()`.
 - **Binary payload logging protection:** `BinarySafeMediaTypes` guards HTTP logging `WebFilter`s from buffering binary Protobuf / octet-stream `DataBuffer`s.

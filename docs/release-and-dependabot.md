@@ -55,9 +55,9 @@ Preview version calculation locally:
 - Manual `workflow_dispatch` runs with `--force` and supports optional `release_version` override and `dry_run=true`.
 
 ### Atomic Staged Publish to GitHub Packages
-After re-verifying the exact candidate version via `ci.yml` (`workflow_call`), `release.yml` publishes all 19 Maven/Gradle artifacts to `https://maven.pkg.github.com/gsswain/gsswain-springboot-starters` in strict dependency order:
+After re-verifying the exact candidate version via `ci.yml` (`workflow_call`), `release.yml` publishes all 18 Maven/Gradle artifacts to `https://maven.pkg.github.com/gsswain/gsswain-springboot-starters` in strict dependency order:
 
-1. **Stage 1:** `:platform:bom:publish`, `:platform:catalog:publish`
+1. **Stage 1:** `:platform:bom:publish` (`springboot-starters-bom`)
 2. **Stage 2:** `./gradlew -p convention-plugins -PreleaseVersion="${NEXT_VERSION}" publish` (embeds `NEXT_VERSION` into `META-INF/gsswain-starters-version.properties`)
 3. **Stage 3:** All 16 starter modules (`:starters:starter-*:publish`)
 4. **Tag & Release:** Pushes annotated git tag `<NEXT_VERSION>` and creates a GitHub Release with auto-generated release notes, copy-pasteable upgrade snippet, and attached CycloneDX SBOM files.

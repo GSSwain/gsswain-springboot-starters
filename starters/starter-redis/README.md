@@ -1,4 +1,4 @@
-# `gsswain-starter-redis` (`starters/starter-redis`)
+# `springboot-starter-redis` (`starters/starter-redis`)
 
 Google Cloud Memorystore for Redis starter built on Spring Data Redis and Netty-based **Lettuce**, with Jackson 3 / Protobuf serializers, Memorystore TLS & GCP IAM authentication hooks, Spring Cache defaults, and Micrometer/OpenTelemetry observability.
 
@@ -6,8 +6,8 @@ Google Cloud Memorystore for Redis starter built on Spring Data Redis and Netty-
 
 ```kotlin
 dependencies {
-    implementation("io.github.gsswain.starters:gsswain-starter-redis")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-redis-test")
+    implementation("io.github.gsswain.starters:springboot-starter-redis")
+    testImplementation("io.github.gsswain.starters:springboot-starter-redis-test")
 }
 ```
 
@@ -65,4 +65,4 @@ public class OrderCache {
 
 ## 5. Test Starter & Testcontainers Behavior
 
-Add [`gsswain-starter-redis-test`](../starter-redis-test/README.md) and annotate tests with `@EnableRedisTest(flushBeforeEach = true)` to automatically start a Testcontainers `2.0.5` `redis:7-alpine` container via `@ServiceConnection(name = "redis")` while disabling Memorystore TLS/IAM security.
+Add [`springboot-starter-redis-test`](../starter-redis-test/README.md) and annotate tests with `@EnableRedisTest(flushBeforeEach = true)` to automatically start a Testcontainers `2.0.5` `redis:7-alpine` container via `@ServiceConnection(name = "redis")` while disabling Memorystore TLS/IAM security.

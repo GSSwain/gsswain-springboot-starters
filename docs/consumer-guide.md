@@ -68,17 +68,17 @@ plugins {
 
 dependencies {
     // Zero versions on starters or managed Spring/GCP/Testcontainers dependencies
-    implementation("io.github.gsswain.starters:gsswain-starter-web")
-    implementation("io.github.gsswain.starters:gsswain-starter-postgres")
-    implementation("io.github.gsswain.starters:gsswain-starter-redis")
-    implementation("io.github.gsswain.starters:gsswain-starter-pubsub")
-    implementation("io.github.gsswain.starters:gsswain-starter-webclient")
+    implementation("io.github.gsswain.starters:springboot-starter-web")
+    implementation("io.github.gsswain.starters:springboot-starter-postgres")
+    implementation("io.github.gsswain.starters:springboot-starter-redis")
+    implementation("io.github.gsswain.starters:springboot-starter-pubsub")
+    implementation("io.github.gsswain.starters:springboot-starter-webclient")
 
-    testImplementation("io.github.gsswain.starters:gsswain-starter-web-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-postgres-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-redis-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-pubsub-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-webclient-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-web-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-postgres-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-redis-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-pubsub-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-webclient-test")
 }
 ```
 
@@ -91,35 +91,21 @@ plugins {
 }
 
 dependencies {
-    implementation("io.github.gsswain.starters:gsswain-starter-webflux")
-    implementation("io.github.gsswain.starters:gsswain-starter-spanner")
-    implementation("io.github.gsswain.starters:gsswain-starter-pubsub")
-    implementation("io.github.gsswain.starters:gsswain-starter-webclient")
+    implementation("io.github.gsswain.starters:springboot-starter-webflux")
+    implementation("io.github.gsswain.starters:springboot-starter-spanner")
+    implementation("io.github.gsswain.starters:springboot-starter-pubsub")
+    implementation("io.github.gsswain.starters:springboot-starter-webclient")
 
-    testImplementation("io.github.gsswain.starters:gsswain-starter-webflux-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-spanner-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-pubsub-test")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-webclient-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-webflux-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-spanner-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-pubsub-test")
+    testImplementation("io.github.gsswain.starters:springboot-starter-webclient-test")
 }
 ```
 
-> **Note:** `gsswain-starter-core` is added automatically by `io.github.gsswain.starters.spring-boot-app`. To opt out (rare), configure `gsswainApp { autoAddCore.set(false) }`.
+> **Note:** `springboot-starter-core` is added automatically by `io.github.gsswain.starters.spring-boot-app`. To opt out (rare), configure `gsswainApp { autoAddCore.set(false) }`.
 
-## 4. Optional: Use the Published Version Catalog
-
-If you prefer type-safe `libs.*` accessors in `build.gradle.kts`, import `gsswain-starters-catalog` in `settings.gradle.kts`:
-
-```kotlin
-dependencyResolutionManagement {
-    versionCatalogs {
-        create("starters") {
-            from("io.github.gsswain.starters:gsswain-starters-catalog:spring-bootV4.1.3_26112026_1")
-        }
-    }
-}
-```
-
-## 5. Configuration Property Reference (`gsswain.*`)
+## 4. Configuration Property Reference (`gsswain.*`)
 
 All starter properties have production-safe defaults and can be overridden in `application.yml` or environment variables:
 

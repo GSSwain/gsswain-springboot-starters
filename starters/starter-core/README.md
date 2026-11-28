@@ -1,14 +1,14 @@
-# `gsswain-starter-core` (`starters/starter-core`)
+# `springboot-starter-core` (`starters/starter-core`)
 
-Universal, stack-agnostic runtime foundation depended on by every other `gsswain-starter-*` module and auto-added by `io.github.gsswain.starters.spring-boot-app`.
+Universal, stack-agnostic runtime foundation depended on by every other `springboot-starter-*` module and auto-added by `io.github.gsswain.starters.spring-boot-app`.
 
 ## 1. Coordinates
 
 ```kotlin
 dependencies {
     // Auto-added by id("io.github.gsswain.starters.spring-boot-app"); declare explicitly only if opting out
-    implementation("io.github.gsswain.starters:gsswain-starter-core")
-    testImplementation("io.github.gsswain.starters:gsswain-starter-core-test")
+    implementation("io.github.gsswain.starters:springboot-starter-core")
+    testImplementation("io.github.gsswain.starters:springboot-starter-core-test")
 }
 ```
 
@@ -51,4 +51,4 @@ gsswain:
 
 ## 5. Test Starter & Testcontainers Behavior
 
-Pair with [`gsswain-starter-core-test`](../starter-core-test/README.md) for structured GCP JSON log capture (`LogCaptureExtension`), in-memory OpenTelemetry span verification (`TracingTestSupport`), shared Testcontainers `2.0.5` defaults (`TestcontainersDefaults`), and baseline ArchUnit `1.5.0` rules (`CoreArchRules`).
+Pair with [`springboot-starter-core-test`](../starter-core-test/README.md) for structured GCP JSON log capture (`LogCaptureExtension`), in-memory OpenTelemetry span verification (`TracingTestSupport`), shared Testcontainers `2.0.5` defaults (`TestcontainersDefaults`), and baseline ArchUnit `1.5.0` rules (`CoreArchRules`).

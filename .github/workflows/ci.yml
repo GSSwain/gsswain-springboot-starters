@@ -57,11 +57,10 @@ jobs:
         run: |
           ./gradlew -p convention-plugins ${RELEASE_VERSION_ARG} build check --stacktrace
 
-      - name: Run BOM/Catalog, Spotless, Unit, ArchUnit, Pact Contract & JaCoCo Verification
+      - name: Run BOM, Spotless, Unit, ArchUnit, Pact Contract & JaCoCo Verification
         run: |
           ./gradlew ${RELEASE_VERSION_ARG} \
             :platform:bom:check \
-            :platform:catalog:check \
             spotlessCheck \
             test \
             archTest \
@@ -252,7 +251,6 @@ jobs:
         run: |
           ./gradlew -PreleaseVersion="${SMOKE_VER}" \
             :platform:bom:publishToMavenLocal \
-            :platform:catalog:publishToMavenLocal \
             --stacktrace
           ./gradlew -p convention-plugins -PreleaseVersion="${SMOKE_VER}" \
             publishToMavenLocal \
