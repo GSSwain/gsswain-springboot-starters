@@ -1,0 +1,78 @@
+{
+  "consumer": {
+    "name": "checkout-ui"
+  },
+  "provider": {
+    "name": "order-service"
+  },
+  "interactions": [
+    {
+      "description": "a request to fetch existing order ord-100",
+      "providerStates": [
+        {
+          "name": "order ord-100 exists"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/orders/ord-100",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "id": "ord-100",
+          "sku": "SKU-100",
+          "quantity": 2,
+          "currency": "USD",
+          "status": "CONFIRMED"
+        }
+      }
+    },
+    {
+      "description": "a request to create a new order for SKU-200",
+      "providerStates": [
+        {
+          "name": "inventory is available for SKU-200"
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/orders",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        "body": {
+          "sku": "SKU-200",
+          "quantity": 1,
+          "currency": "USD"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "Content-Type": "application/json",
+          "Location": "/api/v1/orders/ord-200"
+        },
+        "body": {
+          "id": "ord-200",
+          "sku": "SKU-200",
+          "quantity": 1,
+          "currency": "USD",
+          "status": "CONFIRMED"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "pactSpecification": {
+      "version": "3.0.0"
+    }
+  }
+}

@@ -1,0 +1,222 @@
+name: Release & Publish to GitHub Packages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**.md"
+      - "spec/**"
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: "Optional explicit version override (default: auto-compute spring-bootV<boot>_<ddMMYYYY>_<buildNumber>)"
+        required: false
+        type: string
+        default: ""
+      dry_run:
+        description: "Compute version & run verification without publishing or tagging"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  packages: write
+  security-events: write
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+env:
+  JAVA_VERSION: "25"
+
+jobs:
+  prepare:
+    name: Compute Boot-Aligned Release Version
+    runs-on: ubuntu-latest
+    outputs:
+      should_release: ${{ steps.version.outputs.should_release }}
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+      spring_boot_version: ${{ steps.version.outputs.spring_boot_version }}
+    steps:
+      - name: Checkout repository (full history & tags)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compute next Boot-aligned release version
+        id: version
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_RELEASE_VERSION: ${{ inputs.release_version }}
+        run: |
+          ARGS=(--github-output "${GITHUB_OUTPUT}")
+          if [[ "${EVENT_NAME}" == "workflow_dispatch" ]]; then
+            ARGS+=(--force)
+          fi
+          if [[ -n "${INPUT_RELEASE_VERSION}" ]]; then
+            ARGS+=(--release-version "${INPUT_RELEASE_VERSION}")
+          fi
+          bash .github/scripts/compute-next-version.sh "${ARGS[@]}"
+
+      - name: Print release decision
+        env:
+          SHOULD_RELEASE: ${{ steps.version.outputs.should_release }}
+          NEXT_VERSION: ${{ steps.version.outputs.version }}
+          BOOT_VERSION: ${{ steps.version.outputs.spring_boot_version }}
+        run: |
+          echo "should_release=${SHOULD_RELEASE}"
+          echo "version=${NEXT_VERSION}"
+          echo "spring_boot_version=${BOOT_VERSION}"
+
+  verify:
+    name: Full CI Verification Gate
+    needs: prepare
+    if: needs.prepare.outputs.should_release == 'true'
+    uses: ./.github/workflows/ci.yml
+    with:
+      release_version: ${{ needs.prepare.outputs.version }}
+
+  publish:
+    name: Publish to GitHub Packages & Create Release
+    needs: [prepare, verify]
+    if: needs.prepare.outputs.should_release == 'true' && inputs.dry_run != true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (full history & tags)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check optional GitHub App secret availability
+        id: app-config
+        env:
+          APP_ID: ${{ secrets.RELEASE_APP_ID }}
+          APP_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+        run: |
+          if [[ -n "${APP_ID}" && -n "${APP_KEY}" ]]; then
+            echo "configured=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "configured=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Generate optional GitHub App token (when configured)
+        if: steps.app-config.outputs.configured == 'true'
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+      - name: Set up JDK 25 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Stage 1 — Publish Platform BOM & Gradle Version Catalog
+        env:
+          NEXT_VERSION: ${{ needs.prepare.outputs.version }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ./gradlew -PreleaseVersion="${NEXT_VERSION}" \
+            :platform:bom:publish \
+            :platform:catalog:publish \
+            --stacktrace
+
+      - name: Stage 2 — Publish Convention Plugins (embeds BOM version)
+        env:
+          NEXT_VERSION: ${{ needs.prepare.outputs.version }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ./gradlew -p convention-plugins -PreleaseVersion="${NEXT_VERSION}" \
+            publish \
+            --stacktrace
+
+      - name: Stage 3 — Publish all 16 Starters & Test Starters
+        env:
+          NEXT_VERSION: ${{ needs.prepare.outputs.version }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ./gradlew -PreleaseVersion="${NEXT_VERSION}" \
+            :starters:starter-core:publish \
+            :starters:starter-core-test:publish \
+            :starters:starter-web:publish \
+            :starters:starter-web-test:publish \
+            :starters:starter-webflux:publish \
+            :starters:starter-webflux-test:publish \
+            :starters:starter-webclient:publish \
+            :starters:starter-webclient-test:publish \
+            :starters:starter-pubsub:publish \
+            :starters:starter-pubsub-test:publish \
+            :starters:starter-spanner:publish \
+            :starters:starter-spanner-test:publish \
+            :starters:starter-postgres:publish \
+            :starters:starter-postgres-test:publish \
+            :starters:starter-redis:publish \
+            :starters:starter-redis-test:publish \
+            --stacktrace
+
+      - name: Collect CycloneDX SBOM artifacts for GitHub Release
+        env:
+          NEXT_VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          ./gradlew -PreleaseVersion="${NEXT_VERSION}" cyclonedxBom --stacktrace
+          mkdir -p release-sboms
+          find starters samples -path '*/build/reports/sbom/bom.json' -print0 | while IFS= read -r -d '' sbom; do
+            module_name="$(basename "$(dirname "$(dirname "$(dirname "$(dirname "${sbom}")")")")")"
+            cp "${sbom}" "release-sboms/${module_name}-bom.json"
+          done
+          ls -la release-sboms/
+
+      - name: Create & push annotated release tag
+        env:
+          NEXT_TAG: ${{ needs.prepare.outputs.tag }}
+          RELEASE_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "${NEXT_TAG}" -m "Release ${NEXT_TAG}"
+          git push "https://x-access-token:${RELEASE_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "refs/tags/${NEXT_TAG}"
+
+      - name: Create GitHub Release with notes and attached SBOMs
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          NEXT_VERSION: ${{ needs.prepare.outputs.version }}
+          NEXT_TAG: ${{ needs.prepare.outputs.tag }}
+          BOOT_VERSION: ${{ needs.prepare.outputs.spring_boot_version }}
+        run: |
+          NOTES_FILE="$(mktemp)"
+          cat > "${NOTES_FILE}" <<EOF
+          ## Single-Version Consumer Upgrade
+
+          \`\`\`kotlin
+          plugins {
+              id("io.github.gsswain.starters.spring-boot-app") version "${NEXT_VERSION}"
+          }
+          \`\`\`
+
+          - **Managed Spring Boot baseline:** \`${BOOT_VERSION}\`
+          - **Maven repository:** \`https://maven.pkg.github.com/gsswain/gsswain-springboot-starters\`
+          - **Artifacts published:** \`gsswain-starters-bom\`, \`gsswain-starters-catalog\`, \`gsswain-starters-convention-plugins\`, and all 16 \`gsswain-starter-*\` runtime & \`*-test\` modules.
+          EOF
+
+          SBOM_FILES=()
+          for f in release-sboms/*.json; do
+            [[ -f "$f" ]] && SBOM_FILES+=("$f")
+          done
+
+          gh release create "${NEXT_TAG}" \
+            "${SBOM_FILES[@]}" \
+            --title "${NEXT_VERSION}" \
+            --notes-file "${NOTES_FILE}" \
+            --generate-notes

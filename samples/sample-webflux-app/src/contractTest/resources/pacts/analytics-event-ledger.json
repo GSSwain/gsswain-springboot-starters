@@ -1,0 +1,43 @@
+{
+  "consumer": {
+    "name": "analytics-service"
+  },
+  "provider": {
+    "name": "event-ledger-service"
+  },
+  "interactions": [
+    {
+      "description": "a request to fetch an existing ledger event by id",
+      "providerStates": [
+        {
+          "name": "ledger event evt-pact-1 exists"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/events/evt-pact-1",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "id": "evt-pact-1",
+          "eventType": "PAYMENT_SETTLED",
+          "enrichmentTag": "gold-tier",
+          "payload": "{\"amount\":1250}",
+          "createdAt": "2026-11-26T10:00:00Z"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "pactSpecification": {
+      "version": "3.0.0"
+    }
+  }
+}

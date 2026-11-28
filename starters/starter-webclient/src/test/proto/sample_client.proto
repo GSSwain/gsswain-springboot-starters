@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package io.github.gsswain.starters.webclient.proto;
+
+option java_multiple_files = true;
+option java_package = "io.github.gsswain.starters.webclient.proto";
+
+message SampleClientMessage {
+  string id = 1;
+  string data = 2;
+}

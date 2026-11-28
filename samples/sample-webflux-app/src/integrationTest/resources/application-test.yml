@@ -1,0 +1,4 @@
+gsswain:
+  core:
+    logging:
+      format: JSON

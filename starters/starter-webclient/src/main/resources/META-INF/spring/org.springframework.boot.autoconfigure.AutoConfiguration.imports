@@ -1,0 +1,3 @@
+io.github.gsswain.starters.webclient.ReactiveWebClientAutoConfiguration
+io.github.gsswain.starters.webclient.BlockingRestClientAutoConfiguration
+io.github.gsswain.starters.webclient.GsswainClientFactoryAutoConfiguration

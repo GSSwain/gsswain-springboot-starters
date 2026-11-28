@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package io.github.gsswain.starters.webflux.proto;
+
+option java_multiple_files = true;
+option java_package = "io.github.gsswain.starters.webflux.proto";
+
+message SampleReactiveMessage {
+  string id = 1;
+  string payload = 2;
+}
