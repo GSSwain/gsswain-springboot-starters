@@ -220,21 +220,25 @@ jobs:
             --notes-file "${NOTES_FILE}" \
             --generate-notes
 
-      - name: Notify subscribed consumer repositories (repository_dispatch)
-        if: vars.CONSUMER_REPOS != ''
+      - name: Notify self-registered consumer repositories (repository_dispatch via topic)
         env:
           GH_TOKEN: ${{ secrets.CONSUMER_DISPATCH_TOKEN || steps.app-token.outputs.token }}
-          CONSUMER_REPOS: ${{ vars.CONSUMER_REPOS }}
+          OWNER: ${{ github.repository_owner }}
+          CONSUMER_TOPIC: "springboot-starters-consumer"
           NEXT_VERSION: ${{ needs.prepare.outputs.version }}
           BOOT_VERSION: ${{ needs.prepare.outputs.spring_boot_version }}
         run: |
           if [[ -z "${GH_TOKEN}" ]]; then
-            echo "::warning::CONSUMER_REPOS is set but CONSUMER_DISPATCH_TOKEN (or GitHub App token) is missing; skipping cross-repo repository_dispatch."
+            echo "CONSUMER_DISPATCH_TOKEN not configured; skipping optional repository_dispatch (consumers still poll on schedule)."
+            exit 0
+          fi
+          REPOS="$(gh api "search/repositories?q=user:${OWNER}+topic:${CONSUMER_TOPIC}&per_page=100" --jq '.items[].full_name' || true)"
+          if [[ -z "${REPOS}" ]]; then
+            echo "No repositories found with topic '${CONSUMER_TOPIC}'."
             exit 0
           fi
           while IFS= read -r repo; do
-            repo="$(echo "${repo}" | xargs)"
-            [[ -z "${repo}" ]] && continue
+            [[ -z "${repo}" || "${repo}" == "${GITHUB_REPOSITORY}" ]] && continue
             echo "Dispatching starter-release (${NEXT_VERSION}) to ${repo}"
             if ! gh api \
               --method POST \
@@ -246,4 +250,4 @@ jobs:
               -f "client_payload[source_repo]=${GITHUB_REPOSITORY}"; then
               echo "::warning::Failed to dispatch starter-release to ${repo}"
             fi
-          done < <(printf '%s\n' "${CONSUMER_REPOS}" | tr ',' '\n')
+          done <<< "${REPOS}"
