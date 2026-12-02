@@ -219,3 +219,31 @@ jobs:
             --title "Spring Boot ${BOOT_VERSION} — ${NEXT_VERSION}" \
             --notes-file "${NOTES_FILE}" \
             --generate-notes
+
+      - name: Notify subscribed consumer repositories (repository_dispatch)
+        if: vars.CONSUMER_REPOS != ''
+        env:
+          GH_TOKEN: ${{ secrets.CONSUMER_DISPATCH_TOKEN || steps.app-token.outputs.token }}
+          CONSUMER_REPOS: ${{ vars.CONSUMER_REPOS }}
+          NEXT_VERSION: ${{ needs.prepare.outputs.version }}
+          BOOT_VERSION: ${{ needs.prepare.outputs.spring_boot_version }}
+        run: |
+          if [[ -z "${GH_TOKEN}" ]]; then
+            echo "::warning::CONSUMER_REPOS is set but CONSUMER_DISPATCH_TOKEN (or GitHub App token) is missing; skipping cross-repo repository_dispatch."
+            exit 0
+          fi
+          while IFS= read -r repo; do
+            repo="$(echo "${repo}" | xargs)"
+            [[ -z "${repo}" ]] && continue
+            echo "Dispatching starter-release (${NEXT_VERSION}) to ${repo}"
+            if ! gh api \
+              --method POST \
+              -H "Accept: application/vnd.github+json" \
+              "/repos/${repo}/dispatches" \
+              -f event_type="starter-release" \
+              -f "client_payload[version]=${NEXT_VERSION}" \
+              -f "client_payload[spring_boot_version]=${BOOT_VERSION}" \
+              -f "client_payload[source_repo]=${GITHUB_REPOSITORY}"; then
+              echo "::warning::Failed to dispatch starter-release to ${repo}"
+            fi
+          done < <(printf '%s\n' "${CONSUMER_REPOS}" | tr ',' '\n')

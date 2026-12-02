@@ -66,7 +66,11 @@ After re-verifying the exact candidate version via `ci.yml` (`workflow_call`), `
 
 - **V1 default:** `dependabot-auto-merge.yml` and `release.yml` work out of the box using the built-in `GITHUB_TOKEN` (`contents: write`, `packages: write`, `pull-requests: write`).
 - **Optional GitHub App token (V2 / opt-in):** GitHub does not trigger downstream `push` workflows from merges performed by `GITHUB_TOKEN`. Both workflows already include an optional hook: if repository secrets `RELEASE_APP_ID` and `RELEASE_APP_PRIVATE_KEY` are configured, they mint a short-lived GitHub App token automatically; otherwise you can trigger `release.yml` via `workflow_dispatch` after a Dependabot auto-merge.
-- **Parked for V2:** Downstream consumer repository PR propagation, Maven Central publishing, and Gradle Plugin Portal publishing.
+- **Optional consumer notifications (`repository_dispatch`):** After creating a GitHub Release, `release.yml` can notify subscribed consumer repositories instantaneously with a `starter-release` `repository_dispatch` event (payload: `version`, `spring_boot_version`, `source_repo`). To enable it:
+  1. Set repository **Variable** `CONSUMER_REPOS` to a comma- or newline-separated list of `owner/repo` names (e.g., `GSSwain/custom-springboot-starter-web-redis-demo`).
+  2. Set repository **Secret** `CONSUMER_DISPATCH_TOKEN` (a fine-grained PAT or GitHub App token with `Contents: write` on the subscribed consumer repos, since the default `GITHUB_TOKEN` is scoped to this repo only).
+  - If unset, the step is skipped cleanly; failed dispatches log a warning without failing the release.
+- **Parked for V2:** Maven Central publishing and Gradle Plugin Portal publishing.
 
 ## 5. Rollback Policy
 
