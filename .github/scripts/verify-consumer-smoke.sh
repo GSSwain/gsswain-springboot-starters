@@ -54,8 +54,8 @@ done
 
 if [[ -z "${RELEASE_VERSION}" ]]; then
   SPRING_BOOT_VERSION="$(bash "${SCRIPT_DIR}/compute-next-version.sh" --dry-run | awk -F= '$1=="spring_boot_version"{print $2}')"
-  UTC_DATE="$(date -u +%d%m%Y)"
-  RELEASE_VERSION="spring-bootV${SPRING_BOOT_VERSION}_${UTC_DATE}_0-ci"
+  UTC_DATE="$(date -u +%Y%m%d)"
+  RELEASE_VERSION="${SPRING_BOOT_VERSION}.0.${UTC_DATE}-ci"
 fi
 
 CREATED_TEMP=false

@@ -241,8 +241,8 @@ jobs:
             echo "version=${INPUT_RELEASE_VERSION}" >> "${GITHUB_OUTPUT}"
           else
             BOOT_VER="$(bash .github/scripts/compute-next-version.sh --dry-run | awk -F= '$1=="spring_boot_version"{print $2}')"
-            UTC_DATE="$(date -u +%d%m%Y)"
-            echo "version=spring-bootV${BOOT_VER}_${UTC_DATE}_0-ci" >> "${GITHUB_OUTPUT}"
+            UTC_DATE="$(date -u +%Y%m%d)"
+            echo "version=${BOOT_VER}.0.${UTC_DATE}-ci" >> "${GITHUB_OUTPUT}"
           fi
 
       - name: Publish platform, convention-plugins & starters to mavenLocal

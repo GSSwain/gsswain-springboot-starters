@@ -48,7 +48,7 @@ Together with `convention-plugins`, `springboot-starters-bom` guarantees the **s
 ./gradlew :platform:bom:publishToMavenLocal :platform:catalog:publishToMavenLocal
 
 # Publish to GitHub Packages (CI release pipeline — stamps atomic version across BOM, Catalog, plugins & starters)
-./gradlew :platform:bom:publish :platform:catalog:publish -PreleaseVersion=spring-bootV4.1.3_26112026_1
+./gradlew :platform:bom:publish :platform:catalog:publish -PreleaseVersion=4.1.3.8.20261202
 ```
 
 ---

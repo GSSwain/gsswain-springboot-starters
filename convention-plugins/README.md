@@ -18,7 +18,7 @@ During build, `generateVersionProperties` writes `META-INF/springboot-starters-v
 
 ```kotlin
 plugins {
-    id("io.github.gsswain.starters.spring-boot-app") version "spring-bootV4.1.3_26112026_1"
+    id("io.github.gsswain.starters.spring-boot-app") version "4.1.3.8.20261202"
 }
 
 springbootApp {
@@ -40,5 +40,5 @@ Because `convention-plugins` is an `includeBuild`, invoke Gradle with `-p conven
 
 ```bash
 ./gradlew -p convention-plugins build check
-./gradlew -p convention-plugins -PreleaseVersion=spring-bootV4.1.3_26112026_1 publishToMavenLocal
+./gradlew -p convention-plugins -PreleaseVersion=4.1.3.8.20261202 publishToMavenLocal
 ```

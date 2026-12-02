@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       release_version:
-        description: "Optional explicit version override (default: auto-compute spring-bootV<boot>_<ddMMYYYY>_<buildNumber>)"
+        description: "Optional explicit version override (default: auto-compute <boot>.<buildNumber>.<yyyyMMdd>)"
         required: false
         type: string
         default: ""
@@ -216,6 +216,6 @@ jobs:
 
           gh release create "${NEXT_TAG}" \
             "${SBOM_FILES[@]}" \
-            --title "${NEXT_VERSION}" \
+            --title "Spring Boot ${BOOT_VERSION} — ${NEXT_VERSION}" \
             --notes-file "${NOTES_FILE}" \
             --generate-notes

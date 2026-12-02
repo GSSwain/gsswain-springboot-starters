@@ -8,7 +8,7 @@ Unified Gradle/Maven Bill of Materials (BOM) aligning Spring Boot `4.1.3`, Sprin
 // Usually auto-imported by id("io.github.gsswain.starters.spring-boot-app") or java-library.
 // For manual import without the convention plugins:
 dependencies {
-    implementation(platform("io.github.gsswain.starters:springboot-starters-bom:spring-bootV4.1.3_26112026_1"))
+    implementation(platform("io.github.gsswain.starters:springboot-starters-bom:4.1.3.8.20261202"))
 }
 ```
 

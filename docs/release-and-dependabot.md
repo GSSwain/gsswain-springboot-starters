@@ -35,13 +35,13 @@ Every pull request to `main`, push to `main`, and release verification invokes `
 Every published release is stamped with:
 
 ```text
-spring-bootV<spring-boot-version>_<ddMMYYYY>_<buildNumber>
+<spring-boot-version>.<buildNumber>.<yyyyMMdd>
 ```
 
 - `<spring-boot-version>`: parsed from `spring-boot = "..."` in `gradle/libs.versions.toml` (e.g., `4.1.3`).
 - `<ddMMYYYY>`: UTC date (`date -u +%d%m%Y`, e.g., `26112026`).
 - `<buildNumber>`: `GITHUB_RUN_NUMBER` (with automatic tag-collision increment if an identical tag already exists on the same UTC day).
-- Local development default in `gradle.properties`: `spring-bootV4.1.3_26112026_0-SNAPSHOT`.
+- Local development default in `gradle.properties`: `4.1.3.0.20261202-SNAPSHOT`.
 
 Preview version calculation locally:
 
@@ -51,7 +51,7 @@ Preview version calculation locally:
 
 ### Commit Filtering
 - Releasable commits (`feat`, `fix`, `perf`, `refactor`, `build(deps)`, `chore(deps)`, breaking changes) trigger a release.
-- Commits consisting solely of `docs:`, `ci:`, `test:`, or `style:` since the last `spring-bootV*` tag are skipped automatically (`should_release=false`).
+- Commits consisting solely of `docs:`, `ci:`, `test:`, or `style:` since the last `<spring-boot-version>.*.*` tag are skipped automatically (`should_release=false`).
 - Manual `workflow_dispatch` runs with `--force` and supports optional `release_version` override and `dry_run=true`.
 
 ### Atomic Staged Publish to GitHub Packages
@@ -72,5 +72,5 @@ After re-verifying the exact candidate version via `ci.yml` (`workflow_call`), `
 
 GitHub Packages artifact versions are immutable. To roll back a faulty release:
 1. Revert the offending commit on `main` (`git revert <sha>`).
-2. Let `release.yml` publish a new forward release (`spring-bootV<boot>_<ddMMYYYY>_<nextBuildNumber>`).
+2. Let `release.yml` publish a new forward release (`<spring-boot-version>.<nextBuildNumber>.<yyyyMMdd>`).
 3. Consumers update their single plugin version line to the new release.

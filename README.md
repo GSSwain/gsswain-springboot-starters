@@ -40,7 +40,7 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 plugins {
-    id("io.github.gsswain.starters.spring-boot-app") version "spring-bootV4.1.3_26112026_1"
+    id("io.github.gsswain.starters.spring-boot-app") version "4.1.3.8.20261202"
 }
 
 dependencies {
@@ -81,10 +81,10 @@ dependencies {
 Published artifacts use a Spring Boot-aligned version format:
 
 ```text
-spring-bootV<spring-boot-version>_<ddMMYYYY>_<buildNumber>
+<spring-boot-version>.<buildNumber>.<yyyyMMdd>
 ```
 
-Example: `spring-bootV4.1.3_26112026_1` (Spring Boot `4.1.3`, UTC date `26/11/2026`, build `1`).
+Example: `4.1.3.8.20261202` (Spring Boot `4.1.3`, build `8`, UTC date `2026-12-02`).
 
 ## Monorepo Modules
 

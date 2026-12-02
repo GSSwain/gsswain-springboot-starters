@@ -8,7 +8,7 @@ Apply the single-version convention plugin and declare the starter with **no ver
 
 ```kotlin
 plugins {
-    id("io.github.gsswain.starters.spring-boot-app") version "spring-bootV4.1.3_<ddMMYYYY>_<buildNumber>"
+    id("io.github.gsswain.starters.spring-boot-app") version "4.1.3.<buildNumber>.<yyyyMMdd>"
 }
 
 dependencies {

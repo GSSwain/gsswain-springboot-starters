@@ -6,7 +6,7 @@ Establish automated quality enforcement, vulnerability scanning, dependency main
 
 1. **Comprehensive CI Pipeline (`.github/workflows/ci.yml`):** Gate every pull request and `main` commit on formatting (Spotless), unit tests, ArchUnit rules, Pact contract tests, Testcontainers 2.0.5 integration tests, JaCoCo coverage (>=80% line / >=70% branch), PITest mutation testing (>=60% score), CycloneDX SBOM + Trivy vulnerability scanning, and an isolated single-version consumer smoke test.
 2. **Automated Dependency Hygiene (`.github/dependabot.yml` + `.github/workflows/dependabot-auto-merge.yml`):** Group Gradle and GitHub Actions updates via Dependabot, and automatically approve & enable auto-merge for eligible patch/minor Dependabot PRs once **all** CI gates pass (holding major bumps for human review).
-3. **Automated Boot-Aligned Release & GitHub Packages Publishing (`.github/workflows/release.yml`):** Stamp every published release using the exact format `spring-bootV<spring-boot-version>_<ddMMYYYY>_<buildNumber>` (e.g., `spring-bootV4.1.3_26112026_1`), where `<spring-boot-version>` is read from `gradle/libs.versions.toml`, `<ddMMYYYY>` is UTC date (`date -u +%d%m%Y`), and `<buildNumber>` is `GITHUB_RUN_NUMBER` (or next incremented build number). Tag the release, publish the BOM, Gradle Version Catalog, Convention Plugins, and all 16 starters (`8` runtime + `8` `*-test`) to GitHub Packages (`https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`), and publish GitHub Release notes with attached CycloneDX SBOMs.
+3. **Automated Boot-Aligned Release & GitHub Packages Publishing (`.github/workflows/release.yml`):** Stamp every published release using the exact format `<spring-boot-version>.<buildNumber>.<yyyyMMdd>` (e.g., `4.1.3.8.20261202`), where `<spring-boot-version>` is read from `gradle/libs.versions.toml`, `<ddMMYYYY>` is UTC date (`date -u +%d%m%Y`), and `<buildNumber>` is `GITHUB_RUN_NUMBER` (or next incremented build number). Tag the release, publish the BOM, Gradle Version Catalog, Convention Plugins, and all 16 starters (`8` runtime + `8` `*-test`) to GitHub Packages (`https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`), and publish GitHub Release notes with attached CycloneDX SBOMs.
 4. **Complete Documentation Suite:** Provide clear, copy-pasteable onboarding, architecture, testing, release, and per-starter documentation so external teams can adopt the platform in under 5 minutes.
 
 ---
@@ -22,7 +22,7 @@ Establish automated quality enforcement, vulnerability scanning, dependency main
 | Security & SBOM | CycloneDX Gradle plugin `3.6.1` (`org.cyclonedx.bom`) + Trivy `v0.76.2` (`aquasecurity/trivy-action`) | Dependency SBOM generation, CVE scanning (`HIGH`/`CRITICAL` fail gate), GitHub Code Scanning SARIF upload |
 | Dependency Automation | GitHub Dependabot v2 + `dependabot/fetch-metadata@v2` + `gh pr review` / `gh pr merge --auto --squash` | Grouped dependency PRs + safe auto-merge for patch/minor |
 | Artifact Registry | GitHub Packages Maven Registry (`https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`) | Public Maven/Gradle hosting for BOM, catalog, convention plugins, and starters |
-| Release Automation | Shell / POSIX version calculator (`.github/scripts/compute-next-version.sh`) + `gh release create` | `spring-bootV<boot>_<ddMMYYYY>_<buildNumber>` version generation, tagging, GitHub Releases, SBOM attachment |
+| Release Automation | Shell / POSIX version calculator (`.github/scripts/compute-next-version.sh`) + `gh release create` | `<spring-boot-version>.<buildNumber>.<yyyyMMdd>` version generation, tagging, GitHub Releases, SBOM attachment |
 | Workflow Auth | Default `GITHUB_TOKEN` (optional `RELEASE_APP_ID` + `RELEASE_APP_PRIVATE_KEY` if configured later) | Least-privilege repo/package publishing; GitHub App setup & downstream repo propagation parked for V2 |
 
 ---
@@ -43,7 +43,7 @@ trivy fs --scanners vuln,misconfig --severity HIGH,CRITICAL --exit-code 1 .
 trivy sbom --severity HIGH,CRITICAL --exit-code 1 build/reports/sbom/bom.json
 
 # Dry-run publishing all artifacts to local Maven repo with a Boot-aligned version
-./gradlew -PreleaseVersion=spring-bootV4.1.3_26112026_1 \
+./gradlew -PreleaseVersion=4.1.3.8.20261202 \
   :platform:bom:publishToMavenLocal \
   :platform:catalog:publishToMavenLocal \
   :convention-plugins:publishToMavenLocal \
@@ -73,7 +73,7 @@ yamllint .github/dependabot.yml .github/workflows/
 ├── .github/
 │   ├── dependabot.yml                          # Grouped Gradle & GitHub Actions update schedules
 │   ├── scripts/
-│   │   ├── compute-next-version.sh             # Generates `spring-bootV<boot>_<ddMMYYYY>_<buildNumber>` from libs.versions.toml + UTC date + build number
+│   │   ├── compute-next-version.sh             # Generates `<spring-boot-version>.<buildNumber>.<yyyyMMdd>` from libs.versions.toml + UTC date + build number
 │   │   └── verify-consumer-smoke.sh            # Isolated external consumer build verifying single-version UX
 │   └── workflows/
 │       ├── ci.yml                              # Reusable + PR/push CI workflow with single `ci-gate` aggregator
@@ -174,14 +174,14 @@ jobs:
   2. `integration-tests` (`needs: build-and-verify`): Runs `./gradlew integrationTest` with Testcontainers 2.0.5 (Postgres, Redis, Pub/Sub emulator, Spanner emulator, WireMock). Uploads Testcontainers test reports on failure.
   3. `mutation-tests` (`needs: build-and-verify`): Runs `./gradlew pitest` enforcing >= 60% mutation score across starters and sample apps. Uploads PITest HTML/XML reports.
   4. `security-and-sbom` (`needs: build-and-verify`): Runs `./gradlew cyclonedxBom trivyScan -Pspringboot.trivy.required=true` -> scans repo & generated CycloneDX SBOMs with Trivy `v0.76.2` (`--severity HIGH,CRITICAL --exit-code 1`) -> uploads SARIF to GitHub Code Scanning and SBOM artifacts.
-  5. `consumer-smoke-test` (`needs: build-and-verify`): Publishes BOM, catalog, convention-plugins, and starters to `mavenLocal()` with `-PreleaseVersion=spring-bootV4.1.3_26112026_0-ci` and runs `.github/scripts/verify-consumer-smoke.sh` (an external standalone Gradle project applying `id("io.github.gsswain.starters.spring-boot-app") version "spring-bootV4.1.3_26112026_0-ci"` with zero versions on starters) to prove single-version resolution end-to-end.
+  5. `consumer-smoke-test` (`needs: build-and-verify`): Publishes BOM, catalog, convention-plugins, and starters to `mavenLocal()` with `-PreleaseVersion=4.1.3.0.20261202-ci` and runs `.github/scripts/verify-consumer-smoke.sh` (an external standalone Gradle project applying `id("io.github.gsswain.starters.spring-boot-app") version "4.1.3.0.20261202-ci"` with zero versions on starters) to prove single-version resolution end-to-end.
   6. `ci-gate` (`needs: [build-and-verify, integration-tests, mutation-tests, security-and-sbom, consumer-smoke-test]`, `if: always()`): Fails if any upstream job result is not `success`. Configured as the **sole required status check** in GitHub branch protection so adding/renaming internal CI jobs never breaks branch protection or Dependabot auto-merge.
 
 #### 2. `.github/dependabot.yml` Grouping Policy
 - `gradle` ecosystem:
   - Directories: `/`, `/convention-plugins` (covering `gradle/libs.versions.toml`, BOM, starters, plugins, and samples).
   - Schedule: `weekly` (Monday 04:00 UTC) for routine updates; GitHub security updates remain immediate.
-  - Commit message prefix: `build(deps)` (ensures `release.yml` recognizes dependency updates as releasable and generates `spring-bootV<spring-boot-version>_<ddMMYYYY>_<buildNumber>`).
+  - Commit message prefix: `build(deps)` (ensures `release.yml` recognizes dependency updates as releasable and generates `<spring-boot-version>.<buildNumber>.<yyyyMMdd>`).
   - Groups:
     - `spring-ecosystem`: `org.springframework.*`
     - `gcp-ecosystem`: `com.google.cloud:*`, `com.google.protobuf:*`, `io.grpc:*`
@@ -194,22 +194,22 @@ jobs:
 #### 3. `.github/workflows/release.yml` Triggers, Boot-Aligned Versioning & Staged Publish
 - **Triggers:**
   - `push` to `main` (paths-ignore: `docs/**`, `**.md`, `spec/**`)
-  - `workflow_dispatch` with optional input `release_version` (blank = auto-compute `spring-bootV<spring-boot-version>_<ddMMYYYY>_<buildNumber>`; explicit value = manual override)
+  - `workflow_dispatch` with optional input `release_version` (blank = auto-compute `<spring-boot-version>.<buildNumber>.<yyyyMMdd>`; explicit value = manual override)
 - **Concurrency:** `group: release-main`, `cancel-in-progress: false` (serializes releases).
-- **Local Default Version:** `gradle.properties` sets `version=spring-bootV4.1.3_26112026_0-SNAPSHOT` (overridable via `-PreleaseVersion=spring-bootV<boot>_<ddMMYYYY>_<buildNumber>`).
+- **Local Default Version:** `gradle.properties` sets `version=4.1.3.0.20261202-SNAPSHOT` (overridable via `-PreleaseVersion=<spring-boot-version>.<buildNumber>.<yyyyMMdd>`).
 - **Boot-Aligned Version Computation Rules (`.github/scripts/compute-next-version.sh`):**
-  1. Check commits since the latest `spring-bootV*` tag (when not manually dispatched): if all commits are non-releasable (`docs:`, `ci:`, `test:`, `style:` only), **skip release** (exit 0 without publishing). Releasable commits include `feat`, `fix`, `perf`, `refactor`, `build(deps)`, `chore(deps)`, or breaking changes.
+  1. Check commits since the latest `<spring-boot-version>.*.*` tag (when not manually dispatched): if all commits are non-releasable (`docs:`, `ci:`, `test:`, `style:` only), **skip release** (exit 0 without publishing). Releasable commits include `feat`, `fix`, `perf`, `refactor`, `build(deps)`, `chore(deps)`, or breaking changes.
   2. Read `<spring-boot-version>` (`springBoot`) from `gradle/libs.versions.toml` (e.g., `4.1.3`).
   3. Compute `<ddMMYYYY>` from UTC date (`date -u +%d%m%Y`, e.g., `26112026`).
   4. Resolve `<buildNumber>` from `GITHUB_RUN_NUMBER` (or, when run locally / colliding with an existing tag on the same day, increment past the highest existing `spring-bootV<boot>_<ddMMYYYY>_<N>` tag).
-  5. Format version as `spring-bootV<spring-boot-version>_<ddMMYYYY>_<buildNumber>` (e.g., `spring-bootV4.1.3_26112026_1`).
+  5. Format version as `<spring-boot-version>.<buildNumber>.<yyyyMMdd>` (e.g., `4.1.3.8.20261202`).
 - **Staged Publish to GitHub Packages (`https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`):**
   1. Re-verify via `uses: ./.github/workflows/ci.yml` (`workflow_call`) with `release_version: <NEXT_VERSION>` (ensures the exact tagged artifact coordinates pass all checks).
   2. Publish in strict order using `GITHUB_TOKEN` (`packages: write`):
      - Stage 1: `:platform:bom:publish`, `:platform:catalog:publish`
      - Stage 2: `:convention-plugins:publish` (embeds `<NEXT_VERSION>` into `META-INF/springboot-starters-version.properties` so `io.github.gsswain.starters.spring-boot-app` and `java-library` auto-import `springboot-starters-bom:<NEXT_VERSION>`)
      - Stage 3: All 16 starters (`starters/starter-*` and `starters/starter-*-test`)
-  3. Create & push annotated git tag `<NEXT_VERSION>` (e.g., `spring-bootV4.1.3_26112026_1`).
+  3. Create & push annotated git tag `<NEXT_VERSION>` (e.g., `4.1.3.8.20261202`).
   4. Create GitHub Release `<NEXT_VERSION>` with auto-generated release notes, consumer upgrade snippet (`id("io.github.gsswain.starters.spring-boot-app") version "<NEXT_VERSION>"`), and attached CycloneDX SBOM files.
 
 #### 4. Documentation Standards
@@ -228,8 +228,8 @@ jobs:
 | Target | Verification Method |
 |---|---|
 | **GitHub Actions Workflows** | Lint with `actionlint` and `yamllint`; verify job dependency graph, least-privilege `permissions:`, and `env:` injection safety (zero untrusted `${{ github.event.* }}` inside `run:` scripts). |
-| **Boot-Aligned Version Calculator (`compute-next-version.sh`)** | Automated shell test suite covering: `springBoot = "4.1.3"` + UTC date `26112026` + `GITHUB_RUN_NUMBER=1` -> `spring-bootV4.1.3_26112026_1`; collision/increment when same-day tag exists -> `_2`; Spring Boot bump to `4.1.4` -> `spring-bootV4.1.4_<ddMMYYYY>_<N>`; `docs:`/`ci:` only -> skip release; and manual `release_version` override. |
-| **Consumer Smoke Test (`verify-consumer-smoke.sh`)** | Executed on every PR in `ci.yml`: publishes all modules to `mavenLocal()` with `-PreleaseVersion=spring-bootV4.1.3_26112026_0-ci`, creates a temporary external Gradle project outside the monorepo, applies `id("io.github.gsswain.starters.spring-boot-app") version "spring-bootV4.1.3_26112026_0-ci"`, declares starters with **no versions**, and runs `./gradlew check`. |
+| **Boot-Aligned Version Calculator (`compute-next-version.sh`)** | Automated shell test suite covering: `springBoot = "4.1.3"` + UTC date `26112026` + `GITHUB_RUN_NUMBER=1` -> `4.1.3.8.20261202`; collision/increment when same-day tag exists -> `_2`; Spring Boot bump to `4.1.4` -> `spring-bootV4.1.4_<ddMMYYYY>_<N>`; `docs:`/`ci:` only -> skip release; and manual `release_version` override. |
+| **Consumer Smoke Test (`verify-consumer-smoke.sh`)** | Executed on every PR in `ci.yml`: publishes all modules to `mavenLocal()` with `-PreleaseVersion=4.1.3.0.20261202-ci`, creates a temporary external Gradle project outside the monorepo, applies `id("io.github.gsswain.starters.spring-boot-app") version "4.1.3.0.20261202-ci"`, declares starters with **no versions**, and runs `./gradlew check`. |
 | **Trivy & CycloneDX Gate** | Verified in CI by generating CycloneDX SBOMs (`build/reports/sbom/bom.json` under `build/reports/sbom/`) and running Trivy `v0.76.2` against both Gradle lockfiles/workspace and SBOMs, asserting exit code `0` on clean baseline. |
 | **Documentation Accuracy** | Verify every file path, Gradle task name, plugin ID, artifact coordinate, and property key referenced in `README.md`, `docs/*.md`, and `starters/*/README.md` matches the actual codebase; check relative markdown links do not 404. |
 
@@ -241,20 +241,20 @@ jobs:
 - Pin Trivy to `v0.76.2`, CycloneDX plugin to `3.6.1`, Java to `25` (Temurin), and Gradle to `9.9.2` via the Gradle Wrapper (`./gradlew`).
 - Require `ci-gate` (covering Spotless, unit, ArchUnit, Pact, Testcontainers integration, JaCoCo >=80%/70%, PITest >=60%, CycloneDX + Trivy, and consumer smoke test) as a mandatory branch protection check on `main`.
 - Restrict `dependabot-auto-merge.yml` to `github.actor == 'dependabot[bot]'` and **never** execute PR checkout code under `pull_request_target`.
-- Publish `platform:bom`, `platform:catalog`, `convention-plugins`, and all 16 starters with the exact same Boot-aligned `<NEXT_VERSION>` (`spring-bootV<spring-boot-version>_<ddMMYYYY>_<buildNumber>`) in a single atomic pipeline run.
+- Publish `platform:bom`, `platform:catalog`, `convention-plugins`, and all 16 starters with the exact same Boot-aligned `<NEXT_VERSION>` (`<spring-boot-version>.<buildNumber>.<yyyyMMdd>`) in a single atomic pipeline run.
 - Attach generated CycloneDX SBOM artifacts to every GitHub Release.
 
 ### Ask First
 - Before enabling automatic merging for `semver-major` Dependabot PRs (must remain manual review by default).
 - Before adding Maven Central (Sonatype Central Portal) publishing or GPG artifact signing (deferred to V2; V1 publishes to GitHub Packages only).
 - Before suppressing/ignoring a `HIGH` or `CRITICAL` CVE in `.trivyignore` (requires documented justification and expiration date).
-- Before deviating from the `spring-bootV<spring-boot-version>_<ddMMYYYY>_<buildNumber>` versioning scheme.
+- Before deviating from the `<spring-boot-version>.<buildNumber>.<yyyyMMdd>` versioning scheme.
 
 ### Never
 - Never check out untrusted PR head code inside a `pull_request_target` workflow (prevents token exfiltration).
 - Never merge a Dependabot PR or publish a release if any check (`spotlessCheck`, `test`, `archTest`, `contractTest`, `integrationTest`, `jacocoTestCoverageVerification`, `pitest`, Trivy `HIGH`/`CRITICAL`, or `consumer-smoke-test`) fails.
 - Never hardcode Personal Access Tokens, GitHub App private keys, or GCP service account keys in workflows, scripts, or docs.
-- Never allow `release.yml` to publish `-SNAPSHOT` versions or overwrite an existing immutable release tag `spring-bootV<boot>_<ddMMYYYY>_<buildNumber>`.
+- Never allow `release.yml` to publish `-SNAPSHOT` versions or overwrite an existing immutable release tag `<spring-boot-version>.<buildNumber>.<yyyyMMdd>`.
 
 ---
 
@@ -265,9 +265,9 @@ jobs:
    - `.github/dependabot.yml` passes GitHub Dependabot schema validation and groups updates cleanly for Gradle and GitHub Actions.
    - `dependabot-auto-merge.yml` auto-approves and enables squash auto-merge for `semver-patch`/`semver-minor` Dependabot PRs (defaulting to `GITHUB_TOKEN`, with optional GitHub App token if configured), and labels/skips `semver-major` PRs without merging.
 3. **Automated Boot-Aligned Release & Publish Verified:**
-   - `compute-next-version.sh` passes all unit tests (`spring-bootV4.1.3_26112026_1`, same-day build increment, Boot bump to `4.1.4`, `docs`/`ci` only -> no-op, explicit override).
-   - Pushing a releasable commit to `main` or triggering `workflow_dispatch` runs `release.yml`, computes `spring-bootV<boot>_<ddMMYYYY>_<buildNumber>`, tags `<NEXT_VERSION>`, publishes `springboot-starters-bom`, `gsswain-starters-catalog`, `springboot-starters-convention-plugins`, and all 16 `springboot-starter-*` artifacts to `https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`, and creates a GitHub Release with release notes and attached SBOMs.
-4. **Consumer Single-Version Proof in CI:** `consumer-smoke-test` passes in CI using an external temporary Gradle project that declares `id("io.github.gsswain.starters.spring-boot-app") version "spring-bootV4.1.3_26112026_0-ci"` and zero version numbers on starter dependencies.
+   - `compute-next-version.sh` passes all unit tests (`4.1.3.8.20261202`, same-day build increment, Boot bump to `4.1.4`, `docs`/`ci` only -> no-op, explicit override).
+   - Pushing a releasable commit to `main` or triggering `workflow_dispatch` runs `release.yml`, computes `<spring-boot-version>.<buildNumber>.<yyyyMMdd>`, tags `<NEXT_VERSION>`, publishes `springboot-starters-bom`, `gsswain-starters-catalog`, `springboot-starters-convention-plugins`, and all 16 `springboot-starter-*` artifacts to `https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`, and creates a GitHub Release with release notes and attached SBOMs.
+4. **Consumer Single-Version Proof in CI:** `consumer-smoke-test` passes in CI using an external temporary Gradle project that declares `id("io.github.gsswain.starters.spring-boot-app") version "4.1.3.0.20261202-ci"` and zero version numbers on starter dependencies.
 5. **Documentation Completeness:** Root `README.md`, all four `docs/*.md` guides (`architecture.md`, `consumer-guide.md`, `testing-and-quality.md`, `release-and-dependabot.md`), and all per-starter/platform/plugin `README.md` files exist, contain zero broken internal links, and match exact artifact coordinates, plugin IDs, and property prefixes.
 
 ---
@@ -277,7 +277,7 @@ jobs:
 - **Downstream consumer repo propagation & GitHub App secret setup:** Automatically opening version-bump PRs in downstream consumer repositories and provisioning a dedicated GitHub App (`RELEASE_APP_ID`/`RELEASE_APP_PRIVATE_KEY`) for cross-workflow Dependabot merge triggers are parked for V2. V1 defaults to `GITHUB_TOKEN` (with optional App token hooks if configured) and supports both `push` on `main` and `workflow_dispatch`.
 - **Maven Central / Sonatype Central Portal publishing & GPG signing:** Deferred to V2 (V1 publishes to GitHub Packages).
 - **Gradle Plugin Portal publishing (`plugins.gradle.org`):** Deferred to V2 (V1 consumers resolve `io.github.gsswain.starters.*` plugins from GitHub Packages via `pluginManagement`).
-- **Automated rollback / un-publishing of broken packages:** GitHub Packages versions are immutable by design; rollback in V1 is a forward release (`git revert` -> next `spring-bootV<boot>_<ddMMYYYY>_<buildNumber>`).
+- **Automated rollback / un-publishing of broken packages:** GitHub Packages versions are immutable by design; rollback in V1 is a forward release (`git revert` -> next `<spring-boot-version>.<buildNumber>.<yyyyMMdd>`).
 - **SLSA Provenance / Cosign artifact attestation:** Deferred to V2.
 - **Documentation site generator (Docusaurus / MkDocs / GitHub Pages):** Deferred to V2; V1 ships clean GitHub-rendered Markdown in `README.md` and `docs/`.
 

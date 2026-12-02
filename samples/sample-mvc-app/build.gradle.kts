@@ -1,6 +1,6 @@
 plugins {
     // External consumers pin a single Boot-aligned version here, e.g.:
-    // id("io.github.gsswain.starters.spring-boot-app") version "spring-bootV4.1.3_26112026_1"
+    // id("io.github.gsswain.starters.spring-boot-app") version "4.1.3.8.20261202"
     // Inside this monorepo, the version is resolved via includeBuild("convention-plugins").
     id("io.github.gsswain.starters.spring-boot-app")
     id("com.google.protobuf")

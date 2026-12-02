@@ -22,7 +22,7 @@ val rootProps =
 
 val resolvedVersion =
     (findProperty("releaseVersion") as String?)?.takeIf { it.isNotBlank() }
-        ?: rootProps.getProperty("version", "spring-bootV4.1.3_26112026_0-SNAPSHOT")
+        ?: rootProps.getProperty("version", "4.1.3.0.20261202-SNAPSHOT")
 
 group = "io.github.gsswain.starters"
 version = resolvedVersion

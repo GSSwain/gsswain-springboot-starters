@@ -62,7 +62,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 plugins {
-    id("io.github.gsswain.starters.spring-boot-app") version "spring-bootV4.1.3_26112026_1"
+    id("io.github.gsswain.starters.spring-boot-app") version "4.1.3.8.20261202"
     id("com.google.protobuf") // optional, if compiling .proto files (protoc 4.36.2 auto-wired)
 }
 
@@ -86,7 +86,7 @@ dependencies {
 
 ```kotlin
 plugins {
-    id("io.github.gsswain.starters.spring-boot-app") version "spring-bootV4.1.3_26112026_1"
+    id("io.github.gsswain.starters.spring-boot-app") version "4.1.3.8.20261202"
     id("com.google.protobuf")
 }
 
@@ -128,7 +128,7 @@ To upgrade Spring Boot, Spring Cloud GCP, Testcontainers, and all starters atomi
 
 ```kotlin
 plugins {
-    id("io.github.gsswain.starters.spring-boot-app") version "spring-bootV4.1.4_03122026_1"
+    id("io.github.gsswain.starters.spring-boot-app") version "4.1.4.9.20261203"
 }
 ```
 

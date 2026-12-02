@@ -11,8 +11,8 @@
 - **Note:** Verify `trivy` binary availability when running local `trivyScan` (locally optional by default; enforced via `-Pspringboot.trivy.required=true` in CI).
 
 ### Approved Product & Release Decisions
-- **Release Version Format:** `spring-bootV<spring-boot-version>_<ddMMYYYY>_<buildNumber>` (example: `spring-bootV4.1.3_26112026_1`, where `<spring-boot-version>` is read from `gradle/libs.versions.toml`, `<ddMMYYYY>` is UTC date, and `<buildNumber>` is `GITHUB_RUN_NUMBER` / incremented build number).
-- **Local Dev Default:** `version=spring-bootV4.1.3_26112026_0-SNAPSHOT` in `gradle.properties` (overridable via `-PreleaseVersion=spring-bootV<boot>_<ddMMYYYY>_<buildNumber>`).
+- **Release Version Format:** `<spring-boot-version>.<buildNumber>.<yyyyMMdd>` (example: `4.1.3.8.20261202`, where `<spring-boot-version>` is read from `gradle/libs.versions.toml`, `<ddMMYYYY>` is UTC date, and `<buildNumber>` is `GITHUB_RUN_NUMBER` / incremented build number).
+- **Local Dev Default:** `version=4.1.3.0.20261202-SNAPSHOT` in `gradle.properties` (overridable via `-PreleaseVersion=<spring-boot-version>.<buildNumber>.<yyyyMMdd>`).
 - **Release Auth (V1):** Default to `GITHUB_TOKEN` (with optional GitHub App `RELEASE_APP_ID` / `RELEASE_APP_PRIVATE_KEY` when configured) and support `workflow_dispatch` + `push` on `main`; downstream consumer repo auto-propagation is parked for V2.
 - **Publishing Registry:** GitHub Packages (`https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`), Group ID & base package `io.github.gsswain.starters`.
 

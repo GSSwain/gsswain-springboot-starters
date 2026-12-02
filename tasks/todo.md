@@ -10,7 +10,7 @@
   - **Owner:** `foundation-platform`
   - **Files:** `settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`, `.gitignore`, `gradle/wrapper/*`, `gradlew`, `gradlew.bat`, `gradle/libs.versions.toml`
   - **Acceptance:**
-    - Gradle Wrapper pinned to `9.9.2`; `gradle.properties` sets `version=spring-bootV4.1.3_26112026_0-SNAPSHOT` and `group=io.github.gsswain.starters`; supports `-PreleaseVersion=spring-bootV<boot>_<ddMMYYYY>_<buildNumber>` override.
+    - Gradle Wrapper pinned to `9.9.2`; `gradle.properties` sets `version=4.1.3.0.20261202-SNAPSHOT` and `group=io.github.gsswain.starters`; supports `-PreleaseVersion=<spring-boot-version>.<buildNumber>.<yyyyMMdd>` override.
     - Root `settings.gradle.kts` includes `includeBuild("convention-plugins")` (guarded if present), conditionally includes all 20 subprojects (`:platform:bom`, `:platform:catalog`, 16 `:starters:*`, 2 `:samples:*`) when `build.gradle.kts` exists, and configures `dependencySubstitution` for local monorepo builds.
     - `gradle/libs.versions.toml` pins the full verified Nov 2026 baseline (Boot `4.1.3`, Cloud `2025.1.2`, GCP `8.3.1`, Testcontainers `2.0.5`, `logstash-logback-encoder` `9.0`, `protobuf-java` `4.36.2`, `protobuf` plugin `0.10.1`, Pact `4.7.7`, ArchUnit `1.5.0`, WireMock Jetty 12 `3.13.2`, `datasource-micrometer[:spring-boot]` `2.3.0`, Spotless `8.12.0`, JaCoCo `0.8.16`, PITest `1.19.0` / `1.30.2` / `pitest-junit5-plugin` `1.2.3`, CycloneDX `3.6.1`).
   - **Verify:** `./gradlew --version && ./gradlew projects`
@@ -169,7 +169,7 @@
     - `ci.yml`: `build-and-verify`, `integration-tests`, `mutation-tests`, `security-and-sbom` (`build/reports/sbom/bom.json` + Trivy `v0.76.2` SARIF), `consumer-smoke-test`, and single `ci-gate` aggregator.
     - `dependabot.yml`: grouped Gradle & GitHub Actions updates.
     - `dependabot-auto-merge.yml`: defaults to `GITHUB_TOKEN` (optional `RELEASE_APP_ID` + `RELEASE_APP_PRIVATE_KEY`), auto-approve + `--auto --squash` for patch/minor; label & hold major updates.
-    - `release.yml`: computes Boot-aligned version (`spring-bootV<spring-boot-version>_<ddMMYYYY>_<buildNumber>`), tags `<version>`, executes staged GitHub Packages publish (`:platform:bom:publish`, `:platform:catalog:publish`, `-p convention-plugins publish`, all 16 `:starters:starter-*:publish`) with `-PreleaseVersion`, creates GitHub Release with attached SBOMs.
+    - `release.yml`: computes Boot-aligned version (`<spring-boot-version>.<buildNumber>.<yyyyMMdd>`), tags `<version>`, executes staged GitHub Packages publish (`:platform:bom:publish`, `:platform:catalog:publish`, `-p convention-plugins publish`, all 16 `:starters:starter-*:publish`) with `-PreleaseVersion`, creates GitHub Release with attached SBOMs.
     - Scripts are executable (`chmod +x`), shell-clean, and pass dry-run / smoke verification.
   - **Verify:** `chmod +x .github/scripts/*.sh && bash -n .github/scripts/compute-next-version.sh .github/scripts/verify-consumer-smoke.sh && .github/scripts/compute-next-version.sh --dry-run`
 
@@ -187,6 +187,6 @@
   - **Files:** *(Read-only verification + temporary smoke test directory outside repo)*
   - **Acceptance:**
     - Full monorepo `./gradlew qualityCheck` passes across all 20 subprojects and `./gradlew -p convention-plugins build check` passes.
-    - Local atomic publish with `-PreleaseVersion=spring-bootV4.1.3_26112026_1` succeeds for BOM, Catalog, Convention Plugins, and all 16 starters.
-    - `.github/scripts/verify-consumer-smoke.sh` passes on an isolated external project applying ONLY `id("io.github.gsswain.starters.spring-boot-app") version "spring-bootV4.1.3_26112026_1"` with zero version numbers on starters.
-  - **Verify:** `./gradlew -p convention-plugins build check && ./gradlew qualityCheck && ./gradlew -PreleaseVersion=spring-bootV4.1.3_26112026_1 :platform:bom:publishToMavenLocal :platform:catalog:publishToMavenLocal publishToMavenLocal && ./gradlew -p convention-plugins -PreleaseVersion=spring-bootV4.1.3_26112026_1 publishToMavenLocal && bash .github/scripts/verify-consumer-smoke.sh spring-bootV4.1.3_26112026_1`
+    - Local atomic publish with `-PreleaseVersion=4.1.3.8.20261202` succeeds for BOM, Catalog, Convention Plugins, and all 16 starters.
+    - `.github/scripts/verify-consumer-smoke.sh` passes on an isolated external project applying ONLY `id("io.github.gsswain.starters.spring-boot-app") version "4.1.3.8.20261202"` with zero version numbers on starters.
+  - **Verify:** `./gradlew -p convention-plugins build check && ./gradlew qualityCheck && ./gradlew -PreleaseVersion=4.1.3.8.20261202 :platform:bom:publishToMavenLocal :platform:catalog:publishToMavenLocal publishToMavenLocal && ./gradlew -p convention-plugins -PreleaseVersion=4.1.3.8.20261202 publishToMavenLocal && bash .github/scripts/verify-consumer-smoke.sh 4.1.3.8.20261202`
