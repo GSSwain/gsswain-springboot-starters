@@ -28,6 +28,7 @@ jobs:
           UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
         run: |
           gh label create "needs-manual-review" \
+            --repo "${GITHUB_REPOSITORY}" \
             --description "Requires human review before merging" \
             --color "D93F0B" \
             --force || true
